@@ -11,15 +11,14 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 # Business address, in one place for every page.
-ENDERECO_1 = 'Avenida Brigadeiro Faria Lima, 1811, ESC 1119'
-ENDERECO_2 = 'Jardim Paulistano, São Paulo (SP), CEP 01452-001'
+ENDERECO_1 = 'Avenida Brigadeiro Faria Lima,&nbsp;1811, ESC&nbsp;1119'
+ENDERECO_2 = 'Jardim Paulistano, São Paulo&nbsp;(SP), CEP&nbsp;01452-001'
 ENDERECO = f'{ENDERECO_1}, {ENDERECO_2}'
 ENDERECO_LD = {'@type': 'PostalAddress', 'streetAddress': 'Avenida Brigadeiro Faria Lima, 1811, ESC 1119', 'addressLocality': 'São Paulo', 'addressRegion': 'SP', 'postalCode': '01452-001', 'addressCountry': 'BR'}
 # three lines that each read whole on a phone: street, office and district, city and postcode
 _LINHAS = ('<b>Endereço comercial</b><strong>Avenida Brigadeiro Faria Lima,&nbsp;1811</strong>'
            '<span>ESC&nbsp;1119, Jardim Paulistano</span><span>São Paulo&nbsp;(SP), CEP&nbsp;01452-001</span>')
 ENDERECO_RODAPE = f'<address class="addr">{_LINHAS}</address>'
-ENDERECO_CARTAO = f'<address class="addr-c">{_LINHAS}</address>'
 
 SITE = 'https://nowhawk.com/'
 # Full organization node: Google reads each page alone, so a bare {'@id'} has no name there.
@@ -108,7 +107,6 @@ h1{font:400 clamp(48px,8vw,84px)/.96 var(--serif);letter-spacing:-.01em;margin:6
 .box{margin:8px 0 72px;padding:32px;border-radius:22px;background:var(--co);color:#fff}
 .box h2{font:400 clamp(30px,4vw,40px)/1.08 var(--serif);margin:0}.box p{color:var(--pale);margin:12px 0 22px;max-width:52ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;background:#fff;color:var(--co);font-weight:600;text-decoration:none}
-.addr-c{font:400 17px/1.55 var(--sans);background:#fff;border-radius:18px;padding:22px 24px;margin:18px 0 0;max-width:560px}.addr-c b{display:block;font-weight:500;font-size:14px;line-height:1.3;color:var(--mute)}.addr-c strong{display:block;font:600 clamp(16.5px,4.6vw,20px)/1.3 var(--sans);letter-spacing:-.015em;color:var(--co);margin:8px 0 6px}.addr-c span{display:block}
 @media(max-width:560px){.box{padding:26px 22px}.btn{width:100%}.mk li{flex-direction:column;gap:4px}.mk li b{text-align:left}}
 """
 

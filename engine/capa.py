@@ -41,4 +41,4 @@ ALT = 'Retrato em preto e branco de Tenório Rocha, de barba e óculos de armaç
 def assinatura(meta):
     return (f'<div class="ass"><img class="ret" src="/assets/tenorio-rocha-rosto.webp" width="480" height="600" alt="{ALT}">'
             '<div><a href="/quem-faz/" rel="author">Tenório Rocha</a>'
-            f'<span class="c">Diretor de Inteligência do&nbsp;NowHawk</span><span>{meta}</span></div></div>')
+            f'<span class="c">Diretor de Inteligência e&nbsp;Editor</span><span>{meta}</span></div></div>')

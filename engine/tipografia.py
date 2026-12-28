@@ -20,6 +20,7 @@ REGRAS = [
     (re.compile(r'(?<![\w.,/$])(\d{1,3}(?:,\d+)?[ºª]?) (?=[a-zà-ÿ])'), rf'\1{NB}'),  # 3 fatos, 90 dias
     (re.compile(r'(?<![\w-])([AaÀàEeÉéOoYyIU]) (?=[\w“"(+-])'), rf'\1{NB}'),         # a, e, o, é
 ]
+EMAIL = re.compile(r'(?<![\w.@/-])([Ee]-mails?)(?![\w-])')
 
 
 def texto(t):
@@ -37,7 +38,7 @@ def pagina(h):
         t = texto(corpo[i:m.start() if m else len(corpo)])
         if m and LINHA.match(m.group(0)):  # "e a <a>privacidade</a>"
             t = re.sub(r'(?<![\w-])([AaÀàEeÉéOoYyIU]|\d{1,3}) $', rf'\1{NB}', t)
-        out.append(t)
+        out.append(EMAIL.sub(r'<span style="white-space:nowrap">\1</span>', t))  # never "e-" at the end of a line and "mail" in the next
         if m:
             out.append(m.group(0))
             i = m.end()

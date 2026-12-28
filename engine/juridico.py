@@ -1,10 +1,10 @@
 """Terms of use and privacy, in plain language. Fixed text with the date of the last change."""
 import divulgacoes as dv
 import pecas
-from pages import ENDERECO_CARTAO, SITE
+from pages import ENDERECO, SITE
 
 ATUALIZADO = '2026-12-28'
-QUEM = '<b>70.473.856 (MEI)</b>, CNPJ 70.473.856/0001-60'
+QUEM = f'<b>NeuroplianceLAB</b> (MEI), CNPJ <span style="white-space:nowrap">70.473.856/0001-60</span>, com endereço comercial na {ENDERECO}'
 
 
 def sec(i, titulo, corpo, ancora=''):
@@ -16,7 +16,7 @@ def ul(*xs):
 
 
 TERMOS = [
-    ('Quem presta o serviço', f'<p>O NowHawk é um produto da NeuroplianceLAB: {QUEM}. Para falar com a gente, escreva para <b>contato@nowhawk.com</b>.</p>\n{ENDERECO_CARTAO}'),
+    ('Quem presta o serviço', f'<p>O NowHawk é um produto da {QUEM}.</p>\n<p>Para falar com a gente, escreva para <b>contato@nowhawk.com</b>.</p>'),
     ('O que você encontra aqui', '<p>O Morning Brief, um e-mail semanal, e um site com números oficiais do Brasil, calendário econômico, a reforma tributária por setor, artigos e vídeos. Tudo é gratuito, e o site não pede cadastro. Nada está à venda.</p>'),
     ('O Morning Brief', ul(
         'Sai às segundas, perto das 6h45 (horário de Brasília). Se uma edição não for aprovada a tempo, ela atrasa ou não sai naquela semana.',
@@ -37,7 +37,7 @@ TERMOS = [
 ]
 
 PRIVACIDADE = [
-    ('Quem cuida dos seus dados', f'<p>O NowHawk é um produto da NeuroplianceLAB, que responde pelos dados descritos aqui: {QUEM}. Para qualquer pedido sobre os seus dados, escreva para <b>contato@nowhawk.com</b>.</p>\n{ENDERECO_CARTAO}', ''),
+    ('Quem cuida dos seus dados', f'<p>O NowHawk é um produto da {QUEM}. É ela que responde pelos dados descritos aqui.</p>\n<p>Para qualquer pedido sobre os seus dados, escreva para <b>contato@nowhawk.com</b>.</p>', ''),
     ('O que recebemos', '<p>O único cadastro do site é o do Morning Brief. Guardamos só isto:</p>' + ul(
         '<b>Mensagens:</b> o seu e-mail, o seu nome e o que você escrever para contato@nowhawk.com.',
         '<b>Cadastro no Morning Brief:</b> o e-mail, os setores escolhidos, a data da confirmação e se cada e-mail foi entregue, aberto ou clicado. Para evitar abusos, guardamos também um código feito a partir do e-mail, que não permite lê-lo, com a hora do último pedido.',

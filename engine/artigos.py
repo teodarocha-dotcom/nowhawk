@@ -207,7 +207,7 @@ def build_artigo(a, out_dir, icon_tag):
 
 
 AUTOR = {'@type': 'Person', '@id': SITE + 'quem-faz/#tenorio', 'name': 'Tenório Rocha', 'url': SITE + 'quem-faz/',
-         'jobTitle': 'Diretor de Inteligência do NowHawk', 'image': SITE + 'assets/tenorio-rocha.jpg',
+         'jobTitle': 'Diretor de Inteligência e Editor do NowHawk', 'image': SITE + 'assets/tenorio-rocha.jpg',
          'worksFor': {'@type': 'Organization', '@id': SITE + '#org', 'name': 'NowHawk', 'url': SITE}}
 
 

@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import capa
 import pecas
-from pages import BRT, ENDERECO_CARTAO, SITE, br, esc
+from pages import BRT, SITE, br, esc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
@@ -734,8 +734,7 @@ def build_metodo(out_dir, icon_tag):
 <section class="sec" aria-labelledby="m6"><h2 id="m6">Erros e correções</h2>
 <p>Erros podem acontecer, e a própria fonte pode se corrigir depois. A página de <a href="/correcoes/">correções</a> explica como avisar e o que fazemos.</p></section>
 <section class="sec" aria-labelledby="m7"><h2 id="m7">Quem presta o serviço</h2>
-<p>O NowHawk é um produto da NeuroplianceLAB: 70.473.856 (MEI), CNPJ 70.473.856/0001-60. Para falar com a gente, escreva para contato@nowhawk.com.</p>
-{ENDERECO_CARTAO}</section>
+<p>O NowHawk é um produto da NeuroplianceLAB (MEI), CNPJ <span style="white-space:nowrap">70.473.856/0001-60</span>. Para falar com a gente, escreva para contato@nowhawk.com.</p></section>
 """
     pecas.write(out_dir, 'metodo', page(title, desc, url, about_ld(url, title, desc, trail, '2026-12-28'), icon_tag, html))
     return url
@@ -772,7 +771,7 @@ def build_correcoes(out_dir, icon_tag):
 
 
 # ---------------------------------------------------------------- who makes it
-FOUNDER_BIO = ('Tenório Rocha é Diretor de Inteligência do NowHawk, que criou para que quem decide chegue às reuniões '
+FOUNDER_BIO = ('Tenório Rocha é Diretor de Inteligência e Editor do NowHawk, que criou para que quem decide chegue às reuniões '
                'sabendo o que mudou, sem gastar a manhã garimpando notícias. É estrategista de comunicação, escritor e '
                'construtor de inovação focada em pessoas. Em 22 anos de carreira, trabalhou para diversas marcas nacionais e'
                ' multinacionais. Também fundou a Psemente Saúde Mental e a CyberSaber, plataforma gratuita de prevenção a '
@@ -782,11 +781,11 @@ FOUNDER_BIO = ('Tenório Rocha é Diretor de Inteligência do NowHawk, que criou
 def build_quem_faz(out_dir, icon_tag):
     url = SITE + 'quem-faz/'
     title = 'Quem faz o NowHawk: Tenório Rocha | NowHawk'
-    desc = ('Tenório Rocha é Diretor de Inteligência do NowHawk. Estrategista de comunicação e construtor de inovação focada em '
+    desc = ('Tenório Rocha é Diretor de Inteligência e Editor do NowHawk. Estrategista de comunicação e construtor de inovação focada em '
             'pessoas, tem 22 anos de carreira.')
     trail = [('Início', SITE), ('Quem faz', url)]
     person = {'@type': 'Person', '@id': url + '#tenorio', 'name': 'Tenório Rocha', 'url': url,
-              'jobTitle': 'Diretor de Inteligência do NowHawk', 'description': FOUNDER_BIO,
+              'jobTitle': 'Diretor de Inteligência e Editor do NowHawk', 'description': FOUNDER_BIO,
               'knowsAbout': ['inteligência para negócios', 'estratégia de comunicação', 'inovação focada em pessoas', 'escrita',
                              'saúde mental'],
               'image': SITE + 'assets/tenorio-rocha.jpg', 'worksFor': pecas.ORG}
@@ -798,11 +797,10 @@ def build_quem_faz(out_dir, icon_tag):
     html = f"""{crumbs(trail)}
 <div class="pf"><figure><img class="ret" src="/assets/tenorio-rocha.webp" width="880" height="1100" alt="{capa.ALT}"></figure>
 <div><h1>Tenório Rocha</h1>
-<p class="crg">Diretor de Inteligência do NowHawk</p>
+<p class="crg">Diretor de Inteligência e Editor</p>
 <p>{FOUNDER_BIO}</p></div></div>
 <section class="sec" aria-labelledby="q1"><h2 id="q1">Fale com a gente</h2>
-<p>Escreva para contato@nowhawk.com. No Instagram, o NowHawk está em <a href="https://www.instagram.com/nowhawkintelligence/" rel="noopener">@nowhawkintelligence</a>.</p>
-{ENDERECO_CARTAO}</section>
+<p>Escreva para contato@nowhawk.com. No Instagram, o NowHawk está em <a href="https://www.instagram.com/nowhawkintelligence/" rel="noopener">@nowhawkintelligence</a>.</p></section>
 """
     h = page(title, desc, url, ld, icon_tag, html).replace('</style>', capa.CSS_CAPA + '</style>', 1)
     pecas.write(out_dir, 'quem-faz', h)
