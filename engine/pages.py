@@ -208,7 +208,7 @@ def build_indicadores(data, out_dir, home_html):
 <link rel="preload" href="/assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}{pecas.EXTRA_CSS}</style>
 <script type="application/ld+json">{ld_txt}</script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="e9d4a90c-9717-4183-8d10-47822b18810d" data-domains="nowhawk.com,www.nowhawk.com"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e9d4a90c-9717-4183-8d10-47822b18810d" data-domains="nowhawk.com,www.nowhawk.com" data-exclude-hash="true"></script>
 </head>
 <body>
 %TOPO:pt%<main class="w">
@@ -420,7 +420,7 @@ def build_expectativas(data, out_dir, home_html):
 <link rel="preload" href="/assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>{css}</style>
 <script type="application/ld+json">{ld_txt}</script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="e9d4a90c-9717-4183-8d10-47822b18810d" data-domains="nowhawk.com,www.nowhawk.com"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e9d4a90c-9717-4183-8d10-47822b18810d" data-domains="nowhawk.com,www.nowhawk.com" data-exclude-hash="true"></script>
 </head>
 <body>
 %TOPO:pt%<main class="w">

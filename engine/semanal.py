@@ -5,6 +5,7 @@
 - /morning-brief/confirmar/ and /morning-brief/preferencias/: opened from the link in the e-mail.
 Also gives the home page its three blocks. Standard library only.
 """
+import re
 import json
 import os
 from datetime import date, datetime, timedelta
@@ -126,6 +127,11 @@ def pagina(out_dir, icon, rel, title, desc, corpo, ld, form=False, busca=True, c
     h = h.replace('</style>', CSS + '</style>', 1)
     if foto:
         h = h.replace(f'{SITE}assets/{pecas.OG["pt"]}">', foto + '">')
+    if not busca:  # the pages opened from the e-mail carry a signed link in the address: nothing is counted there
+        h, n = re.subn(r'<script defer src="https://cloud\.umami\.is/script\.js"[^>]*></script>\n?', '', h)
+        assert n == 1
+        h = h.replace(' https://cloud.umami.is;', ';').replace(' https://gateway.umami.is;', f' {API};') if form else h
+        assert 'umami' not in h, rel
     if form:
         h = h.replace('https://gateway.umami.is;', f'https://gateway.umami.is {API};')
         h = h.replace('</head>', '<script src="/assets/cadastro.js" defer></script>\n</head>', 1)

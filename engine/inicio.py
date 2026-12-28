@@ -366,7 +366,7 @@ def monta(data, lang, now):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script>
 <script src="/assets/medir.js" defer></script>
 {'<script src="/assets/cadastro.js" defer></script>' if lang == 'pt' else ''}
-<script defer src="https://cloud.umami.is/script.js" data-website-id="e9d4a90c-9717-4183-8d10-47822b18810d" data-domains="nowhawk.com,www.nowhawk.com"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e9d4a90c-9717-4183-8d10-47822b18810d" data-domains="nowhawk.com,www.nowhawk.com" data-exclude-hash="true"></script>
 </head>
 <body>
 {parte('desenhos.svg')}
