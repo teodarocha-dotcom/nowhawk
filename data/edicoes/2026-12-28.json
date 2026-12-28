@@ -1,0 +1,223 @@
+{
+ "data": "2026-12-28",
+ "fechada": "2026-12-28",
+ "assunto": "Inadimplência recorde, limite no fim de semana e hora mais cara",
+ "abertura": "Mais atraso no crédito, limite novo para o dinheiro do fim de semana e hora de trabalho mais cara.",
+ "gerais": [
+  {
+   "tema": "Crédito",
+   "peso": 5,
+   "titulo": "A inadimplência do crédito é a maior desde o início da série, em 2011",
+   "fato": "De cada R$ 100 emprestados no país, R$ 5,19 estavam em novembro em contratos com mais de 90 dias de atraso. Um ano antes, eram R$ 4,24. O atraso é maior entre as famílias, 6,3%, do que entre as empresas, 3,3%.",
+   "muda": "Quem vende a prazo ao consumidor sente primeiro: é hora de rever limite, prazo e cobrança antes das vendas de janeiro. Quem vai tomar crédito encontra, nas linhas livres para empresas, juro médio de 25,0% ao ano.",
+   "fontes": [
+    [
+     "Banco Central, estatísticas de crédito, 28/12/2026",
+     "https://www.bcb.gov.br/estatisticas/estatisticasmonetariascredito"
+    ],
+    [
+     "Série 21082, consultada mês a mês pelo NowHawk",
+     "https://dadosabertos.bcb.gov.br/dataset/21082-inadimplencia-da-carteira-de-credito---total"
+    ]
+   ]
+  },
+  {
+   "tema": "Pagamentos",
+   "peso": 5,
+   "titulo": "O dinheiro que entra no fim de semana terá limite para sair",
+   "fato": "A partir de 1º de março, o que uma empresa receber à noite, no fim de semana ou em feriado só poderá pagar até R$ 30 mil antes do dia útil seguinte. Para pessoas e empresários individuais, como o MEI, o limite é de R$ 7 mil. O saldo que já estava na conta não entra na regra.",
+   "muda": "Quem vende no sábado e paga fornecedor no domingo precisa deixar saldo antes ou pedir um limite maior, que o banco só libera depois de avaliar o risco. Entre 1º de janeiro e 28 de fevereiro, os bancos têm de avisar os clientes sobre os novos limites.",
+   "fontes": [
+    [
+     "Resolução BCB nº 639, de 18/12/2026",
+     "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=639"
+    ]
+   ],
+   "nota": "À noite, na resolução, é das 20h às 6h."
+  },
+  {
+   "tema": "Folha de pagamento",
+   "peso": 4,
+   "titulo": "No salário mínimo, o mês sobe 7,5% e a hora sobe 12,6%",
+   "fato": "Na sexta, 1º de janeiro, o mínimo passa de R$ 1.621 para R$ 1.743. A hora, que era de R$ 7,37 no decreto de 2026, vai a R$ 8,30, porque o limite da semana de trabalho caiu de 44 para 42 horas neste mês. Em 16 de dezembro de 2027, com 40 horas, vai a R$ 8,72.",
+   "muda": "Quem paga por hora, plantão ou hora extra precisa de mais do que 7,5% no orçamento da folha. Contrato de serviço com mão de obra pede duas contas em 2027, uma para janeiro e outra para dezembro. Confira com o departamento pessoal se o acordo coletivo tem regra própria.",
+   "fontes": [
+    [
+     "Decreto nº 13.219, de 23/12/2026",
+     "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm"
+    ],
+    [
+     "Emenda Constitucional nº 141, de 16/10/2026",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm"
+    ],
+    [
+     "Decreto nº 12.797, com os valores de 2026",
+     "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm"
+    ]
+   ],
+   "nota": "Percentuais: cálculo do NowHawk."
+  }
+ ],
+ "setores": {
+  "agro": {
+   "tema": "Carne bovina",
+   "peso": 4,
+   "titulo": "O Brasil embarcou 21% menos carne bovina congelada e recebeu quase o mesmo",
+   "fato": "Foram 227 mil toneladas em novembro, com receita de US$ 1,53 bilhão. Em um ano, o volume caiu 20,6% e a receita, 0,5%, porque o preço médio subiu 25%, para US$ 6.742 por tonelada.",
+   "muda": "Para quem fornece gado, ração, embalagem ou frete, o que conta é o volume, e ele encolheu. Acompanhe o dado de dezembro antes de fechar o primeiro trimestre.",
+   "fontes": [
+    [
+     "Comex Stat, do Ministério do Desenvolvimento, dados de novembro",
+     "https://comexstat.mdic.gov.br/"
+    ]
+   ],
+   "nota": "Comparação e preço médio: cálculo do NowHawk."
+  },
+  "energia": {
+   "tema": "Conta de luz",
+   "peso": 3,
+   "titulo": "A conta de luz começa 2027 sem cobrança extra",
+   "fato": "A Aneel manteve a bandeira verde em janeiro. Ela vale desde outubro, com chuva e reservatórios em nível favorável.",
+   "muda": "O orçamento de energia de janeiro dispensa o adicional. A bandeira é decidida mês a mês, então a previsão do trimestre ainda pede uma folga.",
+   "fontes": [
+    [
+     "Aneel, 23/12/2026",
+     "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/ano-novo-comeca-com-bandeira-tarifaria-verde-em-janeiro"
+    ]
+   ]
+  },
+  "financas": {
+   "tema": "Crédito para empresas",
+   "peso": 4,
+   "titulo": "O crédito livre para empresas está parado há um ano",
+   "fato": "O saldo ficou em R$ 1,6 trilhão em novembro, estável em 12 meses. No mesmo período, a inflação foi de 4,82% e o saldo das famílias subiu 7,9%, para R$ 2,6 trilhões.",
+   "muda": "Descontada a inflação, a carteira de empresas encolheu. O crescimento está apoiado nas famílias, que são as que mais atrasam. Quem vende crédito ou serviço financeiro para empresas disputa um mercado menor.",
+   "fontes": [
+    [
+     "Banco Central, estatísticas de crédito, 28/12/2026",
+     "https://www.bcb.gov.br/estatisticas/estatisticasmonetariascredito"
+    ],
+    [
+     "IBGE, IPCA de novembro",
+     "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+    ]
+   ]
+  },
+  "industria": {
+   "tema": "Matéria-prima",
+   "peso": 5,
+   "titulo": "O polietileno dos Estados Unidos fica mais caro para importar em 30 de dezembro",
+   "fato": "Em 30 de dezembro, o direito antidumping para a maioria dos fabricantes americanos passa de US$ 199,04 para US$ 711,39 por tonelada. Para o Canadá, vai de US$ 238,49 para US$ 323,16.",
+   "muda": "A resina é matéria-prima de embalagem, tubo, filme agrícola e peça de carro. Quem importa, ou compra de quem importa, deve conferir a origem e o prazo de cada contrato. Dois fabricantes dos Estados Unidos têm valor menor, de US$ 207,59: a tabela está na resolução.",
+   "fontes": [
+    [
+     "Resolução Gecex nº 1.005, de 22/12/2026, no Diário Oficial",
+     "https://www.in.gov.br/en/web/dou/-/resolucao-gecex-n-1.005-de-22-de-dezembro-de-2026-752367984"
+    ]
+   ]
+  },
+  "publico": {
+   "tema": "Contratos públicos",
+   "peso": 4,
+   "titulo": "Contrato público com mão de obra tem até outubro para se ajustar à semana de 40 horas",
+   "fato": "A Emenda Constitucional 141 deu um ano, até 16 de outubro de 2027, para União, estados e municípios assinarem o aditivo que recompõe o custo desses contratos. O trabalhador passa à jornada nova quando o aditivo sai ou, sem ele, no fim do prazo.",
+   "muda": "Fornecedor de limpeza, vigilância, manutenção e obra deve levar a conta do novo custo ao órgão já no começo do ano. O gestor público precisa prever essa despesa no orçamento de 2027.",
+   "fontes": [
+    [
+     "Emenda Constitucional nº 141, art. 9º",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm"
+    ]
+   ],
+   "nota": "Vale para contratos em vigor em 16/10/2026."
+  },
+  "varejo": {
+   "tema": "Renda das famílias",
+   "peso": 4,
+   "titulo": "De cada R$ 100 de renda das famílias, quase R$ 29 vão para pagar dívida",
+   "fato": "O comprometimento da renda foi de 28,9% em outubro, 1 ponto percentual acima de um ano antes. No mesmo mês, 7 das 8 atividades do varejo venderam menos que em setembro. Só supermercados e alimentos cresceram, 1,1%.",
+   "muda": "Sobra menos para compra parcelada. Em um ano, móveis e eletrodomésticos caíram 13,6% em volume. Vale dosar o estoque e o prazo das liquidações de janeiro.",
+   "fontes": [
+    [
+     "Banco Central, estatísticas de crédito, 28/12/2026",
+     "https://www.bcb.gov.br/estatisticas/estatisticasmonetariascredito"
+    ],
+    [
+     "IBGE, Pesquisa Mensal de Comércio, 08/12/2026",
+     "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48932-em-outubro-comercio-varejista-registra-variacao-de-0-1"
+    ]
+   ]
+  }
+ },
+ "numeros": [
+  [
+   "Selic",
+   "13,75%",
+   "ao ano, em 28/12"
+  ],
+  [
+   "Dólar",
+   "R$ 5,67",
+   "taxa do Banco Central em 28/12"
+  ],
+  [
+   "IPCA em 12 meses",
+   "4,82%",
+   "até novembro"
+  ],
+  [
+   "PIB esperado em 2027",
+   "0,60%",
+   "há 4 semanas, 0,90%"
+  ],
+  [
+   "IPCA esperado em 2027",
+   "5,38%",
+   "há 4 semanas, 5,19%"
+  ]
+ ],
+ "agenda": [
+  [
+   "2026-12-29",
+   "Desemprego, na PNAD Contínua (IBGE)"
+  ],
+  [
+   "2026-12-30",
+   "Começa o novo antidumping do polietileno"
+  ],
+  [
+   "2027-01-01",
+   "Salário mínimo de R$ 1.743"
+  ],
+  [
+   "2027-01-04",
+   "Boletim Focus (Banco Central)"
+  ],
+  [
+   "2027-01-07",
+   "Produção da indústria em novembro (IBGE)"
+  ]
+ ],
+ "perguntas": [
+  [
+   "Quanto é o salário mínimo em 2027?",
+   "R$ 1.743 por mês a partir de 1º de janeiro de 2027, ou R$ 8,30 por hora. Em 16 de dezembro de 2027, a hora vai a R$ 8,72. Está no Decreto nº 13.219."
+  ],
+  [
+   "Qual é o limite para usar o dinheiro recebido no fim de semana?",
+   "A partir de 1º de março de 2027, até R$ 30 mil para empresas e R$ 7 mil para pessoas e empresários individuais, antes do dia útil seguinte. Vale também para a noite, das 20h às 6h, e para feriados. Está na Resolução BCB nº 639."
+  ],
+  [
+   "Quanto está a inadimplência do crédito no Brasil?",
+   "5,19% em novembro de 2026, contando contratos com mais de 90 dias de atraso. É a maior taxa desde o início da série do Banco Central, em março de 2011."
+  ],
+  [
+   "Quando sobe o antidumping do polietileno?",
+   "Em 30 de dezembro de 2026. Para a maioria dos fabricantes dos Estados Unidos, passa de US$ 199,04 para US$ 711,39 por tonelada. Está na Resolução Gecex nº 1.005."
+  ]
+ ],
+ "aprovacao": {
+  "por": "Tenório Rocha",
+  "em": "2026-12-28",
+  "selo": "a6c27f1d858f7305cf75"
+ }
+}

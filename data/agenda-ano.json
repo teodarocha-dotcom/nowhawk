@@ -1,0 +1,88 @@
+{
+ "fonte": "IBGE, calendário de divulgações",
+ "de": "2027-01-01",
+ "ate": "2027-12-31",
+ "ibge": [
+  {
+   "data": "2027-01-07",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "11/2026",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-01-12",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "12/2026",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-01-13",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "11/2026",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-01-15",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "11/2026",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-01-29",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "12/2026",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-02-03",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "12/2026",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-02-16",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "12/2026",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-02-17",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "12/2026",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-03-02",
+   "hora": "",
+   "nome": "PIB do trimestre",
+   "produto": "Sistema de Contas Nacionais Trimestrais",
+   "ref": "10/2026 a 12/2026",
+   "fonte": "IBGE",
+   "url": ""
+  }
+ ]
+}

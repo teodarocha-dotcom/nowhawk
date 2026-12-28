@@ -1,0 +1,53 @@
+name: Morning Brief
+# The weekly e-mail. On Mondays it runs before 6:45 (Brasília) and schedules the edition of the day for 6:45.
+# It sends nothing unless the edition has the seal of approval and "ligado" is true in data/envio.json.
+on:
+  schedule:
+    - cron: '17 8 * * 1'   # 05:17 in Brasília
+    - cron: '47 8 * * 1'   # 05:47, if the first one failed or was late
+    - cron: '23 9 * * 1'   # 06:23
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'teste = um e-mail só para o dono; enviar = aos leitores, se todas as travas estiverem abertas'
+        required: true
+        default: teste
+        type: choice
+        options: [teste, enviar]
+permissions:
+  contents: read
+concurrency:
+  group: brief
+  cancel-in-progress: false
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Morning Brief
+        env:
+          MODO: ${{ inputs.modo || 'enviar' }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          BRIEF_TEST_TO: ${{ secrets.BRIEF_TEST_TO }}
+        run: |
+          case "$MODO" in
+            teste|enviar) python3 engine/envio.py "$MODO" ;;
+            *) echo "modo desconhecido"; exit 2 ;;
+          esac
+      - name: Remember that this edition was sent
+        run: |
+          [ -e data/enviadas.json ] || exit 0
+          git config user.name "NowHawk"
+          git config user.email "contato@nowhawk.com"
+          git add data/enviadas.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Morning Brief enviado"
+          for i in 1 2 3; do
+            if git pull --rebase --quiet origin main && git push --quiet origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 4
+          done
+          exit 1

@@ -1,8 +1,7 @@
 name: Manutencao
-# Keeps the maintenance notice on air.
+# Puts the maintenance notice on air in place of the whole site. Runs only by hand.
+# To keep the notice on air, disable site.yml first. To bring the site back, enable site.yml and run it.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

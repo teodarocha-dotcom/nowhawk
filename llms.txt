@@ -1,0 +1,52 @@
+# NowHawk
+
+> NowHawk is a free information service for people who make decisions in companies in Brazil. Every Monday at 6:45 (Brasília), the Morning Brief brings by e-mail, in Portuguese, three facts of the week for business in Brazil and one signal for each sector the reader chooses. The website adds Brazil's official numbers, the economic calendar, the 2027 tax reform by sector, articles and videos. Every line shows its source. Tagline: "Saiba antes da reunião." (Know before the meeting.)
+
+How it is made: NowHawk writes its own text from official sources (Banco Central do Brasil, IBGE, laws, the official gazette), separates the fact from its own assessment, and a person approves each edition before it goes out. It does not copy or translate news headlines. Nothing is for sale.
+
+## Morning Brief and sectors
+
+- [Morning Brief](https://nowhawk.com/morning-brief/): what the weekly e-mail brings, the free sign-up and every edition, one page each at https://nowhawk.com/morning-brief/YYYY-MM-DD/ (the Monday of the week).
+- [Setores](https://nowhawk.com/setores/): the signal of the week, the next official dates and what the tax reform changes in [agribusiness](https://nowhawk.com/setores/agro/), [energy and climate](https://nowhawk.com/setores/energia/), [financial services](https://nowhawk.com/setores/financas/), [industry and logistics](https://nowhawk.com/setores/industria/), [public sector](https://nowhawk.com/setores/publico/) and [retail](https://nowhawk.com/setores/varejo/).
+
+## Numbers and dates
+
+- [Selic, dólar e IPCA hoje](https://nowhawk.com/indicadores/): Brazil's Selic target rate, the commercial dollar and 12-month IPCA inflation, each with its official source and date.
+- [O que o mercado espera (Boletim Focus)](https://nowhawk.com/expectativas/): the Banco Central do Brasil's Focus survey medians for the Selic, IPCA inflation, the dollar and GDP, year by year, with the change over four weeks and the expected Selic path meeting by meeting.
+- [Boletim Focus, semana a semana](https://nowhawk.com/boletim-focus/): every weekly Focus report since August 2026, one page each at https://nowhawk.com/boletim-focus/YYYY-MM-DD/ (publication date), with what changed in one week and in four.
+- [IPCA, mês a mês](https://nowhawk.com/ipca/): every monthly IPCA from IBGE (in the month, in the year, in 12 months), one page each at https://nowhawk.com/ipca/YYYY-MM/.
+- [Copom: próxima reunião e Selic](https://nowhawk.com/copom/): the Selic target in force and since when, the date of the next Copom meeting, the calendar of meetings with each decision, and what the Focus survey expects for each coming meeting.
+- [Agenda econômica da semana](https://nowhawk.com/agenda/): this week's and next week's official releases in Brazil (IBGE calendar, Boletim Focus, Copom decision and minutes).
+- [Calendário econômico do ano](https://nowhawk.com/calendario-economico/): the confirmed dates of the year in Brazil, month by month. Only dates already confirmed by the source are listed. Calendar file: https://nowhawk.com/calendario-economico.ics
+- [Calendário do IPCA 2027](https://nowhawk.com/calendario-ipca-2027/): when the IPCA and the IPCA-15 come out in 2027. Calendar file: https://nowhawk.com/calendario-ipca.ics
+- [Reforma tributária em 2027, setor por setor](https://nowhawk.com/reforma-tributaria-2027/): Brazil's consumption tax reform in 2027. Collection of CBS, IBS and Imposto Seletivo postponed from January 1 to March 1, 2027 (STF, December 21, 2026; still to be judged by the full court). CBS standard rate 10.4%, IBS 0.1%, and what changes in nine sectors, each line with the article of the law or the source.
+- [Selic, dólar e IPCA no seu site](https://nowhawk.com/seu-site/): a free box with Selic, dollar and IPCA that any site can embed.
+
+## In English and Spanish
+
+- [NowHawk, in English](https://nowhawk.com/en/) and [en español](https://nowhawk.com/es/): the home page in both languages.
+- [Brazil interest rate today](https://nowhawk.com/en/brazil-interest-rate/): the Selic rate in force, the Copom meeting schedule with each decision, the Selic history since 2025 and the market forecast.
+- [Brazil inflation rate](https://nowhawk.com/en/brazil-inflation-rate/): the IPCA month by month, by year and in 12 months, with the date of the next release.
+- [Brazil economic forecast](https://nowhawk.com/en/brazil-economic-forecast/): what the Focus survey expects for USD/BRL, the Selic, inflation, GDP and unemployment, year by year.
+- [Brazil economic calendar](https://nowhawk.com/en/brazil-economic-calendar/): the confirmed dates of the year (IBGE and Banco Central do Brasil).
+
+## Articles and videos
+
+- [Artigos](https://nowhawk.com/artigos/): long-form texts on decision making, information and the economy, each number with its source.
+- [O alerta e a decisão: o que as empresas podem aprender com a inteligência de Estado](https://nowhawk.com/artigos/o-alerta-e-a-decisao-inteligencia-de-estado/): signed by Tenório Rocha, Director of Intelligence at NowHawk. What state intelligence and counterintelligence change for a company, from the public Abin report for 2027-2028.
+- [Guerras, IA e terras raras: o que 2026 deixa para os negócios em 2027](https://nowhawk.com/artigos/guerras-ia-e-terras-raras-2026/): full text of the documentary (9:39, https://youtu.be/LjzhA3D0P4c): the Strait of Hormuz, AI chips and rare-earth magnets, and what each one changes in nine sectors in Brazil.
+- [Tomada de decisão na era do excesso de informação](https://nowhawk.com/artigos/tomada-de-decisao-na-era-do-excesso-de-informacao/): Herbert Simon (1971) on the poverty of attention; Gloria Mark (UC Irvine), Microsoft Work Trend Index 2023 and McKinsey 2019 on how little attention decision makers have left.
+- [Vídeos](https://nowhawk.com/videos/): the videos of the NowHawk channel, including the documentary "O futuro do mundo: o que já está decidido e o que ninguém sabe" (12:23, https://youtu.be/M_p4h4tRHg4) and "O PIS e a Cofins vão acabar" (4:05, https://youtu.be/zANiR9cs8QI).
+
+## About
+
+- [Nossos padrões](https://nowhawk.com/metodo/): sources, own wording, a person who approves every edition, article and video, no investment advice, no political side.
+- [Correções](https://nowhawk.com/correcoes/): how to report a mistake, the right of reply and the record of corrections.
+- [Quem faz](https://nowhawk.com/quem-faz/): Tenório Rocha, Director of Intelligence and creator of NowHawk. NowHawk is a product of NeuroplianceLAB.
+- [Imprensa](https://nowhawk.com/imprensa/): today's numbers in ready-to-quote sentences and press contact (contato@nowhawk.com).
+- [YouTube](https://www.youtube.com/@nowhawk), [LinkedIn](https://www.linkedin.com/company/nowhawk/), [Instagram](https://www.instagram.com/nowhawkintelligence/).
+- [Terms (Portuguese)](https://nowhawk.com/termos/), [Privacy (Portuguese)](https://nowhawk.com/privacidade/), [Sitemap](https://nowhawk.com/sitemap.xml).
+
+## Data
+
+- [Numbers as JSON](https://nowhawk.com/data/numeros.json): Selic target and commercial dollar (Banco Central do Brasil), 12-month IPCA (IBGE) and Focus survey medians (Banco Central do Brasil, Open Database License), each with its source and date. Updated every day.

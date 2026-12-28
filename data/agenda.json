@@ -1,0 +1,61 @@
+{
+ "fonte": "IBGE, calendário de divulgações",
+ "de": "2026-12-14",
+ "ate": "2027-01-18",
+ "ibge": [
+  {
+   "data": "2026-12-23",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2026-12-29",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-01-07",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-01-12",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-01-13",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-01-15",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "",
+   "fonte": "IBGE",
+   "url": ""
+  }
+ ]
+}

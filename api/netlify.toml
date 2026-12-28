@@ -1,0 +1,8 @@
+# NowHawk API: the weekly Morning Brief list. Four functions, no build step.
+[build]
+  publish = "public"
+  command = "echo sem build"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
