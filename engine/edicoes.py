@@ -169,6 +169,12 @@ def proxima(hoje=None):
     return hoje + timedelta(days=(7 - hoje.weekday()) % 7 or 7)
 
 
+def da_semana(ed, hoje=None):
+    """Is this the edition of the current week? If a Monday passes without a new one, the site says "última edição" instead."""
+    hoje = hoje or datetime.now(BRT).date()
+    return (hoje - date.fromisoformat(ed['data'])).days < 7
+
+
 def extenso(d, ano=True):
     return f'{d.day}{"º" if d.day == 1 else ""} de {MESES[d.month - 1]}' + (f' de {d.year}' if ano else '')
 

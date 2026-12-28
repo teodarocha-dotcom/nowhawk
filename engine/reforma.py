@@ -110,8 +110,10 @@ CSS = '.st{padding:44px 0 0;scroll-margin-top:-20px}.st h3{font:400 clamp(25px,3
 
 def semana(s):
     """From the sector in the reform to the page of the sector, when it has one."""
-    from edicoes import NOME
-    return f'<p class="ir"><a href="/setores/{s}/">{esc(NOME[s])} nesta semana</a></p>' if s in NOME else ''
+    import edicoes
+    eds = edicoes.no_ar()
+    resto = ' nesta semana' if eds and edicoes.da_semana(eds[0]) else ': o último sinal'
+    return f'<p class="ir"><a href="/setores/{s}/">{esc(edicoes.NOME[s])}{resto}</a></p>' if s in edicoes.NOME else ''
 
 
 def build(out_dir, icon_tag, today):

@@ -156,7 +156,7 @@ def build_hub(out_dir, icon, eds):
     corpo += f'<section class="pl" id="receber" aria-label="Cadastro">{cadastro()}</section>\n<p class="note">A próxima edição sai na segunda, {extenso(prox, False)}.</p>\n'
     if ult:
         itens = ''.join(f'<li><a href="/morning-brief/{ult["data"]}/#{"s" + str(i)}"><b>{m(s["titulo"])}</b><span>{esc(s["tema"])}, peso {s["peso"]} de 5</span></a></li>' for i, s in enumerate(ult['gerais'], 1))
-        corpo += (f'<section class="sec" aria-labelledby="b1"><h2 id="b1">A edição da semana</h2><p>{titulo_ed(ult)}.</p><ul class="days">{itens}</ul>'
+        corpo += (f'<section class="sec" aria-labelledby="b1"><h2 id="b1">{"A edição da semana" if edicoes.da_semana(ult) else "A última edição"}</h2><p>{titulo_ed(ult)}.</p><ul class="days">{itens}</ul>'
                   f'<p class="go"><a href="/morning-brief/{ult["data"]}/">Ler a edição inteira</a></p></section>\n')
     corpo += ('<section class="sec" aria-labelledby="b2"><h2 id="b2">O que vem em cada edição</h2><ul class="chg">'
               '<li><b>3 sinais para todos:</b> o fato, o que muda para o seu negócio, o peso de 1 a 5 e a fonte.</li>'
@@ -235,7 +235,7 @@ def build_setores(out_dir, icon, eds):
               f'O que mexe com {quem}: o sinal da semana, as próximas datas oficiais e a reforma tributária em 2027.')
         c = f'{dv.crumbs(trail2)}\n<h1>{esc(n)}.</h1>\n<p class="lead">O que mexe com {esc(quem)}, com a fonte de cada linha.</p>\n'
         if meus:
-            c += f'<h2 class="bl">O sinal da semana</h2>\n{sinal(meus[0][1], "Semana de " + extenso(dia(meus[0][0]), False))}'
+            c += f'<h2 class="bl">{"O sinal da semana" if edicoes.da_semana(meus[0][0]) else "O último sinal"}</h2>\n{sinal(meus[0][1], "Semana de " + extenso(dia(meus[0][0]), False))}'
             c += f'<p class="go"><a href="/morning-brief/{meus[0][0]["data"]}/">Ler a edição inteira</a></p>\n'
         c += f'<section class="pl" aria-labelledby="v1"><h2 id="v1" style="font:400 clamp(30px,4vw,40px)/1.08 var(--serif);margin:0 0 20px">Receba toda segunda.</h2>{cadastro((s,))}</section>\n'
         prox, vistos = [], set()

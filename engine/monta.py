@@ -83,7 +83,8 @@ def main(out):
 
 # addresses that were on air until December 2026 and people may still have: where each one goes now
 MUDOU = {'exemplo': '/morning-brief/', 'radar-executivo': '/morning-brief/', 'conjuntura': '/morning-brief/', 'termometro': '/setores/', 'bem-vindo': '/morning-brief/',
-         'teste/confirmar': '/morning-brief/', 'en/big-picture': '/en/', 'setores/saude': '/setores/', 'setores/tecnologia': '/setores/', 'setores/midia': '/setores/'}
+         'teste/confirmar': '/morning-brief/', 'en/big-picture': '/en/', 'setores/saude': '/setores/', 'setores/tecnologia': '/setores/', 'setores/midia': '/setores/',
+         'videos/carro-flex-ou-eletrico-qual-polui-mais': '/videos/'}  # that video left YouTube
 
 
 def mudou(out):

@@ -7,6 +7,8 @@
 The locks, all of them: "ligado" is true in data/envio.json; today is Monday and there is an edition with today's date;
 the edition follows the rules and has the seal of approval (engine/edicoes.py); it was not sent yet. If one is closed,
 nothing goes out and the run ends in peace: a week without an edition is better than a week with a wrong one.
+Two more, checked against the real services right before the first e-mail: the page of the edition is on the site, and the
+link to change sectors or leave, signed here, is accepted by the API (both need the same Resend key).
 
 The log and the files in this repository are public: they never show an address, a sector with readers or how many
 readers there are. Standard library only.
@@ -219,6 +221,44 @@ def carta(cfg, ed, email, setores, assunto_extra=''):
             'headers': {'List-Unsubscribe': f'<{API}/api/sair?t={t}>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click'}}
 
 
+def pagina_no_ar(ed, minutos=20):
+    """The e-mail links to the page of the edition: wait for it, and never send a link that opens a 404."""
+    url = f'{SITE}/morning-brief/{ed["data"]}/'
+    passo = float(os.environ.get('ESPERA_PAGINA', '30'))
+    for n in range(int(minutos * 60 / 30)):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f'{url}?v={int(time.time())}', headers={'User-Agent': 'NowHawkBrief/2'}), timeout=30) as r:
+                if r.status == 200:
+                    return True
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        time.sleep(passo)
+    return False
+
+
+def saida_funciona(ed):
+    """Does the API open a link signed here? With another Resend key on Netlify it answers 400, and nobody could leave the list.
+    The address below is ours and is not a reader: the API only says that it is not on the list."""
+    dados = json.dumps({'t': assina('conferencia@nowhawk.com', [], ed['data'])}).encode()
+    for n in range(4):
+        req = urllib.request.Request(f'{API}/api/preferencias', data=dados, method='POST',
+                                     headers={'Origin': SITE, 'Content-Type': 'text/plain', 'User-Agent': 'NowHawkBrief/2'})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read()).get('ok') is True
+        except urllib.error.HTTPError as err:
+            if err.code in (400, 403, 410):
+                return False
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            pass
+        time.sleep(5 * (n + 1) * float(os.environ.get('RESEND_PAUSA', '0.6')) / 0.6)
+    return False
+
+
+SEM_SAIDA = ('nada enviado: o link de trocar setor ou sair não abre. A chave RESEND_API_KEY do GitHub tem de ser a mesma do Netlify '
+             '(projeto nowhawk-api)')
+
+
 def le(caminho, padrao):
     try:
         with open(caminho, encoding='utf-8') as f:
@@ -241,6 +281,12 @@ def enviar(cfg, agora=None):
     hh, mm = map(int, cfg['hora'].split(':'))
     marcada = agora.replace(hour=hh, minute=mm, second=0, microsecond=0)
     quando = {'scheduled_at': marcada.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')} if agora < marcada - timedelta(minutes=3) else {}
+    if not pagina_no_ar(ed):
+        print('nada enviado: a página da edição ainda não está no site', file=sys.stderr)
+        return 1  # the next run of the morning tries again
+    if not saida_funciona(ed):
+        print(SEM_SAIDA, file=sys.stderr)
+        return 1
     falhou = False
     for email, setores in leitores(cfg):
         # the same edition to the same address has the same key: if the run stops halfway and starts again, nobody gets it twice
@@ -277,6 +323,9 @@ def main(argv):
         erros = edicoes.confere(ed)
         if erros:
             print('\n'.join(erros))
+            return 1
+        if not saida_funciona(ed):
+            print(SEM_SAIDA)
             return 1
         resend('POST', '/emails', carta(cfg, ed, para, [s for s in ed['setores']], '[Teste] '))
         print('teste enviado')

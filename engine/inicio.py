@@ -254,17 +254,17 @@ def cartao_edicao(e):
     itens = ''.join(f'<li><a href="/morning-brief/{e["data"]}/#s{i}"><small><i class="{semanal.classe(s["peso"])}" aria-hidden="true"></i>{esc(s["tema"])}, peso {s["peso"]} de 5</small>{semanal.m(s["titulo"])}</a></li>'
                     for i, s in enumerate(e['gerais'], 1))
     return (f'<div class="hh"><h2 id="hoje-t">{falcao(32.4, "#0A0F24")}Morning Brief</h2><span>{edicoes.extenso(semanal.dia(e), False)}</span></div>'
-            f'<ol class="ed">{itens}</ol><p class="px"><a href="/morning-brief/{e["data"]}/">Ler a edição da semana</a></p>')
+            f'<ol class="ed">{itens}</ol><p class="px"><a href="/morning-brief/{e["data"]}/">{"Ler a edição da semana" if edicoes.da_semana(e) else "Ler a última edição"}</a></p>')
 
 
 def receber():
-    return ('<section class="rec" id="receber" aria-labelledby="rec-t"><div class="w"><div><h2 class="big" id="rec-t">Escolha os seus setores.</h2>'
+    return ('<section class="rec" id="receber" aria-labelledby="rec-t"><span id="teste"></span><div class="w"><div><h2 class="big" id="rec-t">Escolha os seus setores.</h2>'
             f'<p class="lead">Os 3 sinais gerais vêm sempre. A próxima edição sai na segunda, {edicoes.extenso(edicoes.proxima(), False)}.</p></div>{semanal.cadastro(i="h")}</div></section>\n')
 
 
 def por_setor(e):
     itens = ''.join(f'<a href="/setores/{s}/"><small>{esc(n)}</small><h3>{semanal.m(e["setores"][s]["titulo"])}</h3></a>' for s, n, _ in edicoes.SETORES if s in e['setores'])
-    return ('<section class="pse" aria-labelledby="pse-t"><div class="w"><div class="hd"><h2 class="big" id="pse-t">Nesta semana, por setor.</h2>'
+    return ('<section class="pse" aria-labelledby="pse-t"><div class="w"><div class="hd"><h2 class="big" id="pse-t">' + ('Nesta semana' if edicoes.da_semana(e) else 'Na última edição') + ', por setor.</h2>'
             f'<a class="lnk" href="/setores/">Ver todos os setores</a></div><div class="pg">{itens}</div></div></section>\n')
 
 

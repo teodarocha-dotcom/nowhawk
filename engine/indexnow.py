@@ -23,7 +23,8 @@ URLS += [f'https://{HOST}/{p}/' for p in ('morning-brief', 'setores', 'setores/a
 if datetime.now(timezone.utc).strftime('%Y-%m-%d') < '2027-02-01':
     URLS += [f'https://{HOST}/{p}/' for p in ('conjuntura', 'conjuntura/2026-12-19', 'conjuntura/2026-12-20', 'conjuntura/2026-12-21', 'conjuntura/2026-12-22',
                                               'conjuntura/2026-12-23', 'conjuntura/2026-12-24', 'conjuntura/2026-12-25', 'conjuntura/2026-12-26', 'conjuntura/2026-12-27',
-                                              'conjuntura/2026-12-28', 'termometro', 'radar-executivo', 'exemplo', 'en/big-picture', 'setores/saude', 'setores/tecnologia', 'setores/midia')]
+                                              'conjuntura/2026-12-28', 'termometro', 'radar-executivo', 'exemplo', 'en/big-picture', 'setores/saude', 'setores/tecnologia', 'setores/midia',
+                                              'videos/carro-flex-ou-eletrico-qual-polui-mais')]
 try:  # dated pages that are new or changed today, listed by monta.py
     URLS += [u for u in json.load(open(os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp', 'nowhawk-fresh.json')))
              if u.startswith(f'https://{HOST}/') and u not in URLS]

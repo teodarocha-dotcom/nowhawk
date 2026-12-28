@@ -6,7 +6,7 @@ Standard library only.
 import json
 import os
 import re
-from datetime import timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 import pages
 from pages import CSS, ENDERECO_LD, ENDERECO_RODAPE, SITE, esc
@@ -52,11 +52,11 @@ RODAPE = {
 LINGUAS = [('/', 'pt-BR', 'pt', 'Português'), ('/en/', 'en', 'en', 'English'), ('/es/', 'es', 'es', 'Español')]
 TXT = {
     'pt': {'lang': 'pt-BR', 'locale': 'pt_BR', 'home': '/', 'rod': 'Rodapé', 'menu': 'Menu', 'princ': 'Principal', 'inicio': 'Início',
-           'cr': '© 2026 NowHawk. Todos os direitos reservados.', 'site': 'Site criado por NeuroplianceLAB', 'lema': 'Saiba antes da reunião.', 'end': 'Endereço comercial'},
+           'cr': '© {ano} NowHawk. Todos os direitos reservados.', 'site': 'Site criado por NeuroplianceLAB', 'lema': 'Saiba antes da reunião.', 'end': 'Endereço comercial'},
     'en': {'lang': 'en', 'locale': 'en_US', 'home': '/en/', 'rod': 'Footer', 'menu': 'Menu', 'princ': 'Main', 'inicio': 'Home',
-           'cr': '© 2026 NowHawk. All rights reserved.', 'site': 'Site by NeuroplianceLAB', 'lema': 'Know before the meeting.', 'end': 'Business address'},
+           'cr': '© {ano} NowHawk. All rights reserved.', 'site': 'Site by NeuroplianceLAB', 'lema': 'Know before the meeting.', 'end': 'Business address'},
     'es': {'lang': 'es', 'locale': 'es_LA', 'home': '/es/', 'rod': 'Pie de página', 'menu': 'Menú', 'princ': 'Principal', 'inicio': 'Inicio',
-           'cr': '© 2026 NowHawk. Todos los derechos reservados.', 'site': 'Sitio creado por NeuroplianceLAB', 'lema': 'Entérate antes de la reunión.', 'end': 'Dirección comercial'},
+           'cr': '© {ano} NowHawk. Todos los derechos reservados.', 'site': 'Sitio creado por NeuroplianceLAB', 'lema': 'Entérate antes de la reunión.', 'end': 'Dirección comercial'},
 }
 
 MOLDURA_CSS = open(os.path.join(ROOT, 'engine', 'modelo', 'moldura.css'), encoding='utf-8').read()
@@ -168,7 +168,7 @@ def rodape(lang, ave=None):
                 + (''.join(f'<a href="{u}" rel="me noopener">{b}</a>' for u, b in REDES) if i == 1 else '') + '</nav>'
                 for i, (a, ls) in enumerate(RODAPE[lang]))
     return (f'<footer class="foot"><div class="w"><div class="foot-g"><div><div class="fb">{ave or brand_mark[0]}NowHawk</div><p class="fl">{T["lema"]}</p>{endereco(lang)}</div>{g}</div>'
-            f'<div class="foot-b"><span>{T["cr"]}</span><div class="flang">{linguas(lang)}</div></div>'
+            f'<div class="foot-b"><span>{T["cr"].format(ano=datetime.now(BRT).year)}</span><div class="flang">{linguas(lang)}</div></div>'
             f'<p class="legal-id">{T["site"]}, <span>CNPJ 70.473.856/0001-60</span>.</p></div></footer>')
 
 

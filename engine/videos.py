@@ -9,36 +9,9 @@ import pecas
 from artigos import CSS as ART_CSS, data_longa
 from divulgacoes import SITE, crumbs, esc, page
 
-ANFAVEA = 'https://anfavea.com.br/site/wp-content/uploads/2025/11/Estudo-Anfavea-pegada_revisado.pdf'
-ICCT = 'https://theicct.org/wp-content/uploads/2023/10/Brazil-LDV-LCA-report-A4-PORT-v4.pdf'
 SIDRA = 'https://sidra.ibge.gov.br/tabela/7060'
 
 VIDEOS = [{
-    'slug': 'carro-flex-ou-eletrico-qual-polui-mais', 'yt': 'h_6BVQCXP88', 'url': 'https://youtube.com/shorts/h_6BVQCXP88',
-    'title': 'Seu flex polui igual a um carro elétrico?', 'img': 'video-eletrico.jpg', 'iso': 'PT48S', 'dur': '48 segundos',
-    'alt': 'Qual polui menos, o flex ou o elétrico? Short do NowHawk no YouTube',
-    'published': '2026-12-22', 'setor': 'energia',
-    'desc': ('Rodar 100 km custa R$ 43 na gasolina e R$ 13 no elétrico carregado em casa. Na poluição, dois estudos discordam sobre o etanol. '
-             'Veja cada número com a fonte.'),
-    'lead': 'No bolso, o elétrico gasta bem menos para rodar, mas custa mais caro para comprar. Na poluição, dois estudos discordam.',
-    'body': [
-        ('No bolso', ['100 km na gasolina custam R$ 43. No elétrico, carregando em casa, R$ 13. A diferença é de R$ 30 a cada 100 km.',
-                      'Só que o elétrico custa mais caro. Cada R$ 10 mil a mais no preço pedem 33 mil km rodados para voltar.']),
-        ('Na poluição', ['O elétrico não tem escapamento, mas quase metade da emissão dele vem da bateria.',
-                         'Para a Anfavea, a associação das montadoras, o elétrico com bateria chinesa emite 14 toneladas de CO₂ na vida inteira do carro. '
-                         'O flex na gasolina emite 35. O flex no etanol, 14: empate.',
-                         'O ICCT, instituto de transporte limpo, discorda. Para ele, o elétrico emite metade do flex no etanol.']),
-        ('Onde os dois concordam', ['A gasolina é a pior opção nas duas contas.'])],
-    'nums': [
-        ('R$ 43 e R$ 13 a cada 100 km', 'R$ 43,29 e R$ 13,17, com o mesmo modelo nas versões flex e elétrica',
-         [('Consumo: Inmetro, tabela de 9/12/2026', 'https://www.gov.br/inmetro/pt-br/assuntos/regulamentacao/avaliacao-da-conformidade/programa-brasileiro-de-etiquetagem/tabelas-de-eficiencia-energetica/veiculos-automotivos-pbe-veicular'),
-          ('Gasolina: ANP, 13 a 19/12/2026, R$ 6,45 o litro', 'https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas'),
-          ('Luz: tarifas residenciais da Aneel, com impostos, cerca de R$ 1,08 por kWh', 'https://dadosabertos.aneel.gov.br/dataset/tarifas-distribuidoras-energia-eletrica')]),
-        ('33 mil km para cada R$ 10 mil', '33.198 km. A conta considera só combustível e luz em casa. Seguro, IPVA e manutenção ficaram de fora',
-         [('Conta do NowHawk, com os números acima', None)]),
-        ('14, 35 e 14 toneladas de CO₂', '14,2 no elétrico com bateria chinesa, 35,5 na gasolina e 14,0 no etanol', [('Anfavea e BCG, Caminhos da Descarbonização, 2025', ANFAVEA)]),
-        ('O elétrico emite metade do etanol', '52 e 107 gramas de CO₂ por km na vida inteira, carro médio', [('ICCT Brasil, 2023', ICCT)])],
-}, {
     'slug': 'por-que-tudo-esta-tao-caro-no-brasil', 'yt': '4ohFBhQprVE', 'url': 'https://youtu.be/4ohFBhQprVE',
     'title': 'Por que tudo está tão caro no Brasil?', 'img': 'video-cafe.jpg', 'iso': 'PT4M24S', 'dur': '4:24',
     'alt': 'Caiu. E continua caro. Vídeo do NowHawk no YouTube',
@@ -123,7 +96,9 @@ def build_video(v, out_dir, icon_tag):
                    for i, (h, ps) in enumerate(v['body'], 1))
     rows = ''.join(f'<li><b>{esc(a)}</b><span>{esc(b)}.</span><em>' + ''.join(
         (f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>' if u else f'<span>{esc(n)}</span>') for n, u in fs) + '</em></li>' for a, b, fs in v['nums'])
-    body = (f'{crumbs(trail)}\n<h1>{esc(v["title"])}</h1>\n<p class="lead">{esc(v["lead"])}</p>\n'
+    # on the page the trail stops at the list: the long title would wrap on a phone, right above the same title
+    trilha = '<nav class="crumbs" aria-label="Você está em"><a href="' + SITE + '">Início</a> / <a href="' + SITE + 'videos/">Vídeos</a></nav>'
+    body = (f'{trilha}\n<h1>{esc(v["title"])}</h1>\n<p class="lead">{esc(v["lead"])}</p>\n'
             f'<figure class="vid"><a href="{v["url"]}" target="_blank" rel="noopener" aria-label="Assistir no YouTube: {esc(v["title"])}">'
             f'<img src="/assets/{v["img"]}" width="1280" height="720" alt="{esc(v["alt"])}"></a>'
             f'<figcaption>Assista no YouTube ({v["dur"]})</figcaption></figure>\n'
