@@ -156,7 +156,7 @@ ARTIGOS = [INTELIGENCIA, {
 }]
 
 CSS = """
-main.w>p{max-width:64ch}
+main.w>p{max-width:55ch}
 .by{margin:6px 0 26px;color:var(--mute);font-size:15px}
 .vid{margin:24px 0 0}.vid a{display:block;border-radius:14px;overflow:hidden}
 .vid img{display:block;width:100%;height:auto}
@@ -194,7 +194,7 @@ def build_artigo(a, out_dir, icon_tag):
          'citation': cites, **({'sameAs': [a['linkedin']]} if a.get('linkedin') else {}),
          'breadcrumb': {'@id': url + '#crumbs'}},
         pecas.crumbs_ld(url, trail)]}
-    body = (f'{crumbs(trail)}\n<h1>{esc(a["title"])}</h1>\n'
+    body = (f'{crumbs(trail)}\n<h1 class="lg">{esc(a["title"])}</h1>\n'
             f'<p class="by">NowHawk · {data_longa(a["published"])}'
             + (f' · também no <a href="{a["linkedin"]}" rel="noopener">LinkedIn</a>' if a.get('linkedin') else '') + '</p>\n'
             + (a['body'].replace('%FILME%', filme_html(filme)) if filme else a['body']))
@@ -264,7 +264,7 @@ CSS_HUB = """
 .hb img{position:absolute;left:0;top:0;width:240px;height:100%;object-fit:cover;object-position:50% 80%;border-radius:3px;background:#07090F}
 .hb h2{font:400 clamp(34px,3.5vw,46px)/1.05 var(--serif);letter-spacing:-.01em;margin:-.145em 0 0;text-wrap:balance}
 .hb li:first-child a{min-height:300px}.hb li:first-child h2{font-size:clamp(40px,4.6vw,60px);line-height:1.02;margin-top:-.13em}
-.hb p{margin:16px 0 0;font-size:18px;line-height:1.5;color:#3B4056;max-width:60ch}.hb li:first-child p{font-size:20px;margin-top:20px}
+.hb p{margin:16px 0 0;font-size:18px;line-height:1.5;color:#3B4056;max-width:55ch}.hb li:first-child p{font-size:20px;margin-top:20px}
 .hb .pe{margin:auto 0 -.34em;padding-top:24px;font-size:16px;line-height:1.4;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}
 .hb .pe b{font-weight:600;color:var(--co);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.hb .pe small{font-size:15px;color:var(--mute)}
 .hb a:hover h2{color:var(--co)}.hb a:hover .pe b{text-decoration-thickness:2px}

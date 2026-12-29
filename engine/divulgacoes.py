@@ -55,7 +55,7 @@ CSS = """
 .big3 b{display:block;font:400 clamp(34px,5vw,48px)/1 var(--serif);color:var(--co)}
 .big3 span{display:block;margin-top:8px;font-size:15px;color:#3B4056}
 .chg{list-style:none;margin:20px 0 0;padding:0}
-.chg li{padding:12px max(0px,calc(100% - 64ch)) 12px 0;border-top:1px solid var(--rule)}
+.chg li{padding:12px max(0px,calc(100% - 55ch)) 12px 0;border-top:1px solid var(--rule)}
 .scroll{overflow-x:auto;margin:20px 0 0;-webkit-overflow-scrolling:touch}
 .tbl{border-collapse:collapse;width:100%;background:#fff;border-radius:16px;overflow:hidden;font-size:16px}
 .tbl th,.tbl td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--rule)}
@@ -72,7 +72,7 @@ CSS = """
 .cal ul{list-style:none;margin:0;padding:0}.cal ul li{padding:0 0 8px}.cal ul li:last-child{padding:0}
 .cal small{color:var(--mute);font-size:14px}
 .cal a{color:inherit}
-.src2{font-size:14px;line-height:1.55;color:var(--mute);margin:12px 0 0;max-width:78ch}
+.src2{font-size:15px;line-height:1.55;color:var(--mute);margin:12px 0 0;max-width:575px}
 .datas{table-layout:fixed;margin:20px 0 0}
 .datas th,.datas td{text-align:left;vertical-align:top}
 .datas tbody th{font-weight:600}
@@ -81,12 +81,13 @@ CSS = """
 .datas td{font-size:17px}
 .datas th:first-child{width:26%}
 .datas td small{margin-top:4px}
+@media(max-width:375px){.datas tbody th{font-size:14px}.datas th:first-child{width:28%}.datas td small{font-size:12.5px}}
 .duas{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 0;padding:0;list-style:none}
 .duas a{display:inline-block;padding:10px 0;font-weight:600}
 .embed{display:block;width:100%;min-height:150px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px;border-radius:14px;border:1.5px solid var(--rule);background:#fff;color:var(--ink);resize:vertical}
 .prev{margin:18px 0 0;max-width:560px}
 .cite{list-style:none;margin:20px 0 0;padding:0}
-.cite li{padding:16px max(0px,calc(100% - 64ch)) 16px 0;border-top:1px solid var(--rule)}
+.cite li{padding:16px max(0px,calc(100% - 55ch)) 16px 0;border-top:1px solid var(--rule)}
 .cite li p{margin:0}.cite .src{font-size:14px;color:var(--mute);margin-top:6px}.cite .src a{color:inherit}
 @media(max-width:620px){.big3{grid-template-columns:1fr}.big3.tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.big3.tres div{padding:16px 13px 14px;border-radius:14px}.big3.tres b{font-size:29px}.big3.tres span{font-size:13px;line-height:1.35}.cal>li{grid-template-columns:1fr}.tbl th,.tbl td{padding:12px 10px}}
 """
@@ -595,7 +596,7 @@ body{font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,san
 .q ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .q li span{display:block;font-size:13px;color:#5A6180}
 .q li b{display:block;font:400 26px/1.15 'Instrument Serif',Georgia,serif;color:#1534C9;margin-top:2px}
-.q li small{display:block;font-size:12.5px;color:#737C9E;margin-top:2px}
+.q li small{display:block;font-size:12.5px;color:#5B6072;margin-top:2px}
 .q p{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin:10px 0 0;padding-top:8px;border-top:1px solid #E2E4EC;font-size:12.5px;color:#5A6180}
 .q a{color:#1534C9;font-weight:600;text-decoration:none}.q a:hover{text-decoration:underline}
 @media(max-width:380px){.q{padding:12px 12px 10px}.q ul{gap:6px}.q li b{font-size:21px}.q li span{font-size:12px}.q p{font-size:11.5px}}"""

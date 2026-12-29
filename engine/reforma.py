@@ -137,7 +137,7 @@ def build(out_dir, icon_tag, today):
         ('2029 a 2033', 'ICMS e ISS saem aos poucos e o IBS entra no lugar. O sistema novo fica completo em 2033.'),
     ]
     html = f'''{dv.crumbs(trail)}
-<h1>Reforma tributária em 2027: o que muda em cada setor.</h1>
+<h1 class="lg">Reforma tributária em 2027: o que muda em cada setor.</h1>
 <p class="lead">A cobrança dos novos tributos foi adiada de 1º de janeiro para 1º de março de 2027. Até 28 de fevereiro, PIS, Cofins, IPI, ICMS e ISS seguem como em 2026.</p>
 <p class="note">Atualizado em {dv.dmy(d)}.</p>
 <div class="big3"><div><b>01/03</b><span>começa a cobrança</span></div><div><b>10,4%</b><span>alíquota-padrão da CBS em 2027</span></div><div><b>0,1%</b><span>alíquota do IBS em 2027</span></div></div>

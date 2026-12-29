@@ -47,7 +47,7 @@ CSS_CAD = """
 .cad button:hover{background:var(--co2)}.cad button[disabled]{opacity:.75;cursor:progress}
 .cad .cad-msg{margin:12px 0 0;font-weight:500;color:#B3261E}.cad .cad-msg:empty{margin:0}
 .cad .leg{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--mute)}
-.cad .cad-ok{outline:none}.cad .cad-ok h3{font:400 34px/1.08 var(--serif);margin:0}.cad .cad-ok p{margin:12px 0 0}
+.cad .cad-ok{outline:none}.cad .cad-ok h2{font:400 34px/1.08 var(--serif);margin:0}.cad .cad-ok p{margin:12px 0 0}
 .cad .cad-hp{position:absolute;left:-9999px}
 [hidden]{display:none!important}
 @media(max-width:560px){.cad .em{grid-template-columns:minmax(0,1fr)}.cad .cx{gap:8px}.cad .cx label{min-height:46px;padding:0 16px}}
@@ -57,7 +57,7 @@ CSS = CSS_CAD + """
 .sg{padding:34px 0;border-bottom:1px solid var(--rule)}.sg:first-of-type{padding-top:26px}
 .sg .m{display:flex;align-items:center;gap:9px;margin:0;font-size:15px;color:var(--mute)}.sg .m i{flex:none;width:9px;height:9px;border-radius:50%;background:#9AA0B4}.sg .m i.a{background:var(--sig)}.sg .m i.b{background:var(--co)}
 .sg h3{font:400 clamp(27px,3.4vw,36px)/1.1 var(--serif);margin:10px 0 0;text-wrap:balance}
-.sg p.t{margin:16px 0 0;max-width:64ch}.sg p.t b{font-weight:600}
+.sg p.t{margin:16px 0 0;max-width:55ch}.sg p.t b{font-weight:600}
 .sg .f{list-style:none;margin:16px 0 0;padding:0;font-size:15px;color:var(--mute)}.sg .f a{display:inline-block;padding:4px 0;color:var(--co);text-underline-offset:4px}
 .sg:has(+.bl){padding-bottom:14px;border-bottom:0}.sg:has(+.go){padding-bottom:0;border-bottom:0}
 .bl{margin:56px 0 0;padding:0 0 18px;border-bottom:2px solid var(--ink);font:400 clamp(34px,4.6vw,46px)/1.05 var(--serif)}
@@ -69,7 +69,7 @@ CSS = CSS_CAD + """
 .go{margin:26px 0 0}.go a{color:var(--co);font-weight:600;text-underline-offset:5px;display:inline-block;padding:10px 0}
 .pl{margin:28px 0 0;padding:32px;border-radius:22px;background:#fff}.pl .cad{max-width:none}
 .st{list-style:none;margin:34px 0 0;padding:0}.st a{display:block;padding:24px 0;border-top:1px solid var(--rule);text-decoration:none}
-.st h2{font:400 32px/1.08 var(--serif);margin:0;color:var(--co)}.st p{margin:8px 0 0;max-width:64ch;color:#3B4056}.st a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.st h2{font:400 32px/1.08 var(--serif);margin:0;color:var(--co)}.st p{margin:8px 0 0;max-width:55ch;color:#3B4056}.st a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .passo{outline:none;min-height:46vh}.passo .btn{margin-top:26px;border:0;cursor:pointer;font:600 17px var(--sans)}.passo .cad{margin-top:28px}.passo .cad button{margin-top:22px}
 .lk{display:inline-block;margin:26px 0 0;padding:10px 0;border:0;background:none;color:var(--co);font:500 17px var(--sans);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 .msg{min-height:1.6em;margin:16px 0 0;font-weight:500;color:var(--co)}
@@ -104,7 +104,7 @@ def cadastro(marcado=(), i='c'):
             '<p class="cad-msg" role="status" aria-live="polite"></p>'
             '<p class="leg">Um e-mail por semana, na segunda. Para sair, um clique. Ao se cadastrar, você aceita os <a href="/termos/">termos</a> e a <a href="/privacidade/">privacidade</a>.</p>'
             '<noscript><p class="leg">O cadastro precisa de JavaScript. Se preferir, escreva para contato@nowhawk.com com os seus setores.</p></noscript></form>'
-            '<div class="cad-ok" tabindex="-1" hidden><h3>Olhe o seu e-mail.</h3><p>Mandamos um link para <b></b>. Confirme e pronto: sem a confirmação, nada chega. Se não aparecer, olhe o spam.</p></div></div>')
+            '<div class="cad-ok" tabindex="-1" hidden><h2>Olhe o seu e-mail.</h2><p>Mandamos um link para <b></b>. Confirme e pronto: sem a confirmação, nada chega. Se não aparecer, olhe o spam.</p></div></div>')
 
 
 # ---------------------------------------------------------------- one signal

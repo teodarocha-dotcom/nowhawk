@@ -68,18 +68,18 @@ p,li,dd,small,summary,.lead{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 .try{display:inline-flex;align-items:center;min-height:52px;font-weight:600;color:var(--co);text-underline-offset:5px}
 .box .try{color:#fff;margin-left:18px}
 @media(max-width:560px){.box .try{margin:6px 0 0;width:100%;justify-content:center}}
-.sec{padding:48px 0 8px}.sec h2{font:400 clamp(30px,4vw,40px)/1.08 var(--serif);margin:0}.sec>p{margin:12px 0 0;max-width:64ch}
-.note{margin:14px 0 0;font-size:14px;line-height:1.55;color:var(--mute);max-width:78ch}.sec>p.note,.sec>p.src2{max-width:78ch}
+.sec{padding:48px 0 8px}.sec h2{font:400 clamp(30px,4vw,40px)/1.08 var(--serif);margin:0}.sec>p{margin:12px 0 0;max-width:55ch}
+.note{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--mute);max-width:575px}.sec>p.note,.sec>p.src2{max-width:575px}
 .qa details{border-top:1px solid var(--rule)}.qa details:last-child{border-bottom:1px solid var(--rule)}.qa>h2{margin-bottom:20px}
 .qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:62px;padding:14px 0;font:400 23px/1.2 var(--serif)}.qa summary::-webkit-details-marker{display:none}
 .qa summary::after{content:"+";flex:none;font:300 26px/1 var(--sans);color:var(--co);transition:transform .2s}.qa details[open] summary::after{transform:rotate(45deg)}
-.qa details p{margin:0 0 24px;color:#3B4056;max-width:64ch}
+.qa details p{margin:0 0 24px;color:#3B4056;max-width:55ch}
 @media(prefers-reduced-motion:reduce){.qa summary::after{transition:none}}
 .days{list-style:none;margin:20px 0 0;padding:0}
 .days li{border-top:1px solid var(--rule)}
 .days a{display:block;padding:16px 0;text-decoration:none}
 .days a b{display:block;font:400 24px/1.15 var(--serif);color:var(--co)}
-.days a span{display:block;margin-top:6px;color:#3B4056;font-size:16px;max-width:68ch}
+.days a span{display:block;margin-top:6px;color:#3B4056;font-size:16px;max-width:55ch}
 .days a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:36px 0 0}
 .pn a{display:inline-flex;align-items:center;min-height:44px;color:var(--co);font-weight:600;text-decoration:none}

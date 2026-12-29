@@ -59,7 +59,7 @@ section{padding:var(--sec) 0}
 .pse{background:var(--wh)}.pse .lnk{justify-self:end;color:var(--co)}
 .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);margin-top:clamp(28px,4vw,52px)}
 .pg a{display:block;padding:22px 0 30px;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink)}.pg small{font-size:15px;color:var(--mute)}
-.pg h3{font:400 clamp(23px,2vw,27px)/1.16 var(--serif);margin:8px 0 0;text-wrap:pretty}.pg a:hover h3{color:var(--co);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pg h3{font:400 clamp(23px,2vw,27px)/1.16 var(--serif);margin:8px 0 0;text-wrap:balance}.pg a:hover h3{color:var(--co);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 /* numbers */
 .num{background:var(--wh)}
 .ng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,80px);margin-top:clamp(32px,4vw,56px)}
@@ -67,7 +67,7 @@ section{padding:var(--sec) 0}
 .nc h3{font:400 30px/1.1 var(--serif);margin:0}.nc>p{margin:6px 0 14px;font-size:14px;color:var(--mute)}
 .nc .nl{border-bottom:1px solid var(--rule)}.nc .nl div:first-child{border-top:2px solid var(--ink)}
 .nc .lnk{margin-top:8px;color:var(--co)}
-.nota{margin:30px 0 0;font-size:14px;line-height:1.5;color:var(--mute);max-width:92ch}
+.nota{margin:30px 0 0;font-size:15px;line-height:1.5;color:var(--mute);max-width:575px}
 /* tax reform */
 .ref{background:var(--co);color:var(--wh)}.ref .lead{color:var(--pale)}
 .rn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);margin:clamp(34px,4.5vw,64px) 0 0}
@@ -116,7 +116,7 @@ section{padding:var(--sec) 0}
 .faq details{border-top:1px solid var(--rule)}.faq details:last-child{border-bottom:1px solid var(--rule)}
 .faq summary{min-height:70px;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;font:400 25px/1.15 var(--serif)}
 .faq i{flex:none;font:300 26px var(--sans);color:var(--co);transition:transform .2s}.faq details[open] i{transform:rotate(45deg)}
-.faq details p{margin:0 0 26px;color:#3B4056;max-width:62ch}
+.faq details p{margin:0 0 26px;color:#3B4056;max-width:55ch}
 /* end and footer */
 .end{background:var(--co);color:var(--wh);text-align:center}.end .mk{display:block;margin:0 auto 30px}
 .end h2{font:400 clamp(52px,8.2vw,128px)/.95 var(--serif);margin:0;letter-spacing:-.02em}.end p{color:var(--pale);font-size:19px;margin:22px auto 32px;max-width:44ch}
