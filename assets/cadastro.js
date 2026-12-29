@@ -15,9 +15,16 @@
   function ocupa(b, texto) { b.dataset.t = b.dataset.t || b.textContent; b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = texto; }
   function solta(b) { b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = b.dataset.t; }
   function marcados(f) { return [].slice.call(f.querySelectorAll('input[name=setor]:checked')).map(function (x) { return x.value; }); }
+  /* e-mail que não cabe em uma linha quebra antes do @; o que cabe fica inteiro */
+  function endereco(el) {
+    var em = el.textContent, p = em.lastIndexOf('@');
+    el.style.whiteSpace = 'nowrap'; var cabe = el.getBoundingClientRect().width <= el.parentNode.clientWidth; el.style.whiteSpace = '';
+    if (cabe || p < 1) return;
+    el.textContent = em.slice(0, p); el.appendChild(document.createElement('wbr')); el.appendChild(document.createTextNode(em.slice(p)));
+  }
   function mostra(id) {
     [].slice.call(document.querySelectorAll('[data-passo]')).forEach(function (x) { x.hidden = x.id !== id; });
-    var e = $(id); try { e.focus({ preventScroll: true }); } catch (x) {} window.scrollTo(0, 0);
+    var e = $(id); [].slice.call(e.querySelectorAll('.q-e')).forEach(endereco); try { e.focus({ preventScroll: true }); } catch (x) {} window.scrollTo(0, 0);
   }
 
   /* ---- cadastro */
@@ -32,15 +39,22 @@
       }
       inp.removeAttribute('aria-invalid');
       if (!NO_AR) { msg.textContent = 'Esta é uma prévia: o cadastro só funciona em nowhawk.com.'; return; }
-      ocupa(go, 'Enviando...');
+      ocupa(go, 'Enviando…');
       /* o servidor descarta envios feitos em menos de 2,5 s; quem for rápido espera esse mínimo */
       setTimeout(function () {
         pede('/api/inscrever', { email: em, setores: marcados(f), hp: f.querySelector('.cad-hp input').value, ms: Math.round(performance.now() - T0) }).then(function (j) {
           if (!j.ok) throw new Error('x');
           var ok = f.parentNode.querySelector('.cad-ok');
-          ok.querySelector('b').textContent = em; f.hidden = true; ok.hidden = false; try { ok.focus({ preventScroll: true }); } catch (x) {}
+          ok.querySelector('b').textContent = em; f.hidden = true; ok.hidden = false; endereco(ok.querySelector('b')); try { ok.focus({ preventScroll: true }); } catch (x) {}
+          /* o formulário some e a página encolhe: em tela pequena, a mensagem ficava acima do que a pessoa vê */
+          var r = ok.getBoundingClientRect(); if (r.top < 90 || r.bottom > window.innerHeight) ok.scrollIntoView();
         }).catch(function () { msg.textContent = 'Não deu para enviar agora. Tente de novo em alguns minutos.'; }).then(function () { solta(go); });
       }, Math.max(0, 2700 - (performance.now() - T0)));
+    });
+    var volta = f.parentNode.querySelector('.cad-volta');
+    if (volta) volta.addEventListener('click', function () {
+      f.parentNode.querySelector('.cad-ok').hidden = true; f.hidden = false;
+      var inp = f.querySelector('input[type=email]'); inp.focus(); inp.select();
     });
   });
 
@@ -64,7 +78,7 @@
   if ($('confirma')) {
     $('q-s').textContent = lista(d.s);
     $('go').addEventListener('click', function () {
-      var go = this, msg = $('msg'); ocupa(go, 'Confirmando...'); msg.textContent = '';
+      var go = this, msg = $('msg'); ocupa(go, 'Confirmando…'); msg.textContent = '';
       pede('/api/confirmar', { t: t }).then(function (j) {
         if (j.ok && j.estado === 'novo') { if (j.segunda) $('ok-d').textContent = j.segunda.replace(/ /g, '\u00a0'); mostra('pronto'); } else if (j.ok) mostra('ja'); else falha(j, msg);
       }).catch(function () { falha({}, msg); }).then(function () { solta(go); });
@@ -81,13 +95,13 @@
     mostra('escolhe');
   }).catch(function () { $('ab-m').textContent = 'Não deu para abrir as suas escolhas agora. Tente de novo em alguns minutos.'; });
   f.addEventListener('submit', function (ev) {
-    ev.preventDefault(); var go = $('go'); ocupa(go, 'Salvando...'); msg.textContent = '';
+    ev.preventDefault(); var go = $('go'); ocupa(go, 'Salvando…'); msg.textContent = '';
     pede('/api/preferencias', { t: t, setores: marcados(f) }).then(function (j) {
       if (j.ok && j.estado === 'salvo') msg.textContent = 'Salvo. Vale a partir da próxima segunda.'; else if (j.estado === 'fora') mostra('fora'); else falha(j, msg);
     }).catch(function () { falha({}, msg); }).then(function () { solta(go); });
   });
   $('sai').addEventListener('click', function () {
-    var b = this; ocupa(b, 'Saindo...'); msg.textContent = '';
+    var b = this; ocupa(b, 'Saindo…'); msg.textContent = '';
     pede('/api/preferencias', { t: t, sair: true }).then(function (j) { if (j.ok) mostra('saiu'); else falha(j, msg); })
       .catch(function () { falha({}, msg); }).then(function () { solta(b); });
   });

@@ -40,17 +40,19 @@ CSS_CAD = """
 .cad .cx label:has(input:focus-visible){outline:2px solid var(--sig);outline-offset:3px}
 .cad .cx i{flex:none;width:0;height:12px;overflow:hidden;transition:width .15s}.cad .cx input:checked~i{width:20px}
 .cad .cx i::before{content:"";display:block;width:11px;height:6px;margin-top:1px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg);transform-origin:50% 60%}
-.cad .em{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:22px 0 0}
+.cad .em{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:26px 0 0}.cad .em .lb{grid-column:1/-1;font-weight:600;font-size:17px;margin-bottom:2px}.cad .em button{order:1}.cad .em .cad-msg{order:2;grid-column:1/-1}
 .cad .em input{width:100%;min-height:54px;padding:0 22px;border:1.5px solid #9AA6DC;border-radius:999px;background:#fff;color:var(--ink);font:400 17px var(--sans)}
 .cad .em input::placeholder{color:#5B6072;opacity:1}.cad .em input:focus{border-color:var(--co)}.cad .em input[aria-invalid]{border-color:#B3261E}
 .cad button{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:999px;background:var(--co);color:#fff;font:600 16px var(--sans);cursor:pointer}
 .cad button:hover{background:var(--co2)}.cad button[disabled]{opacity:.75;cursor:progress}
-.cad .cad-msg{margin:12px 0 0;font-weight:500;color:#B3261E}.cad .cad-msg:empty{margin:0}
+.cad .cad-msg{margin:2px 0 0;font-weight:500;color:#B3261E}.cad .cad-msg:empty{position:absolute}
 .cad .leg{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--mute)}
 .cad .cad-ok{outline:none}.cad .cad-ok h2{font:400 34px/1.08 var(--serif);margin:0}.cad .cad-ok p{margin:12px 0 0}
-.cad .cad-hp{position:absolute;left:-9999px}
+.cad .cad-hp{position:absolute;left:-9999px}.cad .cad-ok{scroll-margin-top:110px}.cad .cad-ok b,.q-e{overflow-wrap:anywhere}
+.cad .cad-volta{min-height:44px;padding:0;background:none;color:var(--co);font-weight:500;text-decoration:underline;text-underline-offset:5px}.cad .cad-volta:hover{background:none;color:var(--co2)}
+.cad button,.cad .cx label,.btn,.lk{touch-action:manipulation}
 [hidden]{display:none!important}
-@media(max-width:560px){.cad .em{grid-template-columns:minmax(0,1fr)}.cad .cx{gap:8px}.cad .cx label{min-height:46px;padding:0 16px}}
+@media(max-width:560px){.cad .em{grid-template-columns:minmax(0,1fr)}.cad .em .cad-msg{order:0;margin:0 0 4px}.cad .cx{gap:8px}.cad .cx label{min-height:46px;padding:0 16px}}
 @media(prefers-reduced-motion:reduce){.cad .cx i{transition:none}}
 """
 CSS = CSS_CAD + """
@@ -98,13 +100,13 @@ def caixas(marcado=()):
 
 def cadastro(marcado=(), i='c'):
     return (f'<div class="cad"><form data-cadastro novalidate><fieldset><legend>Seus setores, quantos quiser</legend>{caixas(marcado)}</fieldset>'
-            f'<div class="em"><label class="cad-hp" for="{i}-em">Seu e-mail</label><input id="{i}-em" type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" placeholder="Seu e-mail" required>'
+            f'<div class="em"><label class="lb" for="{i}-em">Seu e-mail</label><input id="{i}-em" type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" placeholder="nome@empresa.com.br" aria-describedby="{i}-av" required>'
+            f'<p class="cad-msg" id="{i}-av" role="status" aria-live="polite"></p>'
             '<button type="submit">Receber de graça</button></div>'
             '<p class="cad-hp" aria-hidden="true"><label>Deixe em branco <input tabindex="-1" autocomplete="off"></label></p>'
-            '<p class="cad-msg" role="status" aria-live="polite"></p>'
             '<p class="leg">Um e-mail por semana, na segunda. Para sair, um clique. Ao se cadastrar, você aceita os <a href="/termos/">termos</a> e a <a href="/privacidade/">privacidade</a>.</p>'
             '<noscript><p class="leg">O cadastro precisa de JavaScript. Se preferir, escreva para contato@nowhawk.com com os seus setores.</p></noscript></form>'
-            '<div class="cad-ok" tabindex="-1" hidden><h2>Olhe o seu e-mail.</h2><p>Mandamos um link para <b></b>. Confirme e pronto: sem a confirmação, nada chega. Se não aparecer, olhe o spam.</p></div></div>')
+            '<div class="cad-ok" tabindex="-1" hidden><h2>Olhe o seu e-mail.</h2><p>Mandamos um link para <b></b>. Confirme e pronto: sem a confirmação, nada chega. Se não aparecer, olhe o spam.</p><p><button type="button" class="cad-volta">Errou o endereço? Corrija aqui</button></p></div></div>')
 
 
 # ---------------------------------------------------------------- one signal
@@ -285,10 +287,11 @@ def build_passos(out_dir, icon):
     pagina(out_dir, icon, 'morning-brief/confirmar', t, 'Confirme o seu e-mail para começar a receber o Morning Brief.', c, vazio('morning-brief/confirmar', t), form=True, busca=False)
     c = (f'<div data-link="{nomes}" style="padding-top:40px">'
          '<section class="passo" id="abre" data-passo tabindex="-1"><h1>Suas escolhas.</h1><p class="lead">Abrindo as escolhas de <b class="q-e">seu e-mail</b>.</p><p class="msg" id="ab-m" role="status" aria-live="polite"></p></section>'
-         '<section class="passo" id="escolhe" data-passo tabindex="-1" hidden><h1>Suas escolhas.</h1><p class="lead">Marque os setores que quer receber em <b class="q-e">seu e-mail</b>. Os 3 sinais gerais vêm sempre.</p>'
+         '<section class="passo" id="escolhe" data-passo tabindex="-1" hidden><h1>Suas escolhas.</h1><p class="lead">Marque os setores que quer receber em <b class="q-e">seu e-mail</b>. Os&nbsp;3&nbsp;sinais gerais vêm sempre.</p>'
          f'<div class="cad"><form id="esc"><fieldset><legend class="cad-hp">Setores</legend>{caixas()}</fieldset><button type="submit" id="go">Salvar</button></form></div>'
          '<p class="msg" id="msg" role="status" aria-live="polite"></p><p><button class="lk" type="button" id="sai">Parar de receber o Morning Brief</button></p></section>'
-         '<section class="passo" id="saiu" data-passo tabindex="-1" hidden><h1>Você saiu da lista.</h1><p class="lead">Não vamos mais mandar o Morning Brief para <b class="q-e">seu e-mail</b>. Para apagar também o cadastro, escreva para contato@nowhawk.com.</p></section>'
+         '<section class="passo" id="saiu" data-passo tabindex="-1" hidden><h1>Você saiu da lista.</h1><p class="lead">Não vamos mais mandar o Morning Brief para <b class="q-e">seu e-mail</b>. Para apagar também o cadastro, escreva para contato@nowhawk.com.</p>'
+         '<p><a class="lk" href="/morning-brief/">Saiu sem querer? Cadastre-se de novo</a></p></section>'
          '<section class="passo" id="fora" data-passo tabindex="-1" hidden><h1>Este e-mail não está na lista.</h1><p class="lead">Ele não recebe o Morning Brief agora. Se quiser voltar, faça um novo cadastro.</p>'
          '<p><a class="btn btn-co" href="/morning-brief/">Ir para o Morning Brief</a></p></section>' + ruim + '</div>\n<div class="fim"></div>')
     t = 'Suas escolhas no Morning Brief | NowHawk'
