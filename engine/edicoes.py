@@ -41,7 +41,7 @@ OFICIAL = re.compile(r'(^|\.)(gov\.br|leg\.br|jus\.br|mp\.br|def\.br|mil\.br)$')
 INVESTIR = re.compile(r'\b(compre|comprem|vend[ae]m?|invista|invistam|aposte|apostem|recomendamos|recomendo)\b', re.I)
 SUBSTANTIVO = {'a', 'à', 'as', 'às', 'da', 'das', 'na', 'nas', 'de', 'pela', 'pelas', 'para', 'uma', 'sua', 'suas', 'em', 'cada', 'por', 'quem', 'que', 'e', 'ou'}
 PARTIDO = re.compile(r'\b(PT|PL|PSDB|MDB|PSOL|bolsonarista|petista|lulista|esquerda|direita|centrão)\b')
-LIMITE = {'titulo': 105, 'fato': 330, 'muda': 330, 'tema': 28, 'nota': 90, 'abertura': 130, 'assunto': 78}
+LIMITE = {'titulo': 105, 'fato': 330, 'muda': 330, 'tema': 28, 'nota': 90, 'abertura': 130, 'assunto': 78, 'previa': 90}
 
 
 def aconselha(t):
@@ -110,7 +110,8 @@ def confere(ed):
             e.append('a edição sai às segundas')
     except ValueError:
         return ['data inválida']
-    for k in ('abertura', 'assunto'):
+    # previa: the line after the subject in the inbox. Optional; without it goes the first sentence of the first "O que muda".
+    for k in ('abertura', 'assunto') + (('previa',) if 'previa' in ed else ()):
         v = ed.get(k) or ''
         if not v.strip() or len(v) > LIMITE[k]:
             e.append(f'"{k}" vazio ou longo demais ({len(v)})')

@@ -19,6 +19,7 @@ import hmac
 import html
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -47,12 +48,29 @@ FONTS = ''.join(
               ('Instrument Serif', 'italic', '400', SITE, 'instrument-serif-400-italic.woff2'),
               ('Instrument Sans', 'normal', '400 700', SITE, 'instrument-sans-var.woff2')))
 MOBILE = ('@media (max-width:480px){.px{padding-left:20px!important;padding-right:20px!important}'
-          '.hero{font-size:34px!important}}')
+          '.pl{padding-left:20px!important}.pr{padding-right:20px!important}.hero{font-size:34px!important}}')
+# The old Outlook for Windows draws with Word: it ignores max-width and, when a web font is declared, turns every text into
+# Times. It gets no web font, plain fonts by name and a table of 600 px around the letter.
+MSO = ('<!--[if mso]><style>td,p,div,span,a{font-family:Arial,sans-serif !important}'
+       'h1,h2,h3,.sf{font-family:Georgia,serif !important}</style><![endif]-->')
+CAIXA = ('<!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->\n',
+         '\n<!--[if mso]></td></tr></table><![endif]-->')
 LEGAL = 'Informação e análise, não recomendação de investimento.'
 
 
 def e(s):
     return html.escape(s).replace('R$ ', 'R$&nbsp;').replace('US$ ', 'US$&nbsp;')
+
+
+def junto(s):
+    """No line starts with a lone year or ends the paragraph with one short word: "em 2011", "empresas, 3,3%."."""
+    s = re.sub(r'\b(em|até|desde) (?=(?:19|20)\d\d\b)', r'\1' + tipografia.NB, s)
+    return re.sub(r' (\S{1,6})$', tipografia.NB + r'\1', s)
+
+
+def trava(cor):
+    """A background that the dark mode of Gmail on the iPhone does not turn upside down: it keeps the white logo readable."""
+    return f'background-color:{cor};background-image:linear-gradient({cor},{cor})'
 
 
 def ponto(n):
@@ -68,24 +86,26 @@ def render(ed, setores, link, sair):
     escolhidos = [(s, ed['setores'][s]) for s, _, _ in SETORES if s in setores and s in ed.get('setores', {})]
 
     def secao(titulo, sub=''):
-        return (f'<tr><td class="px" style="{pad};padding-top:40px">'
+        return (f'<tr><td class="px" style="{pad};padding-top:40px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+                f'<tr><td style="padding:0 0 18px;border-bottom:1px solid {INK}">'
                 f'<h2 style="margin:0;font:400 34px/1.05 {SERIF};color:{INK};letter-spacing:-.01em">{e(titulo)}</h2>'
                 + (f'<p style="margin:8px 0 0;font:15px/1.45 {SANS};color:{MUTE}">{sub}</p>' if sub else '')
-                + f'<div style="height:1px;line-height:1px;font-size:1px;background:{INK};margin-top:18px">&nbsp;</div></td></tr>')
+                + '</td></tr></table></td></tr>')
 
     def par(rotulo, texto):
         return (f'<p style="margin:14px 0 0;font:16px/1.55 {SANS};color:{INK}"><span style="font-weight:600">{rotulo}</span> '
-                f'{e(texto)}</p>')
+                f'{e(junto(texto))}</p>')
 
     def sinal(s, rotulo, ultimo):
         links = '<br>'.join(f'<a href="{html.escape(u)}" style="color:{CO};text-decoration:underline">{e(n)}</a>' for n, u in s['fontes'])
-        return (f'<tr><td class="px" style="{pad}"><div style="padding:26px 0 28px;border-bottom:{"none" if ultimo else "1px solid " + RULE}">'
+        return (f'<tr><td class="px" style="{pad}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+                f'<tr><td style="padding:26px 0 28px;border-bottom:{"none" if ultimo else "1px solid " + RULE}">'
                 f'<div style="font:14px/1.4 {SANS};color:{MUTE}"><span style="color:{ponto(s["peso"])};font-size:13px">&#9679;</span>'
                 f'&nbsp; {e(rotulo)}, peso {s["peso"]} de 5</div>'
-                f'<h3 style="margin:8px 0 0;font:400 27px/1.14 {SERIF};color:{INK}">{e(s["titulo"])}</h3>'
+                f'<h3 style="margin:8px 0 0;font:400 27px/1.14 {SERIF};color:{INK}">{e(junto(s["titulo"]))}</h3>'
                 + par('O fato:', s['fato']) + par('O que muda:', s['muda'])
                 + f'<p style="margin:14px 0 0;font:14px/1.7 {SANS};color:{MUTE}">{links}'
-                + (f'<br>{e(s["nota"])}' if s.get('nota') else '') + '</p></div></td></tr>')
+                + (f'<br>{e(s["nota"])}' if s.get('nota') else '') + '</p></td></tr></table></td></tr>')
 
     gerais = ''.join(sinal(s, s['tema'], i == 2) for i, s in enumerate(ed['gerais']))
     dos_setores = ''
@@ -95,38 +115,41 @@ def render(ed, setores, link, sair):
         f'<tr><td valign="middle" style="padding:14px 0;border-bottom:1px solid {RULE}">'
         f'<div style="font:16px/1.35 {SANS};color:{INK}">{e(a)}</div>'
         f'<div style="margin-top:2px;font:13px/1.4 {SANS};color:{MUTE}">{e(c)}</div></td>'
-        f'<td valign="middle" align="right" style="padding:14px 0 14px 12px;border-bottom:1px solid {RULE};'
+        f'<td class="sf" valign="middle" align="right" style="padding:14px 0 14px 12px;border-bottom:1px solid {RULE};'
         f'font:400 30px/1 {SERIF};color:{CO};white-space:nowrap">{e(b)}</td></tr>' for a, b, c in ed['numeros'])
     dm = lambda iso: date.fromisoformat(iso).strftime('%d/%m')
     datas = ''.join(
-        f'<tr><td valign="top" width="72" style="padding:12px 0;border-bottom:1px solid {RULE};font:400 22px/1.2 {SERIF};color:{CO}">{dm(d)}</td>'
+        f'<tr><td class="sf" valign="top" width="72" style="padding:12px 0;border-bottom:1px solid {RULE};font:400 22px/1.2 {SERIF};color:{CO}">{dm(d)}</td>'
         f'<td valign="top" style="padding:13px 0;border-bottom:1px solid {RULE};font:16px/1.4 {SANS};color:{INK}">{e(t)}</td></tr>'
         for d, t in ed.get('agenda') or [])
     tabela = lambda x: (f'<tr><td class="px" style="{pad}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{x}</table></td></tr>')
-    logo = (f'<img src="{SITE}/assets/email/nowhawk-white.png" width="%d" height="%d" alt="NowHawk" '
+    # the first line after the subject in the inbox: what to do about it, not the subject again
+    previa = ed.get('previa') or re.split(r'(?<=[.!?])\s', ed['gerais'][0]['muda'])[0]
+    logo = (f'<img src="{SITE}/assets/email/nowhawk-%s.png" width="%d" height="%d" alt="NowHawk" '
             f'style="display:block;border:0;font:700 19px {SANS};color:#FFFFFF">')
     corpo = (
         '<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">'
-        f'<title>{e(ed["assunto"])}</title><style>{FONTS}{MOBILE}</style></head>\n'
+        f'<title>{e(ed["assunto"])}</title><!--[if !mso]><!--><style>{FONTS}</style><!--<![endif]--><style>{MOBILE}</style>{MSO}</head>\n'
         f'<body style="margin:0;padding:0;background:{CO}">\n'
-        f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:{CO}">{e(ed["abertura"])}{"&#8199;&#847;" * 40}</div>\n'
+        f'<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;color:{CO}">{e(previa)}{"&#8199;&#847;" * 40}</div>\n'
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="{CO}" style="background:{CO}"><tr><td align="center">\n'
-        '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;text-align:left">\n'
-        f'<tr><td class="px" style="{pad};padding-top:26px;padding-bottom:6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-        f'<td><a href="{SITE}/" style="text-decoration:none">{logo % (144, 28)}</a></td>'
-        f'<td align="right" style="font:italic 400 20px/1 {SERIF};color:{PALE}">Morning Brief</td></tr></table></td></tr>\n'
-        f'<tr><td class="px" style="{pad};padding-top:32px;padding-bottom:38px"><p style="margin:0;font:15px/1.45 {SANS};color:{PALE}">{e(quando)}</p>'
-        f'<h1 class="hero" style="margin:12px 0 0;font:400 40px/1.06 {SERIF};color:#FFFFFF;letter-spacing:-.015em">{e(ed["abertura"])}</h1></td></tr>\n'
+        + CAIXA[0] + '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;text-align:left">\n'
+        '<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+        f'<td class="pl" width="144" bgcolor="{CO}" style="{trava(CO)};padding:26px 20px 14px 28px"><a href="{SITE}/" style="text-decoration:none">{logo % ("cobalto", 144, 28)}</a></td>'
+        f'<td class="sf pr" align="right" style="padding:26px 28px 14px 0;font:italic 400 20px/1 {SERIF};color:{PALE}">Morning Brief</td></tr></table></td></tr>\n'
+        f'<tr><td class="px" style="{pad};padding-top:24px;padding-bottom:38px"><p style="margin:0;font:15px/1.45 {SANS};color:{PALE}">{e(quando)}</p>'
+        f'<h1 class="hero" style="margin:12px 0 0;font:400 40px/1.06 {SERIF};color:#FFFFFF;letter-spacing:-.015em">{e(junto(ed["abertura"]))}</h1></td></tr>\n'
         '<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding-bottom:40px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">\n'
         + secao('Os 3 sinais da semana.', 'O fato vem da fonte. O peso, de 1 a 5, e o que muda são avaliação do NowHawk.') + gerais + dos_setores
         + secao('Números da semana.', 'Banco Central e IBGE') + tabela(linhas)
         + (secao('Na agenda.') + tabela(datas) if datas else '')
         + f'<tr><td class="px" style="{pad};padding-top:26px"><a href="{html.escape(link)}" style="font:600 16px/1.4 {SANS};color:{CO};text-decoration:underline">'
           'Ler a edição inteira no site, com todos os setores</a></td></tr></table></td></tr>\n'
-        f'<tr><td class="px" bgcolor="{INK}" style="background:{INK};{pad};padding-top:32px;padding-bottom:36px">{logo % (124, 24)}'
-        f'<p style="margin:10px 0 0;font:italic 400 20px/1.2 {SERIF};color:#FFFFFF">Saiba antes da reunião.</p>'
+        f'<tr><td class="px" bgcolor="{INK}" style="{trava(INK)};{pad};padding-top:32px;padding-bottom:14px">{logo % ("noite", 124, 24)}</td></tr>'
+        f'<tr><td class="px" bgcolor="{INK}" style="background:{INK};{pad};padding-top:8px;padding-bottom:36px">'
+        f'<p class="sf" style="margin:0;font:italic 400 20px/1.2 {SERIF};color:#FFFFFF">Saiba antes da reunião.</p>'
         f'<p style="margin:20px 0 0;font:14px/1.6 {SANS};color:{PALE}">Texto do NowHawk, preparado com apoio de inteligência artificial e aprovado por uma pessoa '
         'antes do envio. Achou um erro? Responda este e-mail.</p>'
         f'<p style="margin:12px 0 0;font:14px/1.6 {SANS};color:{PALE}">Você recebe este e-mail porque confirmou o cadastro em nowhawk.com.</p>'
@@ -134,7 +157,7 @@ def render(ed, setores, link, sair):
         f'<a href="{SITE}/privacidade/" style="color:#FFFFFF;text-decoration:underline">Privacidade</a></p>'
         f'<p style="margin:16px 0 0;font:13px/1.6 {SANS};color:#8F97B8">{LEGAL} Dados do Banco Central sob licença ODbL.</p>'
         f'<p style="margin:12px 0 0;font:13px/1.6 {SANS};color:#8F97B8">NowHawk, um produto NeuroplianceLAB<br>{REMETENTE}</p></td></tr>\n'
-        '</table></td></tr></table>\n</body></html>')
+        '</table>' + CAIXA[1] + '</td></tr></table>\n</body></html>')
     t = [ed['assunto'], '', quando, '', ed['abertura'], '', 'OS 3 SINAIS DA SEMANA', '']
 
     def em_texto(s, rotulo):
