@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-28T21:20:11Z",
+ "updated": "2026-12-29T04:01:59Z",
  "status": {
   "indicadores": {
    "ok": true,
-   "at": "2026-12-28T21:20:11Z"
+   "at": "2026-12-29T04:01:59Z"
   },
   "expectativas": {
    "ok": true,
-   "at": "2026-12-28T21:20:11Z"
+   "at": "2026-12-29T04:01:59Z"
   }
  },
  "indicadores": {
@@ -15,7 +15,7 @@
    "label": "Selic meta",
    "value": 13.75,
    "unit": "% a.a.",
-   "date": "28/12/2026",
+   "date": "29/12/2026",
    "source": "Banco Central do Brasil"
   },
   "dolar": {
