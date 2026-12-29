@@ -61,6 +61,7 @@ INTELIGENCIA = {
 ARTIGOS = [INTELIGENCIA, {
     'slug': 'guerras-ia-e-terras-raras-2026',
     'title': 'Guerras, IA e terras raras: o que 2026 deixa para os negócios em 2027',
+    'aba': 'Guerras, IA e terras raras: o que fica para 2027',  # shorter, for the browser tab and Google
     'desc': ('Três objetos explicam 2026: um navio, um chip e um ímã. Os três gargalos do ano, o que cada um muda em 9 setores e as datas de 2027 '
              'que merecem atenção.'),
     'published': '2026-12-22', 'modified': '2026-12-22', 'filme': DOC, 'capa': 'artigo-navio.webp',
@@ -119,6 +120,7 @@ ARTIGOS = [INTELIGENCIA, {
     'title': 'Tomada de decisão na era do excesso de informação',
     'desc': ('Em 1971, Herbert Simon escreveu que a riqueza de informação cria uma pobreza de atenção. '
              'Os números de Gloria Mark, Microsoft e McKinsey sobre quem decide com pouca atenção sobrando.'),
+    'busca': 'Muita informação cria pobreza de atenção, escreveu Herbert Simon em 1971. Os números sobre quem decide com pouca atenção sobrando.',
     'published': '2026-12-21', 'modified': '2026-12-28', 'capa': 'artigo-falcao.webp',
     'linkedin': 'https://www.linkedin.com/pulse/tomada-de-decis%C3%A3o-na-era-do-excesso-informa%C3%A7%C3%A3o-nowhawk-nnlrf/',
     'about': ['tomada de decisão', 'excesso de informação', 'economia da atenção', 'inteligência de mercado', 'Herbert Simon'],
@@ -180,7 +182,7 @@ def build_artigo(a, out_dir, icon_tag):
     url = f'{SITE}artigos/{a["slug"]}/'
     filme = a.get('filme')
     img = filme['thumb'] if filme else f'{SITE}assets/og-pt-5.png'
-    title = a['title'] + ' | NowHawk'
+    title = pecas.titulo(a.get('aba', a['title']))
     trail = [('Início', SITE), ('Artigos', SITE + 'artigos/'), (a['title'], url)]
     cites = [{'@type': 'CreativeWork', 'name': n, **({'url': u} if u else {})} for n, u in a['cites']]
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -196,7 +198,7 @@ def build_artigo(a, out_dir, icon_tag):
             f'<p class="by">NowHawk · {data_longa(a["published"])}'
             + (f' · também no <a href="{a["linkedin"]}" rel="noopener">LinkedIn</a>' if a.get('linkedin') else '') + '</p>\n'
             + (a['body'].replace('%FILME%', filme_html(filme)) if filme else a['body']))
-    h = page(title, a['desc'], url, ld, icon_tag, body, kind='article')
+    h = page(title, a.get('busca', a['desc']), url, ld, icon_tag, body, kind='article')
     h = h.replace('<style>', '<style>' + CSS, 1)
     if filme:
         h = h.replace(f'{SITE}assets/og-pt-5.png', filme['thumb']).replace(

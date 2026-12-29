@@ -131,8 +131,8 @@ def juros(out_dir, icon_tag, today, focus, data, now):
     nxt_txt = f'The next Copom decision is on {dia(nxt[1])}.' if nxt else ''
     exp_txt = f" The market expects {pct(e_next)}, according to the central bank's Focus survey." if e_next is not None else ''
     since_txt = f', in force since {dmy(since)}' if since else ''
-    title = f'Brazil interest rate today: Selic at {pct(v)} and {ano} Copom meeting dates | NowHawk'
-    desc = f"The Selic, Brazil's interest rate, is at {pct(v)} a year. {nxt_txt} Full {ano} Copom meeting schedule, Selic rate history and forecast."
+    title = pecas.titulo(f'Brazil interest rate today: Selic {pct(v)}, {ano} Copom dates')
+    desc = f"Brazil's interest rate, the Selic, is at {pct(v)} a year. {f'Next Copom decision: {dmy(nxt[1])}. ' if nxt else ''}Meeting dates, rate history and forecast."
     an = ((focus or {}).get('anuais') or {}).get('Selic') or {}
     prev = [(y, an[y]['m']) for y in (focus or {}).get('years') or [] if y in an]
     prev_html = ''
@@ -183,9 +183,9 @@ def inflacao(out_dir, icon_tag, today, focus, months, now):
     anos += [(f'{y}, forecast', v, 'Focus survey') for y, v in prev]
     ano_html = ''.join(f'<tr><th scope="row">{esc(a)}</th><td>{pct(v)}</td><td>{f}</td></tr>' for a, v, f in anos)
     prox = next(((x[0], x[2]) for x in calendario.eventos(calendario.ano_do(today)) if x[0] >= today and x[1].startswith('IPCA, ')), None)
-    title = f'Brazil inflation rate: {pct(m["doze"])} in {my(d)}, month by month | NowHawk'
-    desc = (f"Brazil's inflation rate is {pct(m['doze'])} in the 12 months to {my(d)} (IPCA, IBGE). It was {pct(m['mes'])} in the month. "
-            'See every month, inflation by year and the market forecast.')
+    title = pecas.titulo(f'Brazil inflation rate: {pct(m["doze"])} in {my(d)}')
+    desc = (f"Brazil's inflation rate is {pct(m['doze'])} in the 12 months to {my(d)} (IPCA, IBGE). "
+            'Every month, by year, and the market forecast.')
     faq = [('What is the inflation rate in Brazil?', f'The IPCA rose {pct(m["doze"])} in the 12 months to {my(d)}, according to IBGE, the national statistics office. In the month, it rose {pct(m["mes"])}.'),
            ('When is the next inflation release?', f'On {dia(prox[0])}, by the IBGE calendar.' if prox else ''),
            ('What is the IPCA?', "It is Brazil's official consumer price index, measured by IBGE, and the reference for the central bank's inflation target."),
@@ -228,7 +228,7 @@ def previsao(out_dir, icon_tag, data, now):
     usd_now = f' On {dmy(iso(dol["date"]))}, it was at {brl(dol["value"])}.' if dol.get('value') and re.match(r'\d\d/\d\d/\d{4}$', dol.get('date', '')) else ''
     n_ = (an.get('IPCA') or {}).get(y, {}).get('n') or 0
     quem = 'more than a hundred' if n_ >= 100 else 'dozens of'
-    title = f'Brazil economic forecast {y}: USD/BRL, interest rate, inflation and GDP | NowHawk'
+    title = pecas.titulo(f'Brazil economic forecast {y}: USD/BRL, inflation and GDP')
     desc = (f'What the market expects for Brazil in {y}: dollar at {brl(g("Câmbio"))}, Selic at {pct(g("Selic"))}, inflation of {pct(g("IPCA"))} and GDP growth of '
             f'{pct(g("PIB Total"))}, from the central bank\'s Focus survey.') if None not in (g('Câmbio'), g('Selic'), g('IPCA'), g('PIB Total')) else 'What the market expects for Brazil, from the Focus survey of the Banco Central do Brasil.'
     faq = []
@@ -298,9 +298,9 @@ def calend(out_dir, icon_tag, today, now):
             lis += f'<li><b>{d.day} {MESES_EN[d.month - 1][:3]}, {DIAS_EN[d.weekday()][:3]}</b><ul>{inner}</ul></li>'
         if lis:
             meses += f'<section class="sec" aria-labelledby="m{mth:02d}"><h2 id="m{mth:02d}">{MESES_EN[mth - 1]} {year}</h2><ul class="cal">{lis}</ul></section>\n'
-    title = f'Brazil economic calendar {year}: inflation, Copom, GDP and jobs | NowHawk'
-    desc = (f'Confirmed {year} dates for Brazil: ' + (f'inflation (IPCA) on {dm(ip[0])}, ' if ip else '') + (f'Copom interest rate decision on {dm(co[0])}, ' if co else '')
-            + (f'GDP on {dm(gdp[0])}. ' if gdp else '') + 'Month by month, only dates already confirmed by IBGE and the central bank.')
+    title = pecas.titulo(f'Brazil economic calendar {year}: IPCA, Copom and GDP')
+    datas = [x for x in (f'inflation (IPCA) on {dm(ip[0])}' if ip else '', f'Copom decision on {dm(co[0])}' if co else '', f'GDP on {dm(gdp[0])}' if gdp else '') if x]
+    desc = (f'Confirmed {year} dates for Brazil: ' + ', '.join(datas) + '. ' if datas else f'Confirmed {year} dates for Brazil. ') + 'Month by month, from official sources.'
     faq = []
     if ip:
         faq.append(('When is the next Brazil inflation release?', f'The IPCA{" for " + ip[2] if ip[2] else ""} comes out on {dia(ip[0])}, by the IBGE calendar.'))

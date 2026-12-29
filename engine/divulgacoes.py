@@ -233,7 +233,9 @@ def build_focus_page(recs, i, out_dir, icon_tag):
     if c['PIB Total'] is not None:
         bits.append(f'crescimento de {fv(c["PIB Total"], "pct")} do PIB')
     summary = ', '.join(bits[:-1]) + (' e ' + bits[-1] if len(bits) > 1 else (bits[0] if bits else ''))
-    desc = f'Boletim Focus de {dmy(pub)}: o mercado espera {summary}. O que mudou em uma semana e em quatro.'
+    curto = [x for x in (f'IPCA de {fv(c["IPCA"], "pct")}' if c['IPCA'] is not None else '', f'Selic de {fv(c["Selic"], "pct")}' if c['Selic'] is not None else '',
+                         f'dólar a {fv(c["Câmbio"], "brl")}' if c['Câmbio'] is not None else '', f'PIB de {fv(c["PIB Total"], "pct")}' if c['PIB Total'] is not None else '') if x]
+    desc = f'Boletim Focus de {dmy(pub)}: o mercado espera, para {y0}, ' + ', '.join(curto[:-1]) + (' e ' if len(curto) > 1 else '') + curto[-1] + '. Veja o que mudou na semana.'
     prev = recs[i - 1] if i > 0 else None
     four = next((r for r in reversed(recs[:i]) if date.fromisoformat(r['publicado']) <= pub - timedelta(days=27)), None)
     wk = changes(rec, prev, 'semana') if prev else ''
@@ -348,7 +350,7 @@ def build_ipca_page(months, i, out_dir, icon_tag, today):
     d, m = months[i]
     url = ipca_url(d)
     prev = months[i - 1] if i > 0 else None
-    title = f'IPCA de {mname(d)}: {br(m["mes"], 2)}% no mês e {br(m["doze"], 2)}% em 12 meses | NowHawk'
+    title = pecas.titulo(f'IPCA de {mname(d)}: {br(m["mes"], 2)}% no mês e {br(m["doze"], 2)}% em 12 meses')
     desc = (f'A inflação oficial de {mname(d)}, medida pelo IBGE: {br(m["mes"], 2)}% no mês, {br(m["ano"], 2)}% no ano '
             f'e {br(m["doze"], 2)}% em 12 meses.')
     lines = []
@@ -397,7 +399,7 @@ def build_ipca_page(months, i, out_dir, icon_tag, today):
 def build_ipca_hub(months, out_dir, icon_tag):
     url = SITE + 'ipca/'
     d, m = months[-1]
-    title = f'IPCA hoje: inflação de {mname(d)} e de todos os meses | NowHawk'
+    title = 'IPCA hoje, mês a mês e em 12 meses | NowHawk'
     desc = (f'A inflação oficial do Brasil, mês a mês. Em {mname(d)}, o IPCA foi de {br(m["mes"], 2)}% no mês e '
             f'{br(m["doze"], 2)}% em 12 meses, segundo o IBGE.')
     lis = ''.join(f'<li><a href="{ipca_url(dd)}"><b>IPCA de {esc(mname(dd))}</b><span>{br(mm["mes"], 2)}% no mês, '
@@ -467,7 +469,7 @@ def build_copom(out_dir, icon_tag, today, focus_last, data):
                f'{DIAS[nxt[1].weekday()]}, {dmy(nxt[1])}.') if nxt else ''
     e_next = exp.get(nxt[2]) if nxt else None
     exp_txt = (f' Pelo Boletim Focus, o mercado espera a Selic em {br(e_next, 2)}% depois dessa reunião.' if e_next is not None else '')
-    title = 'Copom: próxima reunião, Selic hoje e o calendário de 2027 | NowHawk'
+    title = f'Próxima reunião do Copom e calendário de {(nxt[1] if nxt else today).year} | NowHawk'
     desc = (f'A Selic está em {v_txt}. {nxt_txt}').strip()
     hist = ''
     recent = [c for c in ch[1:] if c['desde'] >= '2025-01-02']  # the first point is where the series starts, not a change
@@ -650,8 +652,8 @@ EMBED = ('<iframe src="https://nowhawk.com/quadro/" title="Selic, dólar e IPCA 
 def build_seu_site(out_dir, icon_tag, data):
     url = SITE + 'seu-site/'
     title = 'Selic, dólar e IPCA no seu site, de graça | NowHawk'
-    desc = ('Coloque no seu site ou blog um quadro com a Selic, o dólar e o IPCA de hoje, atualizado sozinho todos os dias '
-            'com os dados do Banco Central e do IBGE. Grátis, sem cadastro.')
+    desc = ('Coloque no seu site um quadro com a Selic, o dólar e o IPCA de hoje, que se atualiza sozinho, '
+            'com dados do Banco Central e do IBGE. Grátis, sem cadastro.')
     trail = [('Início', SITE), ('No seu site', url)]
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': title, 'description': desc, 'inLanguage': 'pt-BR',
@@ -813,7 +815,7 @@ def build_imprensa(out_dir, icon_tag, data, today):
     url = SITE + 'imprensa/'
     title = 'NowHawk para imprensa: números prontos para citar | NowHawk'
     desc = ('Selic, dólar, IPCA, Boletim Focus e Copom em frases prontas para citar, com a fonte de cada número, '
-            'dados abertos e contato para jornalistas, criadores e pesquisadores.')
+            'dados abertos e contato para jornalistas.')
     ind = data.get('indicadores') or {}
     facts = []
     s = ind.get('selic') or {}

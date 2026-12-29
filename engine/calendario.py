@@ -118,7 +118,7 @@ def build(out_dir, icon_tag, today):
              'As outras entram aqui sozinhas quando ele publicar.</p>')
     reforma = ' Para as datas dos impostos, veja a <a href="/reforma-tributaria-2027/">reforma tributária em 2027</a>.' if year == 2027 else ''
     ipca_ano = ', o <a href="/calendario-ipca-2027/">calendário do IPCA de 2027</a>' if year == 2027 else ''
-    title = f'Calendário econômico {year}: IPCA, Copom, PIB e desemprego | NowHawk'
+    title = f'Calendário econômico {year}: IPCA, Copom, PIB e emprego | NowHawk'
     desc = (f'As datas confirmadas de {year}: ' + (f'IPCA{" de " + ip[2] if ip[2] else ""} em {dd(ip[0])}, ' if ip else '') + (f'Copom em {dd(co[0])}, ' if co else '')
             + (f'PIB em {dd(pib[0])}. ' if pib else '') + 'Mês a mês, com a fonte oficial e um arquivo para a sua agenda.')
     trail = [('Início', SITE), ('Calendário econômico', URL)]

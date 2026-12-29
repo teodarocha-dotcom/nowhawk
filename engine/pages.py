@@ -144,7 +144,7 @@ def build_indicadores(data, out_dir, home_html):
     qa = answers(data)
     icon_tag, mark = brand(home_html)
     url = SITE + 'indicadores/'
-    title = 'Selic, dólar e IPCA hoje: indicadores do Brasil atualizados | NowHawk'
+    title = 'Selic, dólar e IPCA hoje, com a fonte oficial | NowHawk'
     desc = ('Selic, dólar comercial e IPCA acumulado em 12 meses, com a fonte oficial e a data de cada número, '
             'e para onde o mercado acha que a Selic vai.')
     faq = [{'@type': 'Question', 'name': x['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': x['a'] + ' ' + x['src']}} for x in qa]
@@ -289,9 +289,9 @@ def build_expectativas(data, out_dir, home_html):
     when = dmy(e['date'])
     n_ipca = cell('IPCA').get('n') or 0
     who = 'mais de cem instituições financeiras' if n_ipca >= 100 else 'dezenas de instituições financeiras'
-    title = f'Boletim Focus hoje: projeção da Selic, IPCA, dólar e PIB para {y} | NowHawk'
-    desc = (f'O que o mercado espera para {y}: Selic, inflação, dólar e PIB segundo o Boletim Focus do Banco Central, '
-            'com a mudança das últimas quatro semanas e o caminho da Selic reunião a reunião.')
+    title = f'Boletim Focus hoje: projeção da Selic e do IPCA {y} | NowHawk'
+    desc = (f'O que o mercado espera para {y}: Selic, inflação, dólar e PIB, segundo o Banco Central, '
+            'e o que mudou em quatro semanas.')
 
     qs = []
     c = cell('Selic')

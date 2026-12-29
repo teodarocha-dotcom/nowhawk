@@ -112,7 +112,7 @@ T = {
                                     ('/en/brazil-economic-calendar/', 'Economic calendar', 'The confirmed release dates of 2027.')],
  },
  'es': {
-  'title': 'NowHawk: las cifras y las fechas de Brasil que pesan en tu negocio',
+  'title': 'NowHawk: las cifras y las fechas de Brasil para tu negocio',
   'desc': 'La tasa Selic, el dólar y la inflación de Brasil hoy, lo que espera el mercado y las próximas fechas. Cada cifra con su fuente oficial.',
   'busca': ('Página del NowHawk en español con las cifras oficiales de Brasil (Selic, dólar, IPCA y la encuesta Focus) y las próximas fechas del IBGE y del Banco Central. '
             'Serifa editorial sobre azul cobalto, tinta y hueso, con un mapamundi en línea.'),

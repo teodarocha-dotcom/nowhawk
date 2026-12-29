@@ -6,6 +6,7 @@ Pings on every push and once a day on scheduled runs. Standard library only.
 """
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -33,6 +34,12 @@ except (OSError, ValueError):
 
 event = os.environ.get('GITHUB_EVENT_NAME', 'manual')
 now = datetime.now(timezone.utc)
+if event != 'schedule':  # the site itself changed: send every page of the sitemap, so no search engine keeps an old text
+    try:
+        mapa = open(os.path.join(ROOT, '_site', 'sitemap.xml'), encoding='utf-8').read()
+        URLS += [u for u in re.findall(r'<loc>([^<]+)</loc>', mapa) if u.startswith(f'https://{HOST}/') and u not in URLS]
+    except OSError:
+        pass
 if event == 'schedule' and now.hour < 21:  # the last run of the day
     print('IndexNow: skipped on this scheduled run')
     sys.exit(0)
@@ -43,7 +50,7 @@ req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, met
                                       'User-Agent': 'NowHawk/2.0 (+https://nowhawk.com)'})
 try:
     with urllib.request.urlopen(req, timeout=20) as r:
-        print('IndexNow:', r.status)
+        print('IndexNow:', r.status, len(URLS), 'enderecos')
 except urllib.error.HTTPError as e:
     print('IndexNow:', e.code, e.read()[:200])
 except Exception as e:  # never fail the deploy over a ping

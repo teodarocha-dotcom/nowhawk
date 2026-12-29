@@ -175,6 +175,11 @@ def rodape(lang, ave=None):
 FORA_DA_BUSCA = 'noindex, follow'
 
 
+def titulo(t, marca=' | NowHawk', limite=65):
+    """The page title for the browser and for search: with the brand when it fits, whole without it when it does not."""
+    return t + marca if len(t + marca) <= limite else t
+
+
 def head(lang, title, desc, url, alt_url, ld, icon_tag, kind='website', extra_css='', robots='index, follow, max-image-preview:large, max-snippet:-1'):
     T = TXT[lang]
     ld_txt = json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')

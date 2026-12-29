@@ -155,7 +155,7 @@ PERGUNTAS = [
 def build_hub(out_dir, icon, eds):
     prox = edicoes.proxima()
     trail = [('Início', SITE), ('Morning Brief', URL)]
-    title = 'Morning Brief: newsletter grátis de negócios, toda segunda | NowHawk'
+    title = 'Morning Brief: newsletter grátis de negócios | NowHawk'
     desc = f'Newsletter gratuita, toda segunda, às {HORA}: os 3 fatos da semana que mexem com os negócios no Brasil e 1 sinal de cada setor que você escolher, com a fonte.'
     ult = eds[0] if eds else None
     corpo = f'{dv.crumbs(trail)}\n<h1>Morning Brief.</h1>\n<p class="lead">A newsletter gratuita do NowHawk. Toda segunda, às {HORA}, no seu e-mail: os 3 fatos da semana que mexem com os negócios no Brasil e 1 sinal de cada setor que você escolher.</p>\n'
@@ -186,7 +186,7 @@ def build_edicao(out_dir, icon, eds, i):
     url = SITE + rel + '/'
     nome = titulo_ed(ed)
     trail = [('Início', SITE), ('Morning Brief', URL), (extenso(d), url)]
-    title = f'{ed["assunto"]} | NowHawk'
+    title = pecas.titulo(ed['assunto'])
     desc = f'Morning Brief de {extenso(d)}. {ed["abertura"]}'
     corpo = (f'{dv.crumbs(trail)}\n<h1 style="font-size:clamp(42px,6.4vw,68px);line-height:1">{m(ed["abertura"])}</h1>\n'
              f'<p class="lead">Morning Brief, {nome[0].lower() + nome[1:]}.</p>\n<h2 class="bl">Os 3 sinais da semana</h2>\n'
