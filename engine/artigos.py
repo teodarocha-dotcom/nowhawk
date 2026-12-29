@@ -20,7 +20,7 @@ INTELIGENCIA = {
     'desc': ('Inteligência e contrainteligência são funções de Estado com efeito direto nas empresas. O que o relatório da Abin '
              'para 2027 e 2028 indica a quem decide.'),
     'lead': 'O relatório da Abin para 2027 e 2028 trata de crime organizado, tarifas, minerais e clima. São assuntos de Estado com efeito direto nas empresas.',
-    'published': '2026-12-28', 'modified': '2026-12-28', 'assinado': True, 'leitura': 5, 'capa': 'tenorio-rocha.webp',
+    'published': '2026-12-28', 'modified': '2026-12-28', 'assinado': True, 'leitura': 5, 'capa': 'tenorio-rocha-480.webp',
     'og': 'artigo-inteligencia-de-estado.jpg',
     'about': ['inteligência de Estado', 'contrainteligência', 'Abin', 'risco geopolítico para empresas', 'espionagem industrial'],
     'cites': [('Abin, Desafios de Inteligência 2027-2028', 'https://repositorio.enap.gov.br/items/ca259be5-3225-4b7f-8b9d-13a42d946560'),
@@ -174,7 +174,7 @@ def data_longa(iso):
 
 def filme_html(f):
     return (f'<figure class="vid"><a href="{f["url"]}" rel="noopener">'
-            f'<img src="/assets/{f["img"]}" width="1280" height="720" loading="lazy" alt="{esc(f["alt"])}"></a>'
+            f'{pecas.quadro_de_video(f["img"], "(max-width:900px) 92vw, 720px", alt=f["alt"])}</a>'
             f'<figcaption>{esc(f["legenda"])} ({f["duration"]})</figcaption></figure>')
 
 

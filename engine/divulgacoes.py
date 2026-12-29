@@ -632,10 +632,11 @@ def build_quadro(out_dir, data):
 <style>{QUADRO_CSS}</style>
 </head>
 <body>
-<div class="q" role="group" aria-label="Selic, dólar e IPCA hoje">
+<main class="q">
+<h1 style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)">Selic, dólar e IPCA hoje</h1>
 <ul>{lis}</ul>
 <p><span>Atualizado {esc(upd)}. Fontes: Banco Central e IBGE.</span><a href="{SITE}indicadores/?ref=quadro" target="_blank" rel="noopener">NowHawk</a></p>
-</div>
+</main>
 </body>
 </html>
 '''
@@ -661,9 +662,9 @@ def build_seu_site(out_dir, icon_tag, data):
          'isPartOf': {'@id': SITE + '#website'}, 'publisher': pecas.ORG, 'breadcrumb': {'@id': url + '#crumbs'}},
         pecas.crumbs_ld(url, trail)]}
     cells = quadro_cells(data)
-    preview = ('<div class="q" role="img" aria-label="Exemplo do quadro"><ul>' +
+    preview = ('<div class="q" role="img" aria-label="Exemplo do quadro"><div inert><ul>' +
                ''.join(f'<li><span>{esc(a)}</span><b>{esc(b)}</b><small>{esc(c)}</small></li>' for a, b, c in cells) +
-               '</ul><p><span>Fontes: Banco Central e IBGE.</span><a href="/indicadores/">NowHawk</a></p></div>')
+               '</ul><p><span>Fontes: Banco Central e IBGE.</span><a href="/indicadores/">NowHawk</a></p></div></div>')
     html = f'''{crumbs(trail)}
 <h1>Selic, dólar e IPCA no seu site, de graça.</h1>
 <p class="lead">Um quadro pequeno com os três números que todo mundo procura, atualizado sozinho todos os dias com os dados do Banco Central e do IBGE. Sem cadastro e sem custo.</p>
@@ -798,7 +799,7 @@ def build_quem_faz(out_dir, icon_tag):
          'breadcrumb': {'@id': url + '#crumbs'}, 'dateModified': '2026-12-28'},
         person, pecas.crumbs_ld(url, trail)]}
     html = f"""{crumbs(trail)}
-<div class="pf"><figure><img class="ret" src="/assets/tenorio-rocha.webp" width="880" height="1100" alt="{capa.ALT}"></figure>
+<div class="pf"><figure><img class="ret" src="/assets/tenorio-rocha.webp" srcset="/assets/tenorio-rocha-480.webp 480w, /assets/tenorio-rocha.webp 880w" sizes="(max-width:700px) 200px, 320px" width="880" height="1100" alt="{capa.ALT}"></figure>
 <div><h1>Tenório Rocha</h1>
 <p class="crg">Diretor de Inteligência e Editor</p>
 <p>{FOUNDER_BIO}</p></div></div>

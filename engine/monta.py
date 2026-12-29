@@ -77,7 +77,7 @@ def main(out):
             if nome.endswith('.html'):
                 p = os.path.join(pasta, nome)
                 h = open(p, encoding='utf-8').read()
-                open(p, 'w', encoding='utf-8').write(tipografia.pagina(h))
+                open(p, 'w', encoding='utf-8').write(tipografia.pagina(pecas.atalho(h)))
     print('site pronto:', day)
 
 

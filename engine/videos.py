@@ -100,7 +100,7 @@ def build_video(v, out_dir, icon_tag):
     trilha = '<nav class="crumbs" aria-label="Você está em"><a href="' + SITE + '">Início</a> / <a href="' + SITE + 'videos/">Vídeos</a></nav>'
     body = (f'{trilha}\n<h1>{esc(v["title"])}</h1>\n<p class="lead">{esc(v["lead"])}</p>\n'
             f'<figure class="vid"><a href="{v["url"]}" target="_blank" rel="noopener" aria-label="Assistir no YouTube: {esc(v["title"])}">'
-            f'<img src="/assets/{v["img"]}" width="1280" height="720" alt="{esc(v["alt"])}"></a>'
+            f'{pecas.quadro_de_video(v["img"], "(max-width:900px) 92vw, 800px", ' fetchpriority="high"', v["alt"])}</a>'
             f'<figcaption>Assista no YouTube ({v["dur"]})</figcaption></figure>\n'
             f'{secs}<section class="sec" id="fontes" aria-labelledby="vf"><h2 id="vf">Cada número, com a fonte</h2>\n<ul class="fonts">{rows}</ul>\n'
             f'<p class="src2">Números lidos em {data_longa(v["published"])}. Informação e análise, não recomendação de investimento.</p></section>\n'
@@ -130,8 +130,8 @@ def build_hub(out_dir, icon_tag):
         pecas.crumbs_ld(url, trail)]}
     ext = lambda a: ' target="_blank" rel="noopener"' if a['href'].startswith('http') else ''
     pe = lambda a: a['dur'] + (f', {data_longa(a["published"])}' if a.get('published') else ', no YouTube')
-    lis = ''.join(f'<li><a href="{a["href"]}"{ext(a)}><img src="/assets/{a["img"]}" width="1280" height="720" loading="lazy" alt="">'
-                  f'<h2>{esc(a["title"])}</h2><p>{esc(a["desc"])}</p><p class="d">{pe(a)}</p></a></li>' for a in items)
+    lis = ''.join(f'<li><a href="{a["href"]}"{ext(a)}>{pecas.quadro_de_video(a["img"], "(max-width:760px) 92vw, 560px", ' fetchpriority="high"' if i == 0 else ' loading="lazy"')}'
+                  f'<h2>{esc(a["title"])}</h2><p>{esc(a["desc"])}</p><p class="d">{pe(a)}</p></a></li>' for i, a in enumerate(items))
     body = f'{crumbs(trail)}\n<h1>Vídeos.</h1>\n<p class="lead">{esc(desc)}</p>\n<ul class="vlist">{lis}</ul>\n<p class="note" style="margin-top:32px">{IA}</p>\n'
     h = page(title, desc, url, ld, icon_tag, body)
     h = h.replace('<style>', '<style>' + CSS, 1)

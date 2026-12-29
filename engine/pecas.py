@@ -128,6 +128,28 @@ GLOBO = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="cu
          '<path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg>')
 
 
+def quadro_de_video(img, sizes, extra=' loading="lazy"', alt=''):
+    """The cover of a video in WebP, in 3 sizes: a phone downloads the small one. The JPG stays for the link previews."""
+    n = img.rsplit('.', 1)[0]
+    return (f'<img src="/assets/{n}-800.webp" srcset="' + ', '.join(f'/assets/{n}-{w}.webp {w}w' for w in (480, 800, 1280))
+            + f'" sizes="{sizes}" width="1280" height="720"{extra} alt="{esc(alt)}">')
+
+
+PULA = {'pt': 'Pular para o conteúdo', 'en': 'Skip to the content', 'es': 'Saltar al contenido'}
+
+
+def atalho(h):
+    """The first Tab of the page offers a way past the menu, for whoever reads with the keyboard or a screen reader."""
+    m = re.search(r'<main\b([^>]*)>', h)
+    if not m or '<header class="nav">' not in h:
+        return h
+    ja = re.search(r'\bid="([^"]+)"', m.group(1))
+    if not ja:
+        h = h[:m.start()] + f'<main id="conteudo"{m.group(1)}>' + h[m.end():]
+    lang = (re.search(r'<html lang="(\w\w)', h) or [0, 'pt'])[1]
+    return h.replace('<header class="nav">', f'<a class="pula" href="#{ja.group(1) if ja else "conteudo"}">{PULA.get(lang, PULA["pt"])}</a>\n<header class="nav">', 1)
+
+
 def topo(lang, rel='', ave=None):
     """The bar at the top of every page, home included. The menus are <details>: they open without any script."""
     T, li = TXT[lang], itens(lang, rel)
@@ -135,7 +157,7 @@ def topo(lang, rel='', ave=None):
     ini = f'<a href="{T["home"]}">{T["inicio"]}</a>' if rel else ''
     return (f'<header class="nav"><div class="w"><a class="brand" href="{T["home"]}">{ave or brand_mark[0]}NowHawk</a>'
             f'<nav class="nav-l" aria-label="{T["princ"]}">{li}</nav>'
-            f'<div class="nav-r"><details class="lang"><summary aria-label="{nome}">{GLOBO}<span>{lang.upper()}</span></summary><div class="lang-m">{linguas(lang)}</div></details>'
+            f'<div class="nav-r"><details class="lang"><summary aria-label="{lang.upper()}: {nome}">{GLOBO}<span>{lang.upper()}</span></summary><div class="lang-m">{linguas(lang)}</div></details>'
             f'<details class="mnav"><summary aria-label="{T["menu"]}"><span class="mi" aria-hidden="true"><i></i><i></i></span></summary><div class="mnav-p">'
             f'<nav aria-label="{T["princ"]}">{ini}{li}</nav><div class="flang">{linguas(lang)}</div></div></details></div></div></header>\n')
 

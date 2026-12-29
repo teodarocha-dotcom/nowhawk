@@ -243,7 +243,7 @@ def bloco_videos():
     out = ''
     for i, v in enumerate(itens[:3]):
         ext = ' target="_blank" rel="noopener"' if v['href'].startswith('http') else ''
-        out += (f'<a class="v{i + 1}" href="{v["href"]}"{ext}><span class="vi"><img src="/assets/{v["img"]}" width="1280" height="720" loading="lazy" alt=""></span>'
+        out += (f'<a class="v{i + 1}" href="{v["href"]}"{ext}><span class="vi">{pecas.quadro_de_video(v["img"], "(max-width:700px) 92vw, " + ("760px" if i == 0 else "430px"))}</span>'
                 f'<h3>{esc(v["title"])}</h3><small>{v["dur"]}</small></a>')
     return (f'<section class="vids" aria-labelledby="vids-t"><div class="w"><div class="hd"><h2 class="big" id="vids-t">Vídeos.</h2>'
             f'<a class="lnk" href="/videos/">Ver todos os vídeos</a></div><div class="vg">{out}</div></div></section>')
@@ -406,7 +406,7 @@ def monta(data, lang, now):
 <h2 class="big" id="faq-t">{t['faq']}</h2>
 <div>{''.join(f'<details><summary>{esc(q)}<i aria-hidden="true">+</i></summary><p>{esc(a)}</p></details>' for q, a in t['faq_l'])}</div>
 </div></section>
-<section class="end" aria-labelledby="end-t"><div class="w">{falcao(221.9)}<h2 id="end-t">{t['h1'].split('<br>')[0]} {t['h1'].split('<br>')[1].replace(' ', '&nbsp;')}</h2><p>{esc(t['end_p'])}</p>
+<section class="end"><div class="w">{falcao(221.9)}<h2 id="end-t">{t['h1'].split('<br>')[0]} {t['h1'].split('<br>')[1].replace(' ', '&nbsp;')}</h2><p>{esc(t['end_p'])}</p>
 <a class="btn btn-w" href="{t['cta'][0]}">{esc(t['cta'][1])}</a></div></section>
 </main>
 {pecas.rodape(lang, falcao(41.6))}
