@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-29T10:48:33Z",
+ "updated": "2026-12-29T19:11:15Z",
  "status": {
   "indicadores": {
    "ok": true,
-   "at": "2026-12-29T10:48:33Z"
+   "at": "2026-12-29T19:11:15Z"
   },
   "expectativas": {
    "ok": true,
-   "at": "2026-12-29T10:48:33Z"
+   "at": "2026-12-29T19:11:15Z"
   }
  },
  "indicadores": {
@@ -20,10 +20,10 @@
   },
   "dolar": {
    "label": "Dólar comercial",
-   "value": 5.6691,
-   "prev": 5.6779,
+   "value": 5.6797,
+   "prev": 5.6691,
    "unit": "R$",
-   "date": "28/12/2026",
+   "date": "29/12/2026",
    "source": "Banco Central do Brasil"
   },
   "ipca12": {
