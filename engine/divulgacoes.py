@@ -498,7 +498,7 @@ def build_copom(out_dir, icon_tag, today, focus_last, data):
 <div class="big3"><div><b>{esc(br(now_v, 2) + '%' if now_v is not None else '-')}</b><span>Selic hoje{esc(since_txt)}</span></div>{f'<div><b>{nxt[1].day:02d}/{nxt[1].month:02d}</b><span>dia da próxima decisão</span></div>' if nxt else ''}{f'<div><b>{esc(br(e_next, 2))}%</b><span>o que o mercado espera</span></div>' if e_next is not None else ''}</div>
 <section class="sec" aria-labelledby="c-t"><h2 id="c-t">Calendário das reuniões</h2>
 <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Reunião</th><th scope="col">Decisão</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="src2">Datas: calendário oficial do Banco Central do Brasil. Decisões: série 432 do SGS, do Banco Central. O que o mercado espera: Boletim Focus{(' de ' + dmy(date.fromisoformat(focus_last['publicado']))) if focus_last else ''}. O Banco Central pode mudar as datas ou convocar reuniões extraordinárias.</p></section>
+<p class="src2">Datas: calendário oficial do Banco Central do Brasil. Para levar o ano inteiro para a agenda, com o dia de cada ata, veja o <a href="/calendario-copom-2027/">calendário do Copom 2027</a>. Decisões: série 432 do SGS, do Banco Central. O que o mercado espera: Boletim Focus{(' de ' + dmy(date.fromisoformat(focus_last['publicado']))) if focus_last else ''}. O Banco Central pode mudar as datas ou convocar reuniões extraordinárias.</p></section>
 {hist}
 <section class="sec qa" aria-labelledby="qa-t"><h2 id="qa-t">Perguntas</h2>
 {''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}</section>
@@ -928,6 +928,14 @@ def build_all(out_dir, home_html, data):
                 fresh.append(u)
     except Exception as e:  # never stop the site build
         print(f'calendario_ipca: {e}')
+    try:
+        import calendario_copom
+        for u in calendario_copom.build(out_dir, icon_tag, today, recs[-1] if recs else None, data):
+            rows.append((u, 'weekly', '0.9', z(datetime(today.year, today.month, today.day, 3, tzinfo=timezone.utc)), None))
+            if today <= date(2027, 1, 5):
+                fresh.append(u)
+    except Exception as e:  # never stop the site build
+        print(f'calendario_copom: {e}')
     try:
         import reforma
         u = reforma.build(out_dir, icon_tag, today)

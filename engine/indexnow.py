@@ -18,7 +18,7 @@ KEY = open(os.path.join(ROOT, 'engine', 'indexnow.key')).read().strip()
 URLS = [f'https://{HOST}/{p}' for p in ('', 'en/', 'es/', 'llms.txt', 'llms-full.txt')]
 URLS += [f'https://{HOST}/{p}/' for p in ('morning-brief', 'setores', 'setores/agro', 'setores/energia', 'setores/financas', 'setores/industria', 'setores/publico',
                                           'setores/varejo', 'indicadores', 'expectativas', 'copom', 'agenda', 'boletim-focus', 'ipca', 'seu-site', 'calendario-economico',
-                                          'calendario-ipca-2027', 'reforma-tributaria-2027', 'imprensa', 'termos', 'privacidade', 'metodo', 'correcoes',
+                                          'calendario-ipca-2027', 'calendario-copom-2027', 'reforma-tributaria-2027', 'imprensa', 'termos', 'privacidade', 'metodo', 'correcoes',
                                           'quem-faz', 'videos', 'artigos')]
 # pages that left the site in December 2026: the engines come back, find a 404 or a redirect and drop the old text
 if datetime.now(timezone.utc).strftime('%Y-%m-%d') < '2027-02-01':
