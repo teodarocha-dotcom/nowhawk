@@ -35,6 +35,7 @@ How it is made: NowHawk writes its own text from official sources (Banco Central
 ## Articles and videos
 
 - [Artigos](https://nowhawk.com/artigos/): long-form texts on decision making, information and the economy, each number with its source.
+- [Segurança pública e economia: o brasileiro paga duas vezes](https://nowhawk.com/artigos/seguranca-publica-e-economia/): signed by Tenório Rocha, Director of Intelligence and Editor at NowHawk. How crime becomes price in Brazil (freight, insurance, electricity, taxes), who absorbs the cost, and two Brazilian policies with measured results, with 14 sources.
 - [O alerta e a decisão: o que as empresas podem aprender com a inteligência de Estado](https://nowhawk.com/artigos/o-alerta-e-a-decisao-inteligencia-de-estado/): signed by Tenório Rocha, Director of Intelligence and Editor at NowHawk. What state intelligence and counterintelligence change for a company, from the public Abin report for 2027-2028.
 - [Guerras, IA e terras raras: o que 2026 deixa para os negócios em 2027](https://nowhawk.com/artigos/guerras-ia-e-terras-raras-2026/): full text of the documentary (9:39, https://youtu.be/LjzhA3D0P4c): the Strait of Hormuz, AI chips and rare-earth magnets, and what each one changes in nine sectors in Brazil.
 - [Tomada de decisão na era do excesso de informação](https://nowhawk.com/artigos/tomada-de-decisao-na-era-do-excesso-de-informacao/): Herbert Simon (1971) on the poverty of attention; Gloria Mark (UC Irvine), Microsoft Work Trend Index 2023 and McKinsey 2019 on how little attention decision makers have left.
