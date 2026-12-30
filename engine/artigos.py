@@ -21,8 +21,8 @@ INTELIGENCIA = {
     'desc': ('Inteligência e contrainteligência são funções de Estado com efeito direto nas empresas. O que o relatório da Abin '
              'para 2027 e 2028 indica a quem decide.'),
     'lead': 'O relatório da Abin para 2027 e 2028 trata de crime organizado, tarifas, minerais e clima. São assuntos de Estado com efeito direto nas empresas.',
-    'published': '2026-12-28', 'modified': '2026-12-28', 'assinado': True, 'leitura': 5, 'capa': 'tenorio-rocha-480.webp',
-    'og': 'artigo-inteligencia-de-estado.jpg',
+    'published': '2026-12-28', 'modified': '2026-12-28', 'assinado': True, 'leitura': 5, 'capa': 'artigo-alerta.svg',
+    'og': 'artigo-o-alerta-e-a-decisao.jpg',
     'about': ['inteligência de Estado', 'contrainteligência', 'Abin', 'risco geopolítico para empresas', 'espionagem industrial'],
     'cites': [('Abin, Desafios de Inteligência 2027-2028', 'https://repositorio.enap.gov.br/items/ca259be5-3225-4b7f-8b9d-13a42d946560'),
               ('Lei nº 9.883, de 1999', 'https://www.planalto.gov.br/ccivil_03/leis/l9883.htm'),
@@ -65,7 +65,7 @@ ARTIGOS = [INTELIGENCIA, {
     'aba': 'Guerras, IA e terras raras: o que fica para 2027',  # shorter, for the browser tab and Google
     'desc': ('Três objetos explicam 2026: um navio, um chip e um ímã. Os três gargalos do ano, o que cada um muda em 9 setores e as datas de 2027 '
              'que merecem atenção.'),
-    'published': '2026-12-22', 'modified': '2026-12-22', 'filme': DOC, 'capa': 'artigo-navio.webp',
+    'published': '2026-12-22', 'modified': '2026-12-22', 'filme': DOC, 'capa': 'artigo-gargalo.svg', 'og': 'artigo-guerras-ia-e-terras-raras.jpg',
     'about': ['Estreito de Ormuz', 'terras raras', 'inteligência artificial', 'chips', 'economia brasileira em 2027'],
     'cites': [('Documentário no YouTube', 'https://youtu.be/LjzhA3D0P4c')],
     'body': """%FILME%
@@ -122,7 +122,7 @@ ARTIGOS = [INTELIGENCIA, {
     'desc': ('Em 1971, Herbert Simon escreveu que a riqueza de informação cria uma pobreza de atenção. '
              'Os números de Gloria Mark, Microsoft e McKinsey sobre quem decide com pouca atenção sobrando.'),
     'busca': 'Muita informação cria pobreza de atenção, escreveu Herbert Simon em 1971. Os números sobre quem decide com pouca atenção sobrando.',
-    'published': '2026-12-21', 'modified': '2026-12-28', 'capa': 'artigo-falcao.webp',
+    'published': '2026-12-21', 'modified': '2026-12-28', 'capa': 'artigo-excesso.svg', 'og': 'artigo-tomada-de-decisao.jpg',
     'linkedin': 'https://www.linkedin.com/pulse/tomada-de-decis%C3%A3o-na-era-do-excesso-informa%C3%A7%C3%A3o-nowhawk-nnlrf/',
     'about': ['tomada de decisão', 'excesso de informação', 'economia da atenção', 'inteligência de mercado', 'Herbert Simon'],
     'cites': [
@@ -204,7 +204,7 @@ CSS_CTD = """
 def build_artigo(a, out_dir, icon_tag):
     url = f'{SITE}artigos/{a["slug"]}/'
     filme = a.get('filme')
-    img = filme['thumb'] if filme else f'{SITE}assets/og-pt-5.png'
+    img = f'{SITE}assets/{a["og"]}'
     title = pecas.titulo(a.get('aba', a['title']))
     trail = [('Início', SITE), ('Artigos', SITE + 'artigos/'), (a['title'], url)]
     cites = [{'@type': 'CreativeWork', 'name': n, **({'url': u} if u else {})} for n, u in a['cites']]
@@ -223,10 +223,7 @@ def build_artigo(a, out_dir, icon_tag):
             + (a['body'].replace('%FILME%', filme_html(filme)) if filme else a['body']) + contraditorio(a))
     h = page(title, a.get('busca', a['desc']), url, ld, icon_tag, body, kind='article')
     h = h.replace('<style>', '<style>' + CSS + CSS_CTD, 1)
-    if filme:
-        h = h.replace(f'{SITE}assets/og-pt-5.png', filme['thumb']).replace(
-            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">',
-            '<meta property="og:image:width" content="1280">\n<meta property="og:image:height" content="720">')
+    h = h.replace(f'{SITE}assets/og-pt-5.png', img).replace('og:image:width" content="1200"', 'og:image:width" content="1280"').replace('og:image:height" content="630"', 'og:image:height" content="720"')
     pecas.write(out_dir, f'artigos/{a["slug"]}', h)
     return url
 
@@ -272,7 +269,7 @@ def home_block():
         if i:
             out.append(f'<a class="ar-2" href="/artigos/{a["slug"]}/"><h3>{esc(a["title"])}</h3>{when}</a>')
             continue
-        foto = ('<img src="/assets/tenorio-rocha-rosto.webp" width="480" height="600" loading="lazy" alt="">' if a.get('assinado') else '')
+        foto = f'<img src="/assets/{a["capa"]}" width="480" height="600" loading="lazy" alt="">' if a.get('capa') else ''
         out.append(f'<a class="ar-1{" ft" if foto else ""}" href="/artigos/{a["slug"]}/">{foto}<div><h3>{esc(a["title"])}</h3>'
                    f'<p>{esc(a["lead"] if a.get("lead") else a["desc"])}</p>{when}</div></a>')
     return ''.join(out)
