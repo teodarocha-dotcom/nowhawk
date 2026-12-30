@@ -314,7 +314,7 @@ def build_focus_hub(recs, out_dir, icon_tag):
     html = f'''{crumbs(trail)}
 <h1>Boletim Focus, semana a semana.</h1>
 <p class="lead">Toda segunda-feira, o Banco Central publica o que bancos e consultorias esperam para a inflação, a Selic, o dólar e o PIB. Aqui fica cada edição, com o que mudou.</p>
-<p class="note">A edição mais recente também está em <a href="/expectativas/">O que o mercado espera</a>, com o caminho da Selic reunião a reunião. {FOCUS_LIC}</p>
+<p class="note">A edição mais recente também está em <a href="/expectativas/">O que o mercado espera</a>, com o caminho da Selic reunião a reunião. O <a href="/placar-do-focus/">Placar do Focus</a> compara as projeções com o que aconteceu, desde 2002. {FOCUS_LIC}</p>
 <ul class="days">{lis}</ul>
 '''
     pecas.write(out_dir, 'boletim-focus', page(title, desc, url, ld, icon_tag, html))
@@ -938,6 +938,14 @@ def build_all(out_dir, home_html, data):
                 fresh.append(u)
     except Exception as e:  # never stop the site build
         print(f'calendario_copom: {e}')
+    try:
+        import placar
+        u = placar.build(out_dir, icon_tag, today, recs[-1] if recs else None)
+        rows.append((u, 'weekly', '0.9', z(datetime(today.year, today.month, today.day, 3, tzinfo=timezone.utc)), None))
+        if today <= date(2027, 1, 14):
+            fresh.append(u)
+    except Exception as e:  # never stop the site build
+        print(f'placar: {e}')
     try:
         import reforma
         u = reforma.build(out_dir, icon_tag, today)
