@@ -91,7 +91,7 @@ brand = pages.brand
 
 ORG = {'@type': 'Organization', '@id': SITE + '#org', 'name': 'NowHawk', 'url': SITE, 'address': ENDERECO_LD,
        'sameAs': [u for u, _ in REDES[::-1]], 'email': 'contato@nowhawk.com',
-       'publishingPrinciples': SITE + 'metodo/', 'correctionsPolicy': SITE + 'correcoes/',
+       'publishingPrinciples': SITE + 'metodo/', 'correctionsPolicy': SITE + 'correcoes/', 'actionableFeedbackPolicy': SITE + 'correcoes/',
        'founder': {'@type': 'Person', 'name': 'Tenório Rocha', 'url': SITE + 'quem-faz/'}}
 
 

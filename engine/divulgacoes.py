@@ -736,11 +736,11 @@ def build_metodo(out_dir, icon_tag):
 <li><b>Impostos:</b> as leis no site do Planalto e as páginas dos órgãos públicos.</li>
 </ul></section>
 <section class="sec" aria-labelledby="m6"><h2 id="m6">Erros e correções</h2>
-<p>Erros podem acontecer, e a própria fonte pode se corrigir depois. A página de <a href="/correcoes/">correções</a> explica como avisar e o que fazemos.</p></section>
+<p>Erros podem acontecer, e a própria fonte pode se corrigir depois. Quem discorda de um dado também tem espaço: no fim de cada artigo há um botão para corrigir ou contestar. A página de <a href="/correcoes/">correções</a> explica o que fazemos com cada mensagem.</p></section>
 <section class="sec" aria-labelledby="m7"><h2 id="m7">Quem presta o serviço</h2>
 <p>O NowHawk é um produto da NeuroplianceLAB (MEI), CNPJ <span style="white-space:nowrap">70.473.856/0001-60</span>. Para falar com a gente, escreva para contato@nowhawk.com.</p></section>
 """
-    pecas.write(out_dir, 'metodo', page(title, desc, url, about_ld(url, title, desc, trail, '2026-12-28'), icon_tag, html))
+    pecas.write(out_dir, 'metodo', page(title, desc, url, about_ld(url, title, desc, trail, '2026-12-30'), icon_tag, html))
     return url
 
 
@@ -750,27 +750,29 @@ CORRECOES = []
 
 def build_correcoes(out_dir, icon_tag):
     url = SITE + 'correcoes/'
-    title = 'Correções: como avisar um erro | NowHawk'
-    desc = 'Achou um erro no NowHawk? Como avisar, em quanto tempo respondemos e o registro de cada correção.'
+    title = 'Correções: avisar um erro ou contestar um dado | NowHawk'
+    desc = 'Achou um erro ou discorda de um dado do NowHawk? Como avisar, em quanto tempo respondemos e o registro de cada correção.'
     trail = [('Início', SITE), ('Correções', url)]
     reg = ('<ul class="chg">' + ''.join(f'<li><b>{dmy(date.fromisoformat(d))}, <a href="{h}">{esc(n)}</a>:</b> {esc(a)} {esc(b)}</li>'
                                         for d, (n, h), a, b in CORRECOES) + '</ul>' if CORRECOES else
            '<p>O registro começa com esta versão do site. Ainda não há correções.</p>')
     html = f"""{crumbs(trail)}
 <h1>Correções.</h1>
-<p class="lead">Achou um erro? Escreva para <b>contato@nowhawk.com</b>. A gente confere na fonte, corrige e registra aqui.</p>
+<p class="lead">Achou um erro ou discorda de um dado? Escreva para <b>contato@nowhawk.com</b>. A gente confere na fonte e responde.</p>
 <section class="sec" aria-labelledby="c1"><h2 id="c1">Como funciona</h2>
 <ul class="chg">
-<li><b>Você escreve:</b> mande o endereço da página e o que está errado. Se tiver a fonte certa, mande junto.</li>
+<li><b>Você escreve:</b> mande o endereço da página, o trecho e a fonte que você usa. No fim de cada artigo há um botão que já abre o e-mail preenchido.</li>
 <li><b>A gente responde:</b> em até 3 dias úteis.</li>
 <li><b>Se houver erro:</b> corrigimos a página e registramos aqui a data, o que estava errado e o que mudou.</li>
+<li><b>Se for uma discordância com fonte:</b> o contraponto pode ser publicado na própria página, mesmo que a gente não concorde. O nome de quem enviou só aparece com autorização.</li>
+<li><b>O que não publicamos:</b> ofensa, propaganda, acusação sem prova e dado pessoal de terceiros.</li>
 </ul></section>
 <section class="sec" aria-labelledby="c2"><h2 id="c2">Direito de resposta</h2>
 <p>Pessoa ou empresa citada que se sentir atingida pode pedir resposta pelo mesmo endereço. Seguimos a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13188.htm" target="_blank" rel="noopener">Lei 13.188, de 2015</a>.</p></section>
 <section class="sec" aria-labelledby="c3"><h2 id="c3">Registro</h2>
 {reg}</section>
 """
-    pecas.write(out_dir, 'correcoes', page(title, desc, url, about_ld(url, title, desc, trail, '2026-12-28', 'WebPage'), icon_tag, html, caixa=False))
+    pecas.write(out_dir, 'correcoes', page(title, desc, url, about_ld(url, title, desc, trail, '2026-12-30', 'WebPage'), icon_tag, html, caixa=False))
     return url
 
 

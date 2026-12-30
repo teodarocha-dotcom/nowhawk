@@ -3,6 +3,7 @@
 Each article is a dict in ARTIGOS; the text is the approved one, word for word. build_all() writes /artigos/ and one
 page per article, and returns sitemap rows plus the urls that are new today (for IndexNow)."""
 from datetime import date, datetime
+from urllib.parse import quote
 
 import capa
 import pecas
@@ -178,6 +179,28 @@ def filme_html(f):
             f'<figcaption>{esc(f["legenda"])} ({f["duration"]})</figcaption></figure>')
 
 
+def contraditorio(a):
+    """The space at the end of every article to correct or contest a figure: the button opens an e-mail that is already filled in."""
+    corpo = (f'Artigo: {a["title"]}\r\n{SITE}artigos/{a["slug"]}/\r\n\r\nTrecho ou dado que você contesta:\r\n\r\n\r\n'
+             'O que estaria certo:\r\n\r\n\r\nFonte (link ou documento):\r\n\r\n\r\n'
+             'Podemos publicar o seu contraponto com o seu nome? (sim ou não)\r\n')
+    link = f'mailto:contato@nowhawk.com?subject={quote("Contestar ou corrigir um dado: " + a.get("aba", a["title"]))}&amp;body={quote(corpo)}'
+    return ('\n<section class="ctd" aria-labelledby="ctd-t"><h2 id="ctd-t">Discorda de algum dado?</h2>'
+            '<p>Este espaço é para corrigir e para contestar. Diga qual é o trecho e envie a fonte. A resposta chega em até 3 dias úteis.</p>'
+            '<p>Erro confirmado é corrigido e fica registrado. Contraponto com fonte pode ser publicado nesta página, com o nome de quem enviou, se a pessoa autorizar.</p>'
+            f'<div class="ctd-a"><a class="ctd-b" href="{link}">Contestar ou corrigir</a><a class="ctd-l" href="/correcoes/">Ver como funciona</a></div>'
+            '<p class="ctd-e">Se o botão não abrir o seu e-mail, escreva para <b>contato@nowhawk.com</b>.</p></section>')
+
+
+CSS_CTD = """
+.w .ctd{margin:44px 0 0;padding:clamp(28px,3.4vw,36px) 31px;border:1px solid var(--co);border-radius:22px}.w .ctd h2{font:400 clamp(30px,3vw,36px)/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink);margin:0}
+.w .ctd p{font-size:17px;line-height:1.55;color:#1C2238;margin:14px 0 0;max-width:none}.ctd-a{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:24px}
+.w .ctd-b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid var(--co);color:var(--co);font-weight:600;font-size:17px;text-decoration:none}.w .ctd-b:hover{background:var(--co);color:#fff}
+.w .ctd-l{color:var(--co);font-weight:600;font-size:17px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}.w .ctd .ctd-e{font-size:15px;color:var(--mute);margin-top:18px}.ctd-e b{font-weight:600;color:var(--ink);white-space:nowrap}
+.w .ctd+.box{margin-top:24px!important}@media(max-width:560px){.w .ctd{padding:26px 21px}.ctd-b{width:100%}.ctd-a{justify-content:center}}
+"""
+
+
 def build_artigo(a, out_dir, icon_tag):
     url = f'{SITE}artigos/{a["slug"]}/'
     filme = a.get('filme')
@@ -197,9 +220,9 @@ def build_artigo(a, out_dir, icon_tag):
     body = (f'{crumbs(trail)}\n<h1 class="lg">{esc(a["title"])}</h1>\n'
             f'<p class="by">NowHawk · {data_longa(a["published"])}'
             + (f' · também no <a href="{a["linkedin"]}" rel="noopener">LinkedIn</a>' if a.get('linkedin') else '') + '</p>\n'
-            + (a['body'].replace('%FILME%', filme_html(filme)) if filme else a['body']))
+            + (a['body'].replace('%FILME%', filme_html(filme)) if filme else a['body']) + contraditorio(a))
     h = page(title, a.get('busca', a['desc']), url, ld, icon_tag, body, kind='article')
-    h = h.replace('<style>', '<style>' + CSS, 1)
+    h = h.replace('<style>', '<style>' + CSS + CSS_CTD, 1)
     if filme:
         h = h.replace(f'{SITE}assets/og-pt-5.png', filme['thumb']).replace(
             '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">',
@@ -229,10 +252,10 @@ def build_assinado(a, out_dir, icon_tag):
         pecas.crumbs_ld(url, trail)]}
     h = page(a.get('aba', a['title']) + ' | NowHawk', a['desc'], url, ld, icon_tag, '%CORPO%', kind='article')
     meta = f'<time datetime="{a["published"]}">{data_longa(a["published"])}</time>'
-    corpo = a['body'].replace('%ASSINATURA%', capa.assinatura(meta))
+    corpo = a['body'].replace('%ASSINATURA%', capa.assinatura(meta)) + contraditorio(a)
     h = h.replace('<main class="w">\n%CORPO%', f'<main class="w art">\n<nav class="crumbs" aria-label="Você está em"><a href="/">Início</a> / '
                   f'<a href="/artigos/">Artigos</a></nav>\n<h1>{a["h1"]}</h1>\n<p class="dk">{esc(a["lead"])}</p>\n{corpo}', 1)
-    h = h.replace('<style>', '<style>' + CSS, 1).replace('</style>', capa.CSS_CAPA + '</style>', 1)
+    h = h.replace('<style>', '<style>' + CSS, 1).replace('</style>', capa.CSS_CAPA + CSS_CTD + '</style>', 1)
     h = h.replace(f'<meta property="og:title" content="{esc(a.get("aba", a["title"]))}">', f'<meta property="og:title" content="{esc(a["title"])}">', 1)
     h = h.replace('<meta property="og:image:width"', f'<meta property="article:author" content="{SITE}quem-faz/">\n<meta property="og:image:width"', 1)
     h = h.replace('<meta name="referrer"', '<meta name="author" content="Tenório Rocha">\n<meta name="referrer"', 1)
