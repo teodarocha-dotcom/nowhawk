@@ -40,6 +40,15 @@
    "url": ""
   },
   {
+   "data": "2027-01-27",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "01/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
    "data": "2027-01-29",
    "hora": "",
    "nome": "PNAD Contínua: o desemprego",
@@ -54,6 +63,15 @@
    "nome": "Produção da indústria",
    "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
    "ref": "12/2026",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-02-12",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "01/2027",
    "fonte": "IBGE",
    "url": ""
   },
@@ -76,11 +94,596 @@
    "url": ""
   },
   {
+   "data": "2027-02-26",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "02/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
    "data": "2027-03-02",
    "hora": "",
    "nome": "PIB do trimestre",
    "produto": "Sistema de Contas Nacionais Trimestrais",
    "ref": "10/2026 a 12/2026",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-03-05",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "01/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-03-09",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "01/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-03-10",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "01/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-03-11",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "01/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-03-12",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "02/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-03-25",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "03/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-03-31",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "02/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-04-06",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "02/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-04-13",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "03/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-04-14",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "02/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-04-15",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "02/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-04-28",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "04/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-04-30",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "03/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-05-05",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "03/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-05-12",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "04/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-05-13",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "03/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-05-14",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "03/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-05-25",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "05/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-05-26",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "04/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-06-02",
+   "hora": "",
+   "nome": "PIB do trimestre",
+   "produto": "Sistema de Contas Nacionais Trimestrais",
+   "ref": "01/2027 a 03/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-06-04",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "04/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-06-10",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "04/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-06-11",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "05/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-06-15",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "04/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-06-25",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "06/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-06-30",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "05/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-07-02",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "05/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-07-08",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "06/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-07-13",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "05/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-07-15",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "05/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-07-27",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "07/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-07-30",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "06/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-08-04",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "06/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-08-10",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "07/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-08-12",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "06/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-08-13",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "06/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-08-24",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "08/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-09-02",
+   "hora": "",
+   "nome": "PIB do trimestre",
+   "produto": "Sistema de Contas Nacionais Trimestrais",
+   "ref": "04/2027 a 06/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-09-03",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "07/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-09-03",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "07/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-09-10",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "08/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-09-14",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "07/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-09-15",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "07/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-09-24",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "09/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-09-30",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "08/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-10-06",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "08/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-10-08",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "09/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-10-14",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "08/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-10-15",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "08/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-10-26",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "10/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-11-04",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "09/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-11-05",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "09/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-11-10",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "09/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-11-11",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "09/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-11-12",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "10/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-11-26",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "11/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-12-02",
+   "hora": "",
+   "nome": "PIB do trimestre",
+   "produto": "Sistema de Contas Nacionais Trimestrais",
+   "ref": "07/2027 a 09/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-12-03",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "10/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-12-03",
+   "hora": "",
+   "nome": "Produção da indústria",
+   "produto": "Pesquisa Industrial Mensal: Produção Física - Brasil",
+   "ref": "10/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-12-09",
+   "hora": "",
+   "nome": "Volume de serviços",
+   "produto": "Pesquisa Mensal de Serviços",
+   "ref": "10/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-12-10",
+   "hora": "",
+   "nome": "IPCA, a inflação oficial",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo",
+   "ref": "11/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-12-14",
+   "hora": "",
+   "nome": "Vendas do varejo",
+   "produto": "Pesquisa Mensal de Comércio",
+   "ref": "10/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-12-23",
+   "hora": "",
+   "nome": "IPCA-15, a prévia da inflação",
+   "produto": "Índice Nacional de Preços ao Consumidor Amplo 15",
+   "ref": "12/2027",
+   "fonte": "IBGE",
+   "url": ""
+  },
+  {
+   "data": "2027-12-29",
+   "hora": "",
+   "nome": "PNAD Contínua: o desemprego",
+   "produto": "Pesquisa Nacional por Amostra de Domicílios Contínua Mensal",
+   "ref": "11/2027",
    "fonte": "IBGE",
    "url": ""
   }
