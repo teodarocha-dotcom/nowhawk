@@ -50,7 +50,7 @@ VIDEOS = [{
 # videos whose page is the article with the full text
 NOS_ARTIGOS = [
     {'title': 'Guerras, IA e terras raras: o que 2026 deixa para os negócios em 2027', 'href': '/artigos/guerras-ia-e-terras-raras-2026/',
-     'img': 'documentario-2026.jpg', 'dur': '9:39', 'published': '2026-12-22',
+     'img': 'documentario-2026.jpg', 'dur': '8:18', 'published': '2026-12-22',
      'desc': 'Três objetos explicam 2026: um navio, um chip e um ímã. O que cada gargalo muda em 9 setores.'}]
 # videos that open on YouTube, with the sources in the description there
 NO_YOUTUBE = [

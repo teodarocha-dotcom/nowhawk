@@ -10,7 +10,7 @@ import pecas
 from divulgacoes import page, crumbs, esc, SITE
 
 DOC = {'url': 'https://youtu.be/LjzhA3D0P4c', 'id': 'LjzhA3D0P4c', 'thumb': SITE + 'assets/documentario-2026.jpg', 'img': 'documentario-2026.jpg',
-       'name': 'Guerras, IA e terras raras: o que 2026 deixa para os negócios em 2027', 'duration': '9:39',
+       'name': 'Guerras, IA e terras raras: o que 2026 deixa para os negócios em 2027', 'duration': '8:18',
        'alt': '3 objetos explicam 2026. Documentário do NowHawk no YouTube', 'legenda': 'Assista ao documentário no YouTube'}
 
 INTELIGENCIA = {
@@ -125,7 +125,7 @@ GUERRAS = {
               ('Comex Stat, MDIC', 'https://comexstat.mdic.gov.br/pt/geral'),
               ('Documentário no YouTube', 'https://youtu.be/LjzhA3D0P4c')],
     'body': """%FILME%
-<p class="src2">O documentário foi gravado em 21 de dezembro de 2026. Depois disso, o Congresso americano aprovou a lei dos chips e a trégua entre China e Estados Unidos foi estendida até 10 de julho. O texto abaixo já traz as duas mudanças.</p>
+<p class="src2">O documentário foi gravado em 21 de dezembro de 2026. Depois disso, o Congresso americano aprovou a lei dos chips e a trégua entre China e Estados Unidos foi estendida até 10 de julho. Os trechos do vídeo que ficaram desatualizados foram retirados, e o texto abaixo já traz as duas mudanças.</p>
 <p>Três objetos explicam 2026 e ajudam a ler 2027: um navio na entrada de um estreito, um chip menor que uma unha e um ímã de terras raras. Cada um é um gargalo, e quem controla um gargalo define preço, prazo e regra para os demais.</p>
 <section class="sec" aria-labelledby="d1"><h2 id="d1">O estreito</h2>
 <p>Pelo Estreito de Ormuz passaram, em 2025, <a href="https://www.iea.org/about/oil-security-and-emergency-response/strait-of-hormuz" rel="noopener">20 milhões de barris de petróleo e derivados por dia</a>, cerca de 25% do que o mundo transporta por mar.</p>
