@@ -105,8 +105,9 @@ h1{font:400 clamp(48px,8vw,84px)/.96 var(--serif);letter-spacing:-.01em;margin:6
 .mk li b{flex:none;font-weight:600;color:var(--co);font-size:15px;text-align:right}
 .why{padding:40px 0}.why p{margin:16px 0 0;max-width:55ch}
 .box{margin:8px 0 72px;padding:32px;border-radius:22px;background:var(--co);color:#fff}
-.box h2{font:400 clamp(30px,4vw,40px)/1.08 var(--serif);margin:0}.box p{color:var(--pale);margin:12px 0 22px;max-width:52ch}
+.box h2{font:400 clamp(52px,5.4vw,60px)/1 var(--serif);letter-spacing:-.02em;margin:0}.box p{color:var(--pale);margin:16px 0 22px;max-width:52ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;background:#fff;color:var(--co);font-weight:600;text-decoration:none}
+@media(max-width:350px){.box .btn{padding:0 12px}}
 @media(max-width:560px){.box{padding:26px 22px}.btn{width:100%}.mk li{flex-direction:column;gap:4px}.mk li b{text-align:left}}
 """
 
@@ -151,7 +152,7 @@ def build_indicadores(data, out_dir, home_html):
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': title, 'description': desc, 'inLanguage': 'pt-BR',
          'isPartOf': {'@id': SITE + '#website'}, 'publisher': ORG_REF, 'dateModified': data['updated'],
-         'primaryImageOfPage': SITE + 'assets/og-pt-5.png', 'breadcrumb': {'@id': url + '#crumbs'}},
+         'primaryImageOfPage': SITE + 'assets/og-pt-6.png', 'breadcrumb': {'@id': url + '#crumbs'}},
         {'@type': 'BreadcrumbList', '@id': url + '#crumbs', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': SITE},
             {'@type': 'ListItem', 'position': 2, 'name': 'Indicadores', 'item': url}]},
@@ -193,12 +194,12 @@ def build_indicadores(data, out_dir, home_html):
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Selic, dólar e IPCA hoje">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}assets/og-pt-5.png">
+<meta property="og:image" content="{SITE}assets/og-pt-6.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="article:modified_time" content="{data['updated']}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}assets/og-pt-5.png">
+<meta name="twitter:image" content="{SITE}assets/og-pt-6.png">
 <meta name="theme-color" content="#1534C9">
 {icon_tag}
 <link rel="apple-touch-icon" href="{SITE}assets/apple-touch-icon.png">
@@ -326,7 +327,7 @@ def build_expectativas(data, out_dir, home_html):
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': title, 'description': desc, 'inLanguage': 'pt-BR',
          'isPartOf': {'@id': SITE + '#website'}, 'publisher': ORG_REF, 'dateModified': data['updated'],
-         'primaryImageOfPage': SITE + 'assets/og-pt-5.png', 'breadcrumb': {'@id': url + '#crumbs'}},
+         'primaryImageOfPage': SITE + 'assets/og-pt-6.png', 'breadcrumb': {'@id': url + '#crumbs'}},
         {'@type': 'BreadcrumbList', '@id': url + '#crumbs', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': SITE},
             {'@type': 'ListItem', 'position': 2, 'name': 'Expectativas do mercado', 'item': url}]},
@@ -405,12 +406,12 @@ def build_expectativas(data, out_dir, home_html):
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="O que o mercado espera para {y}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}assets/og-pt-5.png">
+<meta property="og:image" content="{SITE}assets/og-pt-6.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="article:modified_time" content="{data['updated']}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}assets/og-pt-5.png">
+<meta name="twitter:image" content="{SITE}assets/og-pt-6.png">
 <meta name="theme-color" content="#1534C9">
 {icon_tag}
 <link rel="apple-touch-icon" href="{SITE}assets/apple-touch-icon.png">

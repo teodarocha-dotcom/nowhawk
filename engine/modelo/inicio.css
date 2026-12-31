@@ -18,12 +18,13 @@ section{padding:var(--sec) 0}
 /* first screen */
 .hero{background:var(--co);color:var(--wh);padding:0 0 clamp(36px,4vw,56px);overflow:hidden}
 .hero-top{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;padding-top:clamp(40px,6vw,88px)}
-.hero-head{width:fit-content;max-width:100%;font-size:clamp(76px,9.4vw,148px)}
-.flyby{display:flex;align-items:flex-start;width:100%;margin:0 0 .09em;animation:fb-fly 1.4s cubic-bezier(.22,.7,.18,1) .25s both}
+/* the line fills a fixed width in every language: --k is the width of its ink in em, --l pulls the first letter to the margin */
+.hero-head{width:fit-content;max-width:100%;font-size:calc(min(44vw,620px)/var(--k))}
+.flyby{display:flex;align-items:flex-start;width:100%;margin:0 0 .16em;animation:fb-fly 1.4s cubic-bezier(.22,.7,.18,1) .25s both}
 .fb-line{flex:1 1 auto;height:2px;border-radius:2px;background:var(--sig)}
 .fb-hawk{flex:none;display:block;width:.42em;height:auto;margin:0 0 0 .07em}
 @keyframes fb-fly{from{width:0;opacity:0}12%{opacity:1}to{width:100%;opacity:1}}
-.hero h1{font:400 1em/.9 var(--serif);letter-spacing:-.02em;margin:0}
+.hero h1{white-space:nowrap;font:400 1em/1.02 var(--serif);letter-spacing:-.02em;margin:0 -.033em 0 var(--l)}
 .hero-copy p{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--pale);max-width:34ch}
 .hero-copy strong{color:var(--wh);font-weight:500}
 .hero-cta{display:flex;align-items:center;gap:10px 26px;margin-top:28px;flex-wrap:wrap}
@@ -118,10 +119,13 @@ section{padding:var(--sec) 0}
 .faq i{flex:none;font:300 26px var(--sans);color:var(--co);transition:transform .2s}.faq details[open] i{transform:rotate(45deg)}
 .faq details p{margin:0 0 26px;color:#3B4056;max-width:55ch}
 /* end and footer */
-.end{background:var(--co);color:var(--wh);text-align:center}.end .mk{display:block;margin:0 auto 30px}
-.end h2{font:400 clamp(52px,8.2vw,128px)/.95 var(--serif);margin:0;letter-spacing:-.02em}.end p{color:var(--pale);font-size:19px;margin:22px auto 32px;max-width:44ch}
+.end{--e:min(100vw - 2*clamp(20px,4vw,56px),max(290px,27vw),400px);background:var(--co);color:var(--wh);text-align:center}.end .mk{display:block;width:calc(var(--e)*.618);height:auto;margin:0 auto clamp(26px,2.6vw,40px)}
+.end h2{white-space:nowrap;margin:0 -12px;letter-spacing:-.02em;font-size:0}.end h2 b,.end h2 span{display:block;letter-spacing:-.02em}.end h2 b{font:700 calc(var(--e)/4.785)/.72 var(--sans)}.end h2 span{font:400 calc(var(--e)/var(--k))/.72 var(--serif);margin-top:calc(var(--e)*.085)}.end p{color:var(--pale);font-size:19px;margin:36px auto 32px;max-width:44ch}
 @media(max-width:1180px){.ar-l .ar-1.ft{padding-left:184px}.ar-1 img{width:160px}}
+/* on a wide screen the button sits on the baseline of the line */
+@media(min-width:1001px){.hero h1{margin-bottom:-.16em}}
 @media(max-width:1000px){
+.hero-head{font-size:calc(min(100vw - 2*clamp(20px,4vw,56px),620px)/var(--k))}
 .hero-top{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:28px}.hero-copy p{max-width:44ch}
 .mapwrap{position:relative;margin-top:28px}.map{position:absolute;left:0;top:-14px;width:100%;margin:0;opacity:.4}.map .pl{display:none}
 .hoje{width:auto;max-width:560px}
@@ -134,6 +138,6 @@ section{padding:var(--sec) 0}
 .rn{gap:0 14px}.rn div{gap:8px;padding-top:16px}.rn dd{font-size:clamp(33px,10.4vw,46px)}.rn dt{font-size:14.5px;line-height:1.35}
 .rs{gap:8px}.rs a{min-height:44px;padding:0 16px;font-size:15.5px}
 .ar-l .ar-1.ft{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:18px;padding-left:0;align-items:start}.ar-1.ft>div{display:contents}.ar-1.ft p,.ar-1.ft small{grid-column:1/-1}.ar-1 img{position:static;width:84px;height:105px}.ar-1 h3{font-size:27px}.ar-1 p{font-size:17px}.ar-2{padding:18px 0}
-.met li{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0}.end .mk{width:130px;height:auto;margin-bottom:20px}.end p{font-size:17px;margin:16px auto 24px}}
-@media(max-width:350px){.hero-head{font-size:62px}}
+.met li{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0}.end p{font-size:17px;margin:28px auto 26px}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

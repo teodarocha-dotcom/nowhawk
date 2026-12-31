@@ -1,6 +1,6 @@
 # NowHawk
 
-**[nowhawk.com](https://nowhawk.com)**: toda segunda, às 6h45, os 3 fatos da semana que mexem com os negócios no Brasil e 1 sinal de cada setor que o leitor escolher. Saiba antes da reunião.
+**[nowhawk.com](https://nowhawk.com)**: toda segunda, às 6h45, os 3 fatos da semana que mexem com os negócios no Brasil e 1 sinal de cada setor que o leitor escolher. NowHawk. Saiba e decida.
 
 ## O que há no site
 

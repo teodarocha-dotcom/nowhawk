@@ -16,7 +16,7 @@ BRT = timezone(timedelta(hours=-3))  # Brasília, no daylight saving time since 
 MESES = pages.MESES
 MESES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 DIAS_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-OG = {'pt': 'og-pt-5.png', 'en': 'og-en-4.png', 'es': 'og-es-4.png'}
+OG = {'pt': 'og-pt-6.png', 'en': 'og-en-5.png', 'es': 'og-es-5.png'}
 ODBL = 'https://opendatacommons.org/licenses/odbl/1-0/'
 
 MENU = {
@@ -52,11 +52,11 @@ RODAPE = {
 LINGUAS = [('/', 'pt-BR', 'pt', 'Português'), ('/en/', 'en', 'en', 'English'), ('/es/', 'es', 'es', 'Español')]
 TXT = {
     'pt': {'lang': 'pt-BR', 'locale': 'pt_BR', 'home': '/', 'rod': 'Rodapé', 'menu': 'Menu', 'princ': 'Principal', 'inicio': 'Início',
-           'cr': '© {ano} NowHawk. Todos os direitos reservados.', 'site': 'Site criado por NeuroplianceLAB', 'lema': 'Saiba antes da reunião.', 'end': 'Endereço comercial'},
+           'cr': '© {ano} NowHawk. Todos os direitos reservados.', 'site': 'Site criado por NeuroplianceLAB', 'sob': 'Intelligence', 'end': 'Endereço comercial'},
     'en': {'lang': 'en', 'locale': 'en_US', 'home': '/en/', 'rod': 'Footer', 'menu': 'Menu', 'princ': 'Main', 'inicio': 'Home',
-           'cr': '© {ano} NowHawk. All rights reserved.', 'site': 'Site by NeuroplianceLAB', 'lema': 'Know before the meeting.', 'end': 'Business address'},
+           'cr': '© {ano} NowHawk. All rights reserved.', 'site': 'Site by NeuroplianceLAB', 'sob': 'Intelligence', 'end': 'Business address'},
     'es': {'lang': 'es', 'locale': 'es_LA', 'home': '/es/', 'rod': 'Pie de página', 'menu': 'Menú', 'princ': 'Principal', 'inicio': 'Inicio',
-           'cr': '© {ano} NowHawk. Todos los derechos reservados.', 'site': 'Sitio creado por NeuroplianceLAB', 'lema': 'Entérate antes de la reunión.', 'end': 'Dirección comercial'},
+           'cr': '© {ano} NowHawk. Todos los derechos reservados.', 'site': 'Sitio creado por NeuroplianceLAB', 'sob': 'Intelligence', 'end': 'Dirección comercial'},
 }
 
 MOLDURA_CSS = open(os.path.join(ROOT, 'engine', 'modelo', 'moldura.css'), encoding='utf-8').read()
@@ -155,7 +155,7 @@ def topo(lang, rel='', ave=None):
     T, li = TXT[lang], itens(lang, rel)
     nome = next(x[3] for x in LINGUAS if x[2] == lang)
     ini = f'<a href="{T["home"]}">{T["inicio"]}</a>' if rel else ''
-    return (f'<header class="nav"><div class="w"><a class="brand" href="{T["home"]}">{ave or brand_mark[0]}NowHawk</a>'
+    return (f'<header class="nav"><div class="w"><a class="brand" href="{T["home"]}">{ave or brand_mark[0]}<span>NowHawk <span class="sob" lang="en">{T["sob"]}</span></span></a>'
             f'<nav class="nav-l" aria-label="{T["princ"]}">{li}</nav>'
             f'<div class="nav-r"><details class="lang"><summary aria-label="{lang.upper()}: {nome}">{GLOBO}<span>{lang.upper()}</span></summary><div class="lang-m">{linguas(lang)}</div></details>'
             f'<details class="mnav"><summary aria-label="{T["menu"]}"><span class="mi" aria-hidden="true"><i></i><i></i></span></summary><div class="mnav-p">'
@@ -163,9 +163,9 @@ def topo(lang, rel='', ave=None):
 
 
 CAIXA = {
-    'pt': ('Saiba antes da reunião.', 'Toda segunda, às 6h45, no seu e-mail: os 3 fatos da semana que mexem com o seu negócio e 1 sinal de cada setor que você escolher. De graça.',
+    'pt': ('Quem vê do alto fica por cima.', 'Toda segunda, às 6h45, no seu e-mail: os 3 fatos da semana que mexem com o seu negócio e 1 sinal de cada setor que você escolher. De graça.',
            [('morning-brief', 'Receber o Morning Brief'), ('indicadores', 'Ver os números de hoje'), ('calendario-economico', 'Ver o calendário de 2027')]),
-    'en': ('Know before the meeting.', "Brazil's key numbers and dates, each with its official source.",
+    'en': ('See from above. Stay on top.', "Brazil's key numbers and dates, each with its official source.",
            [('en/brazil-interest-rate', 'See the interest rate'), ('en/brazil-economic-calendar', 'See the calendar'), ('en/brazil-inflation-rate', 'See the inflation rate')]),
 }
 
@@ -189,7 +189,7 @@ def rodape(lang, ave=None):
     g = ''.join(f'<nav aria-label="{esc(a)}"><h2>{esc(a)}</h2>' + ''.join(f'<a href="{u}">{esc(b)}</a>' for u, b in ls)
                 + (''.join(f'<a href="{u}" rel="me noopener">{b}</a>' for u, b in REDES) if i == 1 else '') + '</nav>'
                 for i, (a, ls) in enumerate(RODAPE[lang]))
-    return (f'<footer class="foot"><div class="w"><div class="foot-g"><div><div class="fb">{ave or brand_mark[0]}NowHawk</div><p class="fl">{T["lema"]}</p>{endereco(lang)}</div>{g}</div>'
+    return (f'<footer class="foot"><div class="w"><div class="foot-g"><div><div class="fb">{ave or brand_mark[0]}<b>NowHawk</b><span class="fl" lang="en">{T["sob"]}</span></div>{endereco(lang)}</div>{g}</div>'
             f'<div class="foot-b"><span>{T["cr"].format(ano=datetime.now(BRT).year)}</span><div class="flang">{linguas(lang)}</div></div>'
             f'<p class="legal-id">{T["site"]}, <span>CNPJ 70.473.856/0001-60</span>.</p></div></footer>')
 

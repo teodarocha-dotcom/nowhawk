@@ -132,7 +132,7 @@ def article_ld(url, headline, desc, published, modified, trail, cites, about):
         {'@type': 'Article', '@id': url + '#article', 'url': url, 'mainEntityOfPage': url, 'headline': headline,
          'description': desc, 'inLanguage': 'pt-BR', 'datePublished': published, 'dateModified': modified,
          'author': pecas.ORG, 'publisher': pecas.ORG, 'isPartOf': {'@id': SITE + '#website'},
-         'image': SITE + 'assets/og-pt-5.png', 'isAccessibleForFree': True, 'about': about, 'citation': cites,
+         'image': SITE + 'assets/og-pt-6.png', 'isAccessibleForFree': True, 'about': about, 'citation': cites,
          'breadcrumb': {'@id': url + '#crumbs'}},
         pecas.crumbs_ld(url, trail)]}
 
@@ -777,7 +777,7 @@ def build_correcoes(out_dir, icon_tag):
 
 
 # ---------------------------------------------------------------- who makes it
-FOUNDER_BIO = ('Tenório Rocha é Diretor de Inteligência e Editor do NowHawk, que criou para que quem decide chegue às reuniões '
+FOUNDER_BIO = ('Tenório Rocha é Diretor de Inteligência e Editor do NowHawk, briefing executivo semanal que criou para que quem decide chegue às reuniões '
                'sabendo o que mudou, sem gastar a manhã garimpando notícias. É estrategista de comunicação, escritor e '
                'construtor de inovação focada em pessoas. Em 22 anos de carreira, trabalhou para diversas marcas nacionais e'
                ' multinacionais. Também fundou a Psemente Saúde Mental e a CyberSaber, plataforma gratuita de prevenção a '
@@ -787,8 +787,8 @@ FOUNDER_BIO = ('Tenório Rocha é Diretor de Inteligência e Editor do NowHawk, 
 def build_quem_faz(out_dir, icon_tag):
     url = SITE + 'quem-faz/'
     title = 'Quem faz o NowHawk: Tenório Rocha | NowHawk'
-    desc = ('Tenório Rocha é Diretor de Inteligência e Editor do NowHawk. Estrategista de comunicação e construtor de inovação focada em '
-            'pessoas, tem 22 anos de carreira.')
+    desc = ('Tenório Rocha é Diretor de Inteligência e Editor do NowHawk, briefing executivo semanal para quem decide em empresas no '
+            'Brasil. Tem 22 anos de carreira.')
     trail = [('Início', SITE), ('Quem faz', url)]
     person = {'@type': 'Person', '@id': url + '#tenorio', 'name': 'Tenório Rocha', 'url': url,
               'jobTitle': 'Diretor de Inteligência e Editor do NowHawk', 'description': FOUNDER_BIO,
@@ -875,8 +875,8 @@ def build_imprensa(out_dir, icon_tag, data, today):
 <li><a href="/boletim-focus/">Todas as edições do Boletim Focus</a> e <a href="/ipca/">todos os IPCAs</a>, uma página para cada.</li>
 </ul></section>
 <section class="sec" aria-labelledby="p4"><h2 id="p4">Sobre o NowHawk</h2>
-<p>O NowHawk é um serviço gratuito de informação para quem decide em empresas no Brasil. Toda segunda, o <a href="/morning-brief/">Morning Brief</a> leva por e-mail os 3 fatos da semana e 1 sinal de cada setor que o leitor escolher, com a fonte de cada um. O site traz também números, datas, artigos e vídeos. Criado por <a href="/quem-faz/">Tenório Rocha</a>. Os compromissos editoriais estão em <a href="/metodo/">Nossos padrões</a>. O NowHawk não faz recomendação de investimento e não toma lado político.</p>
-<p><a href="/assets/logo.png">Baixar o logo (PNG)</a></p></section>
+<p>NowHawk Intelligence, ou apenas NowHawk, faz briefing executivo e newsletter para quem decide em empresas no Brasil. Toda segunda, às 6h45, o <a href="/morning-brief/">Morning Brief</a> leva por e-mail, de graça, os 3 fatos da semana e 1 sinal de cada setor que o leitor escolher, com a fonte de cada um. O site traz também números, datas, artigos e vídeos. Criado por <a href="/quem-faz/">Tenório Rocha</a>. Os compromissos editoriais estão em <a href="/metodo/">Nossos padrões</a>. O NowHawk não faz recomendação de investimento e não toma lado político.</p>
+<p>O nome se escreve NowHawk, em uma palavra só, com N e H maiúsculos. <a href="/assets/logo.png">Baixar o logo (PNG)</a></p></section>
 <section class="sec" aria-labelledby="p5"><h2 id="p5">Fale com a gente</h2>
 <p>Pedidos de entrevista, dados ou esclarecimentos: contato@nowhawk.com.</p></section>
 """

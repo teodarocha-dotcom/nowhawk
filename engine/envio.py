@@ -127,6 +127,7 @@ def render(ed, setores, link, sair):
     previa = ed.get('previa') or re.split(r'(?<=[.!?])\s', ed['gerais'][0]['muda'])[0]
     logo = (f'<img src="{SITE}/assets/email/nowhawk-%s.png" width="%d" height="%d" alt="NowHawk" '
             f'style="display:block;border:0;font:700 19px {SANS};color:#FFFFFF">')
+    assina = (logo % ('lema-noite', 216, 44)).replace('alt="NowHawk"', 'alt="NowHawk. Saiba e decida."')
     corpo = (
         '<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -147,10 +148,9 @@ def render(ed, setores, link, sair):
         + (secao('Na agenda.') + tabela(datas) if datas else '')
         + f'<tr><td class="px" style="{pad};padding-top:26px"><a href="{html.escape(link)}" style="font:600 16px/1.4 {SANS};color:{CO};text-decoration:underline">'
           'Ler a edição inteira no site, com todos os setores</a></td></tr></table></td></tr>\n'
-        f'<tr><td class="px" bgcolor="{INK}" style="{trava(INK)};{pad};padding-top:32px;padding-bottom:14px">{logo % ("noite", 124, 24)}</td></tr>'
+        f'<tr><td class="px" bgcolor="{INK}" style="{trava(INK)};{pad};padding-top:36px;padding-bottom:0">{assina}</td></tr>'
         f'<tr><td class="px" bgcolor="{INK}" style="background:{INK};{pad};padding-top:8px;padding-bottom:36px">'
-        f'<p class="sf" style="margin:0;font:italic 400 20px/1.2 {SERIF};color:#FFFFFF">Saiba antes da reunião.</p>'
-        f'<p style="margin:20px 0 0;font:14px/1.6 {SANS};color:{PALE}">Texto do NowHawk, preparado com apoio de inteligência artificial e aprovado por uma pessoa '
+        f'<p style="margin:18px 0 0;font:14px/1.6 {SANS};color:{PALE}">Texto do NowHawk, preparado com apoio de inteligência artificial e aprovado por uma pessoa '
         'antes do envio. Achou um erro? Responda este e-mail.</p>'
         f'<p style="margin:12px 0 0;font:14px/1.6 {SANS};color:{PALE}">Você recebe este e-mail porque confirmou o cadastro em nowhawk.com.</p>'
         f'<p style="margin:12px 0 0;font:14px/1.9 {SANS}"><a href="{html.escape(sair)}" style="color:#FFFFFF;text-decoration:underline">Trocar de setor ou parar de receber</a><br>'

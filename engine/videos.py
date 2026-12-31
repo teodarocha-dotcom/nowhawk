@@ -107,7 +107,7 @@ def build_video(v, out_dir, icon_tag):
             '<p class="note"><a href="/videos/">Ver todos os vídeos</a></p>\n')
     h = page(title, v['desc'], url, ld, icon_tag, body, kind='article')
     h = h.replace('<style>', '<style>' + CSS, 1)
-    h = h.replace(f'{SITE}assets/og-pt-5.png', img).replace(
+    h = h.replace(f'{SITE}assets/og-pt-6.png', img).replace(
         '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">',
         '<meta property="og:image:width" content="1280">\n<meta property="og:image:height" content="720">')
     pecas.write(out_dir, f'videos/{v["slug"]}', h)

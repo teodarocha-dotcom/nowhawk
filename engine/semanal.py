@@ -27,7 +27,7 @@ DATAS = {
     'publico': ('PIB', 'IPCA', 'PNAD', 'Boletim Focus'), 'varejo': ('Vendas', 'IPCA', 'PNAD', 'Copom: decisão'),
 }
 PERIODICO = {'@type': 'Periodical', '@id': URL + '#periodico', 'name': 'Morning Brief', 'url': URL, 'inLanguage': 'pt-BR', 'isAccessibleForFree': True,
-             'description': 'Newsletter semanal gratuita do NowHawk para quem decide em empresas no Brasil. Sai às segundas-feiras.'}
+             'description': 'Briefing executivo semanal do NowHawk, entregue como newsletter gratuita, para quem decide em empresas no Brasil. Sai às segundas-feiras.'}
 AVISO = 'Informação e análise, não recomendação de investimento.'
 
 CSS_CAD = """
@@ -144,7 +144,9 @@ def pagina(out_dir, icon, rel, title, desc, corpo, ld, form=False, busca=True, c
 
 # ---------------------------------------------------------------- pages
 PERGUNTAS = [
-    ('O que é o Morning Brief?', 'É a newsletter semanal do NowHawk, em português, para quem decide em empresas no Brasil. Traz 3 fatos da semana e 1 sinal de cada setor escolhido, com o que muda e a fonte.'),
+    ('O que é o Morning Brief?', 'É o briefing executivo semanal do NowHawk, entregue por e-mail como newsletter, em português, para quem decide em empresas no Brasil. Traz 3 fatos da semana e 1 sinal de cada setor escolhido, com o que muda, um peso de 1 a 5 e a fonte.'),
+    ('O que é um briefing executivo?', 'É um resumo curto, feito para apoiar decisões: o fato, o que ele muda, o peso e a fonte. No Morning Brief, o fato vem sempre separado da avaliação.'),
+    ('O briefing é feito sob medida para a minha empresa?', 'Não. A edição é a mesma para todos os leitores. Você escolhe só os setores que quer receber.'),
     ('Quanto custa?', 'Nada. É gratuito e não pede cartão.'),
     ('De onde vêm os fatos?', 'De fontes oficiais, como o Banco Central, o IBGE, as leis e o Diário Oficial. Quando um fato só existe na imprensa, dizemos o nome do veículo e deixamos o link. O texto é sempre nosso.'),
     ('Quem escreve?', 'O NowHawk, com apoio de inteligência artificial para pesquisar e escrever. Uma pessoa lê e aprova cada edição antes do envio.'),
@@ -157,10 +159,10 @@ PERGUNTAS = [
 def build_hub(out_dir, icon, eds):
     prox = edicoes.proxima()
     trail = [('Início', SITE), ('Morning Brief', URL)]
-    title = 'Morning Brief: newsletter grátis de negócios | NowHawk'
-    desc = f'Newsletter gratuita, toda segunda, às {HORA}: os 3 fatos da semana que mexem com os negócios no Brasil e 1 sinal de cada setor que você escolher, com a fonte.'
+    title = 'Morning Brief, o briefing executivo semanal do NowHawk'
+    desc = f'Briefing executivo no conteúdo, newsletter na entrega. Grátis, toda segunda, às {HORA}: 3 fatos da semana e 1 sinal de cada setor que você escolher, com a fonte.'
     ult = eds[0] if eds else None
-    corpo = f'{dv.crumbs(trail)}\n<h1>Morning Brief.</h1>\n<p class="lead">A newsletter gratuita do NowHawk. Toda segunda, às {HORA}, no seu e-mail: os 3 fatos da semana que mexem com os negócios no Brasil e 1 sinal de cada setor que você escolher.</p>\n'
+    corpo = f'{dv.crumbs(trail)}\n<h1>Morning Brief.</h1>\n<p class="lead">Briefing executivo no conteúdo, newsletter na entrega. Toda segunda, às {HORA}, de graça, no seu e-mail: os 3 fatos da semana que mexem com os negócios no Brasil e 1 sinal de cada setor que você escolher.</p>\n'
     corpo += f'<section class="pl" id="receber" aria-label="Cadastro">{cadastro()}</section>\n<p class="note">A próxima edição sai na segunda, {extenso(prox, False)}.</p>\n'
     if ult:
         itens = ''.join(f'<li><a href="/morning-brief/{ult["data"]}/#{"s" + str(i)}"><b>{m(s["titulo"])}</b><span>{esc(s["tema"])}, peso {s["peso"]} de 5</span></a></li>' for i, s in enumerate(ult['gerais'], 1))

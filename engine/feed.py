@@ -50,7 +50,7 @@ def build(out):
     with open(os.path.join(out, 'feed.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
                 f'<title>NowHawk</title><link>{SITE}</link><atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/>'
-                '<description>Saiba antes da reunião.</description><language>pt-BR</language>'
+                '<description>Saiba e decida.</description><language>pt-BR</language>'
                 f'<lastBuildDate>{format_datetime(now)}</lastBuildDate><image><url>{SITE}assets/logo.png</url><title>NowHawk</title><link>{SITE}</link></image>'
                 + ''.join(rows) + '</channel></rss>\n')
     for name in ('favicon.ico', 'favicon.svg'):

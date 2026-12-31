@@ -35,12 +35,12 @@ NOMES = {
 
 T = {
  'pt': {
-  'title': 'NowHawk: newsletter semanal grátis para quem decide',
-  'desc': 'Newsletter grátis, toda segunda, às 6h45: os 3 fatos da semana que mexem com os negócios no Brasil e 1 sinal de cada setor que você escolher, com a fonte.',
+  'title': 'NowHawk Intelligence: briefing executivo semanal grátis',
+  'desc': 'Briefing executivo grátis, por e-mail, toda segunda, às 6h45: 3 fatos da semana e 1 sinal de cada setor que você escolher, com peso de 1 a 5 e a fonte.',
   'busca': ('Página do NowHawk com o Morning Brief semanal gratuito, os sinais por setor, os números oficiais do Brasil (Selic, dólar, IPCA e o Boletim Focus), a reforma '
             'tributária por setor, artigos e vídeos. Serifa editorial sobre azul-cobalto, tinta e osso, com um mapa-múndi em linha.'),
-  'h1': 'Saiba antes<br>da reunião.',
-  'p': '<strong>Toda segunda, às 6h45, no seu e-mail:</strong> os 3 fatos da semana que mexem com o seu negócio e 1 sinal de cada setor que você escolher. De graça, com a fonte.',
+  'h1': 'Quem vê do alto<br><span style="margin-left:0.027em">fica por cima.</span>', 'k': 5.097, 'l': -0.040, 'slogan': 'Saiba e decida.', 'ks': 4.634,
+  'p': '<strong>Briefing executivo por e-mail, toda segunda, às 6h45:</strong> os 3 fatos da semana que mexem com o seu negócio e 1 sinal de cada setor que você escolher. De graça, com o peso de 1 a 5 e a fonte.',
   'cta': ('#receber', 'Receber de graça'), 'cta2': ('/morning-brief/', 'Conhecer o Morning Brief'),
   'mapa': 'Mapa-múndi com a hora local em Singapura, São Paulo, Bruxelas, Riad, Xangai e Washington',
   'card': 'Números de hoje', 'selic': 'Selic', 'aa': 'ao ano', 'usd': 'Dólar', 'usd2': 'Dólar comercial', 'dia': 'no dia', 'ipca': 'IPCA em 12 meses', 'ate': 'até',
@@ -62,7 +62,7 @@ T = {
             ('Sem palpite', 'Não recomendamos comprar ou vender ativos e não tomamos lado político.')],
   'met_a': [('/metodo/', 'Nossos padrões'), ('/correcoes/', 'Correções'), ('/quem-faz/', 'Quem faz')],
   'faq': 'Perguntas.',
-  'faq_l': [('O que é o NowHawk?', 'Uma newsletter semanal gratuita de economia e negócios para quem decide em empresas no Brasil. Toda segunda, o Morning Brief leva ao seu e-mail os 3 fatos da semana e 1 sinal de cada setor que você escolher. O site traz também os números do dia, a reforma tributária por setor, artigos e vídeos.'),
+  'faq_l': [('O que é o NowHawk?', 'Um briefing executivo semanal, entregue como newsletter gratuita, para quem decide em empresas no Brasil. Toda segunda, às 6h45, o Morning Brief leva ao seu e-mail os 3 fatos da semana e 1 sinal de cada setor que você escolher. O site traz também os números do dia, a reforma tributária por setor, artigos e vídeos.'),
             ('De onde vêm os fatos do Morning Brief?', 'De fontes oficiais, como o Banco Central, o IBGE, as leis e o Diário Oficial. Quando um fato só existe na imprensa, dizemos o nome do veículo e deixamos o link. O texto é sempre nosso.'),
             ('De onde vêm os números?', 'A Selic, o dólar e as projeções do Boletim Focus vêm do Banco Central do Brasil. O IPCA e as datas de divulgação vêm do IBGE. Cada número mostra a data a que se refere.'),
             ('Quais setores posso escolher?', 'Agronegócio, energia e clima, serviços financeiros, indústria e logística, setor público e varejo e consumo. Pode marcar quantos quiser, ou nenhum, e trocar quando quiser.'),
@@ -70,14 +70,14 @@ T = {
             ('O NowHawk recomenda investimentos?', 'Não. O site é informação e análise. Não recomenda comprar, vender ou manter nenhum ativo.'),
             ('Posso usar os números no meu site?', 'Pode, com crédito. Há também um quadro grátis com Selic, dólar e IPCA, que se atualiza sozinho.'),
             ('Achei um erro. O que eu faço?', 'Escreva para contato@nowhawk.com com o endereço da página. A gente confere na fonte, corrige e registra na página de correções.')],
-  'end_p': 'O Morning Brief chega toda segunda, às 6h45. De graça.', 'and': ' e ',
+  'end_p': 'O fato vem com o peso e a fonte. A decisão fica com você.', 'and': ' e ',
  },
  'en': {
   'title': "NowHawk: Brazil's key numbers, dates and forecasts, with sources",
   'desc': "Brazil's interest rate, dollar and inflation today, what the market expects and the dates ahead. Each number with its official source.",
   'busca': ("NowHawk page with Brazil's official numbers in English (Selic rate, dollar, IPCA inflation and the Focus survey) and the next release dates of IBGE and the central "
             'bank. Editorial serif over cobalt blue, ink and bone, with a line-drawn world map.'),
-  'h1': 'Know before<br>the meeting.',
+  'h1': 'See from above.<br><span style="margin-left:0.000em">Stay on top.</span>', 'k': 4.969, 'l': -0.041, 'slogan': 'Know, then decide.', 'ks': 5.986,
   'p': "<strong>Brazil's key numbers and the dates ahead.</strong> Straight from the source, each with its date.",
   'cta': ('/en/brazil-interest-rate/', 'See the interest rate'), 'cta2': ('/en/brazil-economic-calendar/', 'See the calendar'),
   'mapa': 'World map with the local time in Singapore, São Paulo, Brussels, Riyadh, Shanghai and Washington',
@@ -105,7 +105,7 @@ T = {
             ('Does NowHawk use artificial intelligence?', 'Yes, to help with research and writing. Articles and videos are approved by a person before they are published. The number pages are built by a program, straight from the official source.'),
             ('Does NowHawk give investment advice?', 'No. The site is information and analysis. It does not recommend buying, selling or holding any asset.'),
             ('I found a mistake. What do I do?', 'Write to contato@nowhawk.com with the address of the page. We check it at the source, correct it and record it on the corrections page.')],
-  'end_p': "Brazil's numbers today, each with its date and source.", 'and': ' and ',
+  'end_p': "Every number comes with its source. The decision stays with you.", 'and': ' and ',
   'mais': 'In English.', 'mais_l': [('/en/brazil-interest-rate/', 'Interest rate and Copom', 'The Selic rate in force, every meeting and what the market expects.'),
                                     ('/en/brazil-inflation-rate/', 'Inflation rate', 'The IPCA month by month, by year and in 12 months.'),
                                     ('/en/brazil-economic-forecast/', 'Market forecast', 'The dollar, interest rate, inflation and GDP, year by year.'),
@@ -116,7 +116,7 @@ T = {
   'desc': 'La tasa Selic, el dólar y la inflación de Brasil hoy, lo que espera el mercado y las próximas fechas. Cada cifra con su fuente oficial.',
   'busca': ('Página del NowHawk en español con las cifras oficiales de Brasil (Selic, dólar, IPCA y la encuesta Focus) y las próximas fechas del IBGE y del Banco Central. '
             'Serifa editorial sobre azul cobalto, tinta y hueso, con un mapamundi en línea.'),
-  'h1': 'Entérate antes<br>de la reunión.',
+  'h1': 'Más altura,<br><span style="margin-left:-0.001em">más ventaja.</span>', 'k': 3.983, 'l': -0.014, 'slogan': '', 'ks': 0,
   'p': '<strong>Las cifras, las fechas y las reglas de Brasil que pesan en tu negocio.</strong> Directo de la fuente, con la fecha de cada una.',
   'cta': ('/indicadores/', 'Ver las cifras de hoy'), 'cta2': ('/calendario-economico/', 'Ver el calendario'),
   'mapa': 'Mapamundi con la hora local en Singapur, São Paulo, Bruselas, Riad, Shanghái y Washington',
@@ -144,7 +144,7 @@ T = {
             ('¿El NowHawk usa inteligencia artificial?', 'Sí, como apoyo para investigar y escribir. Una persona aprueba los artículos y los videos antes de publicarlos. Las páginas de cifras las arma un programa, directo de la fuente oficial.'),
             ('¿El NowHawk recomienda inversiones?', 'No. El sitio es información y análisis. No recomienda comprar, vender ni mantener ningún activo.'),
             ('Encontré un error. ¿Qué hago?', 'Escribe a contato@nowhawk.com con la dirección de la página. Lo verificamos en la fuente, lo corregimos y lo registramos en la página de correcciones.')],
-  'end_p': 'Las cifras de Brasil hoy, cada una con su fecha y su fuente.', 'and': ' y ',
+  'end_p': 'Cada cifra viene con su fuente. La decisión queda en tus manos.', 'and': ' y ',
  },
 }
 
@@ -299,8 +299,8 @@ def monta(data, lang, now):
                   + f'<p class="fo">{esc(t["fontes"])}</p>')
     faq_ld = {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': X['lang'], 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq_l']]}
-    org = dict(pecas.ORG, logo=SITE + 'assets/logo.png', image=f'{SITE}assets/{pecas.OG[lang]}', alternateName=['Now Hawk', 'NowHawk Intelligence'],
-               slogan=t['h1'].replace('<br>', ' '), description=t['desc'], address=ENDERECO_LD, areaServed={'@type': 'Country', 'name': 'Brasil'})
+    org = dict(pecas.ORG, logo=SITE + 'assets/logo.png', image=f'{SITE}assets/{pecas.OG[lang]}', alternateName=['NowHawk Intelligence', 'Now Hawk'],
+               slogan='NowHawk. Saiba e decida.', description=t['desc'], address=ENDERECO_LD, areaServed={'@type': 'Country', 'name': 'Brasil'})
     ld = {'@context': 'https://schema.org', '@graph': [
         org,
         {'@type': 'WebSite', '@id': SITE + '#website', 'url': SITE, 'name': 'NowHawk', 'alternateName': ['Now Hawk', 'nowhawk.com'], 'inLanguage': ['pt-BR', 'en', 'es'],
@@ -374,7 +374,7 @@ def monta(data, lang, now):
 <main id="top">
 <section class="hero" aria-labelledby="hero-t"><div class="w">
 <div class="hero-top">
-<div class="hero-head"><div class="flyby" aria-hidden="true"><span class="fb-line"></span>{falcao(60, '#fff', 'fb-hawk')}</div>
+<div class="hero-head" style="--k:{t['k']};--l:{t['l']}em"><div class="flyby" aria-hidden="true"><span class="fb-line"></span>{falcao(60, '#fff', 'fb-hawk')}</div>
 <h1 id="hero-t">{t['h1']}</h1></div>
 <div class="hero-copy"><p>{t['p']}</p>
 <div class="hero-cta"><a class="btn btn-w" href="{t['cta'][0]}">{esc(t['cta'][1])}</a><a class="lnk" href="{t['cta2'][0]}">{esc(t['cta2'][1])}</a></div></div>
@@ -406,7 +406,7 @@ def monta(data, lang, now):
 <h2 class="big" id="faq-t">{t['faq']}</h2>
 <div>{''.join(f'<details><summary>{esc(q)}<i aria-hidden="true">+</i></summary><p>{esc(a)}</p></details>' for q, a in t['faq_l'])}</div>
 </div></section>
-<section class="end"><div class="w">{falcao(221.9)}<h2 id="end-t">{t['h1'].split('<br>')[0]} {t['h1'].split('<br>')[1].replace(' ', '&nbsp;')}</h2><p>{esc(t['end_p'])}</p>
+<section class="end" style="--k:{t['ks'] or 4.725}"><div class="w">{falcao(221.9)}<h2 id="end-t"><b>NowHawk{'.' if t['slogan'] else ''}</b><span>{(t['slogan'] or 'Intelligence').replace(' ', '&nbsp;')}</span></h2><p>{esc(t['end_p'])}</p>
 <a class="btn btn-w" href="{t['cta'][0]}">{esc(t['cta'][1])}</a></div></section>
 </main>
 {pecas.rodape(lang, falcao(41.6))}

@@ -1,6 +1,6 @@
 # NowHawk
 
-> NowHawk is a free information service for people who make decisions in companies in Brazil. Every Monday at 6:45 (Brasília), the Morning Brief brings by e-mail, in Portuguese, three facts of the week for business in Brazil and one signal for each sector the reader chooses. The website adds Brazil's official numbers, the economic calendar, the 2027 tax reform by sector, articles and videos. Every line shows its source. Tagline: "Saiba antes da reunião." (Know before the meeting.)
+> NowHawk is a weekly executive briefing (briefing executivo), delivered as a free newsletter, for people who make decisions in companies in Brazil. Every Monday at 6:45 (Brasília), the Morning Brief brings by e-mail, in Portuguese, three facts of the week for business in Brazil and one signal for each sector the reader chooses. The website adds Brazil's official numbers, the economic calendar, the 2027 tax reform by sector, articles and videos. Every line shows its source. Full name: NowHawk Intelligence. Slogan: "NowHawk. Saiba e decida." (NowHawk. Know, then decide.)
 
 How it is made: NowHawk writes its own text from official sources (Banco Central do Brasil, IBGE, laws, the official gazette), separates the fact from its own assessment, and a person approves each edition before it goes out. It does not copy or translate news headlines. Nothing is for sale.
 

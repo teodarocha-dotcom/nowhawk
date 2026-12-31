@@ -189,7 +189,7 @@ ARTIGOS = [SEGURANCA, INTELIGENCIA, {
 <p>O NowHawk trabalha com essa divisão. Programas buscam os números direto no Banco Central e no IBGE e montam cada página com a data e a fonte. A inteligência artificial ajuda a pesquisar e a escrever. Uma pessoa aprova cada artigo e cada vídeo antes de ir ao ar.</p>
 <p>Algumas regras não mudam. Toda linha cita a sua fonte. Não há recomendação de compra ou venda de ativos, nem lado político.</p>
 <p>Escolher o que fazer com a informação continua com quem responde pela decisão.</p></section>
-<section class="sec" aria-labelledby="a4"><h2 id="a4">Saiba antes da reunião</h2>
+<section class="sec" aria-labelledby="a4"><h2 id="a4">Poucos números, com a fonte</h2>
 <p>Simon escreveu aquela frase quando a informação ainda chegava em papel. Hoje ela chega no bolso, a cada minuto, e a atenção de quem decide ficou mais escassa.</p>
 <p>Por isso, em <a href="/indicadores/">nowhawk.com</a>, ficam poucos números, cada um com a data e a fonte.</p></section>
 <section class="sec" aria-labelledby="a5"><h2 id="a5">Fontes</h2>
@@ -269,7 +269,7 @@ def build_artigo(a, out_dir, icon_tag):
             + (a['body'].replace('%FILME%', filme_html(filme)) if filme else a['body']) + contraditorio(a))
     h = page(title, a.get('busca', a['desc']), url, ld, icon_tag, body, kind='article')
     h = h.replace('<style>', '<style>' + CSS + CSS_CTD, 1)
-    h = h.replace(f'{SITE}assets/og-pt-5.png', img).replace('og:image:width" content="1200"', 'og:image:width" content="1280"').replace('og:image:height" content="630"', 'og:image:height" content="720"')
+    h = h.replace(f'{SITE}assets/og-pt-6.png', img).replace('og:image:width" content="1200"', 'og:image:width" content="1280"').replace('og:image:height" content="630"', 'og:image:height" content="720"')
     pecas.write(out_dir, f'artigos/{a["slug"]}', h)
     return url
 
@@ -302,7 +302,7 @@ def build_assinado(a, out_dir, icon_tag):
     h = h.replace(f'<meta property="og:title" content="{esc(a.get("aba", a["title"]))}">', f'<meta property="og:title" content="{esc(a["title"])}">', 1)
     h = h.replace('<meta property="og:image:width"', f'<meta property="article:author" content="{SITE}quem-faz/">\n<meta property="og:image:width"', 1)
     h = h.replace('<meta name="referrer"', '<meta name="author" content="Tenório Rocha">\n<meta name="referrer"', 1)
-    h = h.replace(f'{SITE}assets/og-pt-5.png', og).replace('og:image:width" content="1200"', 'og:image:width" content="1280"').replace('og:image:height" content="630"', 'og:image:height" content="720"')
+    h = h.replace(f'{SITE}assets/og-pt-6.png', og).replace('og:image:width" content="1200"', 'og:image:width" content="1280"').replace('og:image:height" content="630"', 'og:image:height" content="720"')
     pecas.write(out_dir, f'artigos/{a["slug"]}', h)
     return url
 
