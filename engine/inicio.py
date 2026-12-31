@@ -73,7 +73,7 @@ T = {
   'end_p': 'O fato vem com o peso e a fonte. A decisão fica com você.', 'and': ' e ',
  },
  'en': {
-  'title': "NowHawk: Brazil's key numbers, dates and forecasts, with sources",
+  'title': "NowHawk Intelligence: Brazil's key numbers and dates",
   'desc': "Brazil's interest rate, dollar and inflation today, what the market expects and the dates ahead. Each number with its official source.",
   'busca': ("NowHawk page with Brazil's official numbers in English (Selic rate, dollar, IPCA inflation and the Focus survey) and the next release dates of IBGE and the central "
             'bank. Editorial serif over cobalt blue, ink and bone, with a line-drawn world map.'),
@@ -112,7 +112,7 @@ T = {
                                     ('/en/brazil-economic-calendar/', 'Economic calendar', 'The confirmed release dates of 2027.')],
  },
  'es': {
-  'title': 'NowHawk: las cifras y las fechas de Brasil para tu negocio',
+  'title': 'NowHawk Intelligence: cifras y fechas clave de Brasil',
   'desc': 'La tasa Selic, el dólar y la inflación de Brasil hoy, lo que espera el mercado y las próximas fechas. Cada cifra con su fuente oficial.',
   'busca': ('Página del NowHawk en español con las cifras oficiales de Brasil (Selic, dólar, IPCA y la encuesta Focus) y las próximas fechas del IBGE y del Banco Central. '
             'Serifa editorial sobre azul cobalto, tinta y hueso, con un mapamundi en línea.'),

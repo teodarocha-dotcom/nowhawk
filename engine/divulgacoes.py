@@ -459,9 +459,9 @@ def build_copom(out_dir, icon_tag, today, focus_last, data):
             else:
                 res = f'{"subiu" if after > before else "cortou"} de {br(before, 2)}% para {br(after, 2)}%'
             rows += f'<tr><th scope="row">{esc(meeting_txt(a, b))}</th><td>{esc(res)}</td></tr>'
-        else:
+        elif b == nxt[1]:  # the other dates of the year are in /calendario-copom-2027/, so the two pages do not compete
             e = exp.get(code)
-            cls = ' class="now"' if nxt and b == nxt[1] else ''
+            cls = ' class="now"'
             rows += (f'<tr{cls}><th scope="row">{esc(meeting_txt(a, b))}</th>'
                      f'<td>{"mercado espera " + esc(br(e, 2)) + "%" if e is not None else "a decidir"}</td></tr>')
     v_txt = f'{br(now_v, 2)}% ao ano' if now_v is not None else ''
@@ -470,7 +470,7 @@ def build_copom(out_dir, icon_tag, today, focus_last, data):
                f'{DIAS[nxt[1].weekday()]}, {dmy(nxt[1])}.') if nxt else ''
     e_next = exp.get(nxt[2]) if nxt else None
     exp_txt = (f' Pelo Boletim Focus, o mercado espera a Selic em {br(e_next, 2)}% depois dessa reunião.' if e_next is not None else '')
-    title = f'Próxima reunião do Copom e calendário de {(nxt[1] if nxt else today).year} | NowHawk'
+    title = 'Próxima reunião do Copom: data e Selic hoje | NowHawk'
     desc = (f'A Selic está em {v_txt}. {nxt_txt}').strip()
     hist = ''
     recent = [c for c in ch[1:] if c['desde'] >= '2025-01-02']  # the first point is where the series starts, not a change
@@ -497,9 +497,9 @@ def build_copom(out_dir, icon_tag, today, focus_last, data):
 <h1>Copom: a próxima reunião e a Selic.</h1>
 <p class="lead">{esc(nxt_txt)}{esc(exp_txt)}</p>
 <div class="big3"><div><b>{esc(br(now_v, 2) + '%' if now_v is not None else '-')}</b><span>Selic hoje{esc(since_txt)}</span></div>{f'<div><b>{nxt[1].day:02d}/{nxt[1].month:02d}</b><span>dia da próxima decisão</span></div>' if nxt else ''}{f'<div><b>{esc(br(e_next, 2))}%</b><span>o que o mercado espera</span></div>' if e_next is not None else ''}</div>
-<section class="sec" aria-labelledby="c-t"><h2 id="c-t">Calendário das reuniões</h2>
+<section class="sec" aria-labelledby="c-t"><h2 id="c-t">Cada decisão do Copom</h2>
 <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Reunião</th><th scope="col">Decisão</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="src2">Datas: calendário oficial do Banco Central do Brasil. Para levar o ano inteiro para a agenda, com o dia de cada ata, veja o <a href="/calendario-copom-2027/">calendário do Copom 2027</a>. Decisões: série 432 do SGS, do Banco Central. O que o mercado espera: Boletim Focus{(' de ' + dmy(date.fromisoformat(focus_last['publicado']))) if focus_last else ''}. O Banco Central pode mudar as datas ou convocar reuniões extraordinárias.</p></section>
+<p class="src2">As 8 datas do ano, com o dia de cada ata, estão no <a href="/calendario-copom-2027/">calendário do Copom 2027</a>. Datas: calendário oficial do Banco Central do Brasil. Decisões: série 432 do SGS, do Banco Central. O que o mercado espera: Boletim Focus{(' de ' + dmy(date.fromisoformat(focus_last['publicado']))) if focus_last else ''}. O Banco Central pode mudar as datas ou convocar reuniões extraordinárias.</p></section>
 {hist}
 <section class="sec qa" aria-labelledby="qa-t"><h2 id="qa-t">Perguntas</h2>
 {''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}</section>
@@ -885,6 +885,10 @@ def build_imprensa(out_dir, icon_tag, data, today):
 
 
 # ---------------------------------------------------------------- all
+# how many of each series go to the sitemap: the others stay on air, linked from the hub, and leave the queue to new pages
+NO_MAPA = {'focus': 4, 'ipca': 3}
+
+
 def build_all(out_dir, home_html, data):
     """Returns sitemap rows [(url, changefreq, priority, lastmod, None)] and the urls new or changed today."""
     icon_tag, mark = pecas.brand(home_html)
@@ -898,7 +902,8 @@ def build_all(out_dir, home_html, data):
         rows.append((u, 'weekly', '0.8', lm, None))
         for i in range(len(recs)):
             u, lm = build_focus_page(recs, i, out_dir, icon_tag)
-            rows.append((u, 'yearly', '0.6', lm, None))
+            if i >= len(recs) - NO_MAPA['focus']:
+                rows.append((u, 'yearly', '0.6', lm, None))
             if (today - date.fromisoformat(recs[i]['publicado'])).days <= 2:
                 fresh += [u, SITE + 'boletim-focus/']
     months = [m for m in ipca_months() if m[0] >= date(today.year - 1, today.month, 1)]
@@ -907,7 +912,8 @@ def build_all(out_dir, home_html, data):
         rows.append((u, 'monthly', '0.8', lm, None))
         for i in range(len(months)):
             u, lm = build_ipca_page(months, i, out_dir, icon_tag, today)
-            rows.append((u, 'yearly', '0.6', lm, None))
+            if i >= len(months) - NO_MAPA['ipca']:
+                rows.append((u, 'yearly', '0.6', lm, None))
             seen = months[i][1].get('visto')
             if seen and (now - datetime.fromisoformat(seen.replace('Z', '+00:00'))).days <= 2:
                 fresh += [u, SITE + 'ipca/']

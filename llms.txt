@@ -6,6 +6,7 @@ How it is made: NowHawk writes its own text from official sources (Banco Central
 
 ## Morning Brief and sectors
 
+- [Briefing executivo](https://nowhawk.com/briefing-executivo/): what an executive briefing is, in Portuguese, with a free template and a real example from the last edition.
 - [Morning Brief](https://nowhawk.com/morning-brief/): what the weekly e-mail brings, the free sign-up and every edition, one page each at https://nowhawk.com/morning-brief/YYYY-MM-DD/ (the Monday of the week).
 - [Setores](https://nowhawk.com/setores/): the signal of the week, the next official dates and what the tax reform changes in [agribusiness](https://nowhawk.com/setores/agro/), [energy and climate](https://nowhawk.com/setores/energia/), [financial services](https://nowhawk.com/setores/financas/), [industry and logistics](https://nowhawk.com/setores/industria/), [public sector](https://nowhawk.com/setores/publico/) and [retail](https://nowhawk.com/setores/varejo/).
 

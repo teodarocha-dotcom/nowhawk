@@ -34,7 +34,7 @@ RODAPE = {
     'pt': [('Números e datas', [('/indicadores/', 'Selic, dólar e IPCA'), ('/expectativas/', 'Projeções do mercado'), ('/boletim-focus/', 'Boletim Focus'),
                                 ('/ipca/', 'IPCA mês a mês'), ('/copom/', 'Copom'), ('/calendario-economico/', 'Calendário econômico'),
                                 ('/calendario-ipca-2027/', 'Calendário do IPCA'), ('/calendario-copom-2027/', 'Calendário do Copom'), ('/agenda/', 'Agenda da semana'), ('/reforma-tributaria-2027/', 'Reforma tributária')]),
-           ('NowHawk', [('/morning-brief/', 'Morning Brief'), ('/setores/', 'Setores'), ('/artigos/', 'Artigos'), ('/videos/', 'Vídeos'),
+           ('NowHawk', [('/morning-brief/', 'Morning Brief'), ('/briefing-executivo/', 'Briefing executivo'), ('/setores/', 'Setores'), ('/artigos/', 'Artigos'), ('/videos/', 'Vídeos'),
                         ('/metodo/', 'Nossos padrões'), ('/correcoes/', 'Correções'),
                         ('/quem-faz/', 'Quem faz'), ('/imprensa/', 'Imprensa'), ('mailto:contato@nowhawk.com', 'Contato')]),
            ('Jurídico', [('/termos/', 'Termos'), ('/privacidade/', 'Privacidade'), ('/privacidade/#cookies', 'Cookies')])],

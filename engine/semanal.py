@@ -171,7 +171,8 @@ def build_hub(out_dir, icon, eds):
     corpo += ('<section class="sec" aria-labelledby="b2"><h2 id="b2">O que vem em cada edição</h2><ul class="chg">'
               '<li><b>3 sinais para todos:</b> o fato, o que muda para o seu negócio, o peso de 1 a 5 e a fonte.</li>'
               '<li><b>1 sinal de cada setor</b> que você escolher.</li><li><b>Números da semana:</b> Selic, dólar, inflação e o que o mercado espera.</li>'
-              '<li><b>Agenda:</b> as datas oficiais dos próximos dias.</li></ul></section>\n')
+              '<li><b>Agenda:</b> as datas oficiais dos próximos dias.</li></ul>'
+              '<p class="go"><a href="/briefing-executivo/">O que é um briefing executivo, com modelo para copiar</a></p></section>\n')
     if len(eds) > 1:
         corpo += ('<section class="sec" aria-labelledby="b3"><h2 id="b3">Edições anteriores</h2><ul class="days">' + ''.join(
             f'<li><a href="/morning-brief/{x["data"]}/"><b>{titulo_ed(x)}</b><span>{m(x["abertura"])}</span></a></li>' for x in eds[1:]) + '</ul></section>\n')
@@ -317,6 +318,10 @@ def build_all(out_dir, home_html):
         rows.append((u, 'weekly', '0.8', lm, None))
         if novo:
             fresh.append(u)
+    import briefing
+    rows.append((briefing.build(out_dir, icon, eds), 'weekly', '0.9', max(lm, briefing.ATUALIZADO), None))
+    if (hoje - date.fromisoformat(briefing.ATUALIZADO)).days <= 7:
+        fresh.append(briefing.URL)
     build_passos(out_dir, icon)
     return rows, fresh
 
