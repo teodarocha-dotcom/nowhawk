@@ -55,7 +55,7 @@ NOS_ARTIGOS = [
 # videos that open on YouTube, with the sources in the description there
 NO_YOUTUBE = [
     {'title': 'O futuro do mundo: o que já está decidido e o que ninguém sabe', 'href': 'https://youtu.be/M_p4h4tRHg4', 'img': 'video-futuro.jpg',
-     'dur': '12:23', 'desc': 'O que tem hora marcada, o que já saiu e só falta chegar, e o que depende de escolhas que ninguém fez ainda. Documentário.'},
+     'dur': '12:15', 'desc': 'O que tem hora marcada, o que já saiu e só falta chegar, e o que depende de escolhas que ninguém fez ainda. Documentário.'},
     {'title': 'O PIS e a Cofins vão acabar', 'href': 'https://youtu.be/zANiR9cs8QI', 'img': 'video-pis-cofins.jpg',
      'dur': '4:01', 'desc': 'No lugar, entra a CBS. O que muda no preço, no fornecedor, no contrato e no caixa da empresa.'}]
 IA = ('A narração é uma voz sintética, e quase todas as trilhas são feitas com inteligência artificial. Uma pessoa aprova cada vídeo antes de ir ao ar.')
