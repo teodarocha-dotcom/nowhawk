@@ -54,7 +54,7 @@ T = {
   'ref': 'Reforma tributária, setor por setor.',
   'ref_p': 'A cobrança da CBS e do IBS começa em 1º de março de 2027. O plenário do STF ainda vai julgar a data. Veja o que muda no seu setor, com o artigo da lei.',
   'ref_n': [('01/03', 'começa a cobrança'), ('10,4%', 'alíquota-padrão da CBS em 2027'), ('0,1%', 'alíquota do IBS em 2027')],
-  'ref_a': ('/reforma-tributaria-2027/', 'Ver o que muda em 2027'), 'ref_v': 'Em vídeo: O PIS e a Cofins vão acabar (4:05)',
+  'ref_a': ('/reforma-tributaria-2027/', 'Ver o que muda em 2027'), 'ref_v': 'Em vídeo: O PIS e a Cofins vão acabar (4:01)',
   'met': 'Cada linha mostra a fonte.', 'met_p': 'Quatro regras valem para tudo o que está aqui.',
   'met_l': [('Fonte primeiro', 'Banco Central, IBGE, leis e Diário Oficial. Impostos com o artigo da lei ao lado.'),
             ('Texto nosso', 'Contamos os fatos com as nossas palavras, com crédito e link. Não copiamos notícia.'),

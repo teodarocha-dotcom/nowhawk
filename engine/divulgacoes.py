@@ -552,7 +552,7 @@ def week_html(start, label, today):
         inner = '<ul class="cal">' + ''.join(
             f'<li><b>{DIAS[d.weekday()].split("-")[0].capitalize()}, {d.day:02d}/{d.month:02d}</b><ul>'
             + ''.join(item(h, t, s, u) for _, h, t, s, u in items) + '</ul></li>' for d, items in sorted(days.items())) + '</ul>'
-    return (f'<section class="sec" aria-labelledby="w{start:%m%d}"><h2 id="w{start:%m%d}">{label}: {start.day} a {end.day} de {MESES[end.month - 1]}</h2>'
+    return (f'<section class="sec" aria-labelledby="w{start:%m%d}"><h2 id="w{start:%m%d}">{label}: {start.day}{'' if start.month == end.month else ' de ' + MESES[start.month - 1]} a {end.day} de {MESES[end.month - 1]}</h2>'
             f'{inner}</section>'), ev
 
 

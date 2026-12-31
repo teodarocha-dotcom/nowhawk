@@ -160,7 +160,7 @@ def build(out_dir, icon_tag, today):
 {''.join(f'<details><summary>{esc(q)}</summary><p>{esc(t)}</p></details>' for q, t in FAQ)}</section>
 <section class="sec" aria-labelledby="r5"><h2 id="r5">Fontes</h2>
 <ul class="chg">{''.join(f'<li>{a(esc(n), u)} <small>({esc(f)})</small></li>' for n, u, f in FONTES)}</ul></section>
-<p class="note">Em vídeo: <a href="https://youtu.be/zANiR9cs8QI" target="_blank" rel="noopener">O PIS e a Cofins vão acabar</a> (4:05). Veja também o <a href="/calendario-economico/">calendário econômico de 2027</a>.</p>
+<p class="note">Em vídeo: <a href="https://youtu.be/zANiR9cs8QI" target="_blank" rel="noopener">O PIS e a Cofins vão acabar</a> (4:01). Veja também o <a href="/calendario-economico/">calendário econômico de 2027</a>.</p>
 <p class="src2">Informação geral, não orientação tributária. Confirme o seu caso com um contador. Informação e análise, não recomendação de investimento.</p>
 '''
     for k in ('R$ ', 'art. ', 'arts. '):  # keep number and unit on the same line
