@@ -105,64 +105,67 @@ SEGURANCA = {
 <p class="src2">Informação e análise, não recomendação de investimento.</p>""",
 }
 
-ARTIGOS = [SEGURANCA, INTELIGENCIA, {
+GUERRAS = {
     'slug': 'guerras-ia-e-terras-raras-2026',
     'title': 'Guerras, IA e terras raras: o que 2026 deixa para os negócios em 2027',
     'aba': 'Guerras, IA e terras raras: o que fica para 2027',  # shorter, for the browser tab and Google
-    'desc': ('Três objetos explicam 2026: um navio, um chip e um ímã. Os três gargalos do ano, o que cada um muda em 9 setores e as datas de 2027 '
-             'que merecem atenção.'),
-    'published': '2026-12-22', 'modified': '2026-12-22', 'filme': DOC, 'capa': 'artigo-gargalo.svg', 'og': 'artigo-guerras-ia-e-terras-raras.jpg',
+    'desc': ('Três objetos explicam 2026: um navio, um chip e um ímã. O que cada gargalo muda em 6 setores e as datas de 2027 '
+             'para pôr na agenda, com a fonte oficial em cada número.'),
+    'busca': 'Um navio, um chip e um ímã explicam 2026. O que cada gargalo muda em 6 setores e as datas de 2027, com fonte oficial em cada número.',
+    'published': '2026-12-22', 'modified': '2026-12-31', 'atualizado': True, 'filme': DOC, 'capa': 'artigo-gargalo.svg', 'og': 'artigo-guerras-ia-e-terras-raras.jpg',
     'about': ['Estreito de Ormuz', 'terras raras', 'inteligência artificial', 'chips', 'economia brasileira em 2027'],
-    'cites': [('Documentário no YouTube', 'https://youtu.be/LjzhA3D0P4c')],
+    'cites': [('Agência Internacional de Energia, Strait of Hormuz', 'https://www.iea.org/about/oil-security-and-emergency-response/strait-of-hormuz'),
+              ('Agência Internacional de Energia, Key Questions on Energy and AI', 'https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary'),
+              ('Agência Internacional de Energia, Rare Earth Elements', 'https://www.iea.org/reports/rare-earth-elements/executive-summary'),
+              ('ANP, Síntese mensal de comercialização de combustíveis, março de 2026', 'https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/sinteses/scc/2026/sintese-voumes-marco-2026.pdf'),
+              ('Ministério do Comércio da China, 24 de dezembro de 2026', 'https://english.mofcom.gov.cn/News/SpokesmansRemarks/art/2026/art_1e6a187d0c0648168872cdf251dfbfa8.html'),
+              ('USGS, Mineral Commodity Summaries 2026', 'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths_ver.1.2.pdf'),
+              ('Lei nº 15.504, de 2026', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15504.htm'), ('Lei nº 15.506, de 2026', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm'),
+              ('Banco Central, Boletim Focus', 'https://www.bcb.gov.br/publicacoes/focus'),
+              ('Comex Stat, MDIC', 'https://comexstat.mdic.gov.br/pt/geral'),
+              ('Documentário no YouTube', 'https://youtu.be/LjzhA3D0P4c')],
     'body': """%FILME%
-<p>Três objetos explicam 2026 e ajudam a ler o que vem em 2027: um navio, na boca de um estreito, um chip, menor que uma unha, um ímã, feito de metais que pouca gente sabe pronunciar.</p>
-<p>Cada um é um gargalo. E quem controla um gargalo dita o ritmo de todo o resto.</p>
+<p class="src2">O documentário foi gravado em 21 de dezembro de 2026. Depois disso, o Congresso americano aprovou a lei dos chips e a trégua entre China e Estados Unidos foi estendida até 10 de julho. O texto abaixo já traz as duas mudanças.</p>
+<p>Três objetos explicam 2026 e ajudam a ler 2027: um navio na entrada de um estreito, um chip menor que uma unha e um ímã de terras raras. Cada um é um gargalo, e quem controla um gargalo define preço, prazo e regra para os demais.</p>
 <section class="sec" aria-labelledby="d1"><h2 id="d1">O estreito</h2>
-<p>Comece pelo mar. Pelo Estreito de Ormuz passam cerca de 20 milhões de barris de petróleo por dia. É um em cada quatro barris que o mundo transporta por navio.</p>
-<p>No fim de fevereiro de 2026, a guerra entre Estados Unidos, Israel e Irã transformou essa passagem num corredor de risco. O tráfego parou, voltou aos poucos e não voltou ao normal. A Agência Internacional de Energia chamou o choque de a maior interrupção de oferta da história do mercado de petróleo.</p>
-<p>No pico, em abril, o barril chegou a custar mais de 60% acima do nível de antes da guerra. Em dezembro, os ataques voltaram a crescer. Só no dia 16, até oito petroleiros foram alvo.</p>
-<p>Ormuz não está sozinho. No Mar Vermelho, armadores desviam rotas pelo sul da África. No Mar Negro, a guerra na Ucrânia chegou aos navios comerciais.</p>
-<p>O efeito se repete: viagem mais longa, seguro mais caro, prazo incerto. Em março, o seguro de guerra para entrar no Golfo chegou a 1% do valor do navio, renovado a cada sete dias.</p>
-<p>E o Brasil, que produz petróleo, ainda depende de diesel importado. No começo de 2026, quase 30% do diesel ofertado no país vinha de fora.</p></section>
+<p>Pelo Estreito de Ormuz passaram, em 2025, <a href="https://www.iea.org/about/oil-security-and-emergency-response/strait-of-hormuz" rel="noopener">20 milhões de barris de petróleo e derivados por dia</a>, cerca de 25% do que o mundo transporta por mar.</p>
+<p>Em 28 de fevereiro de 2026, a guerra entre Estados Unidos, Israel e Irã transformou a passagem em corredor de risco. A Agência Internacional de Energia classificou o choque como a <a href="https://www.iea.org/files/a25ddf53-cd6c-4910-ac90-16bfd28399e7/-12MAR2026_OilMarketReport.pdf" rel="noopener">maior interrupção de oferta da história</a> do mercado de petróleo.</p>
+<p>No fim de abril, o barril chegou a custar <a href="https://www.iea.org/topics/the-middle-east-and-global-energy-markets" rel="noopener">mais de 60% acima</a> do nível anterior ao conflito. O risco continua: de 1º a 24 de dezembro, <a href="https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_125_24-dec.pdf" rel="noopener">14 embarcações foram atingidas</a> no estreito, segundo o boletim divulgado pela UKMTO, da Marinha britânica.</p>
+<p>O seguro acompanhou. Em março, a cobertura de guerra no Golfo chegou a cerca de <a href="https://www.spglobal.com/commodity-insights/en/news-research/latest-news/shipping/033026-war-risk-insurance-cost-off-highs-but-still-elevated-in-persian-gulf" rel="noopener">2,5% do valor do navio</a> a cada 7 dias e recuou para perto de 1% no fim do mês, segundo a S&amp;P Global.</p>
+<p>O Brasil produz petróleo, mas compra diesel. O importado respondeu por <a href="https://www.gov.br/anp/pt-br/centrais-de-conteudo/publicacoes/sinteses/scc/2026/sintese-voumes-marco-2026.pdf" rel="noopener">30% do mercado em janeiro e 31% em fevereiro</a> de 2026. Em março, primeiro mês inteiro de guerra, a fatia caiu para 19%.</p></section>
 <section class="sec" aria-labelledby="d2"><h2 id="d2">O chip</h2>
-<p>O segundo gargalo cabe na ponta do dedo. A inteligência artificial virou a maior obra de infraestrutura do planeta. Amazon, Alphabet, Microsoft e Meta indicam investir mais de 720 bilhões de dólares em 2026, cerca de 75% a mais que no ano anterior. A maior parte vai para data centers e chips.</p>
-<p>Pela projeção da Agência Internacional de Energia, o consumo de eletricidade dos data centers quase dobra até 2030 e passa do que o Japão inteiro consome hoje.</p>
-<p>E o chip mais avançado virou assunto de Estado. Em Washington, um pacote de regras para apertar a venda de chips e de máquinas de fabricação para a China entrou no projeto de defesa. Em dezembro, a Câmara rejeitou o texto, e a discussão ficou para 2027. Pequim já avisou que vai retaliar se as regras passarem.</p>
-<p>O Brasil entra na disputa pela porta da energia e da regra. O país fechou o primeiro semestre com 706 megawatts em data centers e criou o Redata, um regime tributário para atrair os próximos.</p></section>
+<p>A inteligência artificial virou uma das maiores obras de infraestrutura do mundo. Quatro empresas indicam investir, juntas, de US$ 720 bilhões a US$ 740 bilhões em 2026, cerca de 75% a mais que em 2025. A soma usa o que cada uma projetou em outubro: <a href="https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report" rel="noopener">Amazon</a>, cerca de 220 bilhões; <a href="https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx" rel="noopener">Alphabet</a>, de 195 a 205; <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1" rel="noopener">Microsoft</a>, cerca de 170; <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx" rel="noopener">Meta</a>, de 135 a 145.</p>
+<p>A conta de energia cresce junto. A Agência Internacional de Energia projeta que o consumo dos data centers passe de <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" rel="noopener">485 terawatts-hora em 2025 para 950 em 2030</a>, mais do que <a href="https://www.iea.org/reports/energy-and-ai/executive-summary" rel="noopener">o Japão consome hoje</a>.</p>
+<p>O chip avançado também virou assunto de Estado. Em 21 de dezembro, o Congresso dos Estados Unidos aprovou uma lei que <a href="https://www.troutman.com/insights/the-export-controls-modernization-act-is-not-just-a-chip-law-quadrupled-penalties-a-10-year-look-back-and-new-remote-access-authority/" rel="noopener">aperta a venda de chips e de máquinas de fabricação à China</a>. Sem veto, ela passa a valer por volta de 1º de janeiro de 2027. Pequim <a href="https://english.mofcom.gov.cn/News/SpokesmansRemarks/art/2026/art_4911043276b6437b875d6237d666bc1a.html" rel="noopener">protestou</a> e afirmou que a lei eleva custos e interrompe a cooperação em pesquisa.</p>
+<p>No Brasil, a disputa passa pela regra. A <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15504.htm" rel="noopener">Lei nº 15.504</a>, de setembro, criou o Redata, que suspende tributos federais na compra de equipamentos para data centers. O regime ainda <a href="https://www.datacenterdynamics.com/br/not%C3%ADcias/retrospectiva-2026-brasil-sanciona-o-redata-soma-660-mw-em-data-centers-em-constru%C3%A7%C3%A3o-e-entra-em-2027-%C3%A0-espera-do-decreto/" rel="noopener">depende de um decreto</a> para funcionar.</p></section>
 <section class="sec" aria-labelledby="d3"><h2 id="d3">O ímã</h2>
-<p>O terceiro gargalo vem da terra. Terras raras são 17 elementos químicos. Viram ímãs potentes, que estão em carros elétricos, turbinas eólicas, celulares e sistemas militares.</p>
-<p>A dificuldade não é achar a rocha, é refiná-la. Em 2024, a China respondeu por 60% da mineração das terras raras usadas em ímãs, 91% do refino e 94% da produção de ímãs.</p>
-<p>Desde abril de 2025, sete desses elementos só saem da China com licença. Algumas montadoras tiveram de reduzir a produção. Regras ainda mais amplas, anunciadas em outubro de 2025, estão suspensas até 10 de janeiro de 2027. Em dezembro, China e Estados Unidos disseram que vão prorrogar a trégua, sem dizer até quando.</p>
-<p>O Brasil tem a segunda maior reserva do mundo, cerca de 21 milhões de toneladas, mas tem uma única mina em produção comercial, a Serra Verde, em Goiás, e nenhuma refinaria. Em 2026, a mina se uniu à americana USA Rare Earth, num negócio de 2,8 bilhões de dólares. E o país criou uma política nacional para processar esses minerais aqui.</p>
-<p>Ter a rocha não basta. Conta quem domina o caminho até o ímã.</p></section>
-<section class="sec" aria-labelledby="d4"><h2 id="d4">Os 9 setores</h2>
-<p>Três gargalos. Agora, o que cada um muda.</p>
-<p>No varejo, o gargalo chega pela etiqueta. O frete da Ásia ficou mais caro e, pior, imprevisível. A Selic está em 13,75% e o crédito segue caro. Em 2027, de olho na inflação: o mercado projeta 5,32%, ainda acima da meta.</p>
-<p>Nos bancos, a guerra aparece no juro e a inteligência artificial aparece no orçamento. O Copom manteve a Selic em 13,75% na última reunião do ano. Os bancos previram investir 50,4 bilhões em tecnologia em 2026, cerca de 3 bilhões em inteligência artificial e dados, e prometem ser mais agressivos em 2027.</p>
-<p>Na tecnologia, a disputa é por chip e por energia. O preço dos chips subiu e já pesa no orçamento das gigantes. O Brasil deve fechar 2026 com cerca de 840 megawatts em data centers. Em 2027, de olho em Washington: as novas regras para chips voltam à mesa.</p>
-<p>Em energia, dois movimentos ao mesmo tempo. O petróleo ficou refém de Ormuz e o governo paga R$ 2,12 por litro para segurar o preço do diesel. E os data centers devem dobrar o consumo de eletricidade até 2030. Em 2027, de olho em Ormuz e no custo de segurar o diesel.</p>
-<p>Na saúde, o gargalo é invisível na farmácia. O Brasil fabrica a maior parte dos remédios que vende, mas importa cerca de 95% dos princípios ativos, sobretudo da China e da Índia. Em 2027, de olho nas rotas e nos estoques.</p>
-<p>Na mídia, a pergunta é quem paga pelo conteúdo que treina a inteligência artificial. O texto do marco legal em discussão na Câmara prevê remunerar autores e permitir que eles proíbam o uso das próprias obras. Em 2027, de olho em fevereiro: é quando a votação deve acontecer.</p>
-<p>Na indústria, o ímã e o navio chegam juntos. Motores e equipamentos dependem de ímãs que, em 94% dos casos, saem da China. E cada desvio pelo sul da África acrescenta dias e seguro ao custo. Em 2027, de olho na nova data da trégua com a China.</p>
-<p>No agro, Ormuz está dentro do saco de adubo. O Brasil importa cerca de 85% dos fertilizantes que usa. Com o Estreito fechado, a ureia nos portos brasileiros passou de cerca de 480 para mais de 700 dólares por tonelada. Em 2027, de olho no porto: é ali que começa o custo da próxima safra.</p>
-<p>No setor público, 2026 foi o ano de escrever regras. Uma política para minerais críticos, com até 7 bilhões em incentivos. Um regime para data centers. E segurar o diesel custa entre 8 e 10 bilhões de reais por mês. Em 2027, de olho em como essas regras saem do papel.</p></section>
-<section class="sec" aria-labelledby="d5"><h2 id="d5">As datas de 2027</h2>
-<p>Um navio, um chip, um ímã. Os três atravessam a virada do ano.</p>
-<p>Em 2027, três prazos pedem atenção. A trégua com a China. A pausa nas regras chinesas sobre terras raras e a trégua comercial com os Estados Unidos venceriam em 10 de janeiro. Em dezembro, os dois lados disseram que vão prorrogar, sem dizer até quando. A nova data é a primeira a acompanhar.</p>
-<p>Fevereiro. A Câmara deve votar o marco legal da inteligência artificial.</p>
-<p>E ao longo do ano, Washington volta a discutir as regras para chips.</p></section>
-<section class="sec" aria-labelledby="d6"><h2 id="d6">Fontes</h2>
+<p>Terras raras são <a href="https://www.iea.org/news/new-projects-partnerships-and-policies-are-needed-to-address-supply-chain-risks-for-rare-earth-elements" rel="noopener">17 elementos químicos</a>. Alguns formam ímãs potentes, usados em carros elétricos, data centers, robôs e sistemas de defesa.</p>
+<p>A dificuldade está em refinar, mais do que em achar a rocha. Em 2024, a China respondeu por <a href="https://www.iea.org/reports/rare-earth-elements/executive-summary" rel="noopener">60% da mineração, 91% do refino e 94% da produção</a> desses ímãs. Em 2025, a fatia do refino recuou para <a href="https://www.iea.org/files/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf" rel="noopener">85%</a>.</p>
+<p>Desde <a href="https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html" rel="noopener">abril de 2025</a>, sete desses elementos só saem da China com licença. Regras mais amplas, anunciadas em outubro de 2025, seguem suspensas pela trégua comercial com os Estados Unidos. A trégua venceria em 10 de janeiro e foi estendida <a href="https://english.mofcom.gov.cn/News/SpokesmansRemarks/art/2026/art_1e6a187d0c0648168872cdf251dfbfa8.html" rel="noopener">até 10 de julho de 2027</a>.</p>
+<p>O Brasil tem a segunda maior reserva do mundo, <a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths_ver.1.2.pdf" rel="noopener">cerca de 21 milhões de toneladas</a>, atrás da China, com 44 milhões. Em 2025, porém, produziu 2 mil toneladas, perto de 0,5% do total mundial. A mina Serra Verde, em Goiás, foi comprada em setembro pela americana <a href="https://www.sec.gov/Archives/edgar/data/0001970622/000121390026045339/ea028691001ex99-1.htm" rel="noopener">USA Rare Earth</a>, em negócio anunciado por cerca de US$ 2,8 bilhões.</p>
+<p>No mesmo mês, a <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm" rel="noopener">Lei nº 15.506</a> criou a política nacional de minerais críticos, com um fundo garantidor de até R$ 2 bilhões e até R$ 5 bilhões em créditos fiscais de 2030 a 2034 para o beneficiamento feito no país.</p></section>
+<section class="sec" aria-labelledby="d4"><h2 id="d4">O que muda em 6 setores</h2>
 <ul class="chg">
-<li><b>O estreito:</b> Agência Internacional de Energia, EIA, Seatrade Maritime, Times Brasil e CNBC, InvestNews, CQCS com Poder360, ANP.</li>
-<li><b>O chip:</b> Yahoo Finance, Statista, Agência Internacional de Energia, Roll Call, The Defense Post, Lets Data Science com Axios, Global Times, Digg com resumo do POLITICO, Exame com dados da JLL, Agência Câmara.</li>
-<li><b>O ímã:</b> Agência Internacional de Energia, S&amp;P Global, China Briefing, Câmara dos Deputados, Logcomex, CGEE com dados do USGS, Brasil Mineral, Planalto, SBT News.</li>
-<li><b>Os setores:</b> Banco Central, Suno, A Crítica com o boletim Focus de 14 de dezembro, B3 Bora Investir, InfoMoney, Deloitte e Febraban, Eixos, Folha de Pernambuco, Futuro da Saúde com a Abiquifi, SpaceMoney, TozziniFreire, Agora São Paulo, Setcesp com a Xeneta, Notícias Agrícolas com o MDIC, CNN Brasil com a Argus, BrasilAgro.</li>
-<li><b>Datas de 2027:</b> China Briefing, Al Jazeera, Agora São Paulo, Digg com resumo do POLITICO.</li>
-</ul>
-<p class="src2">Fontes verificadas em 21 de dezembro de 2026.</p></section>
+<li><b>Agronegócio:</b> o Brasil importa <a href="https://www.gov.br/agricultura/pt-br/assuntos/insumos-agropecuarios/insumos-agricolas/fertilizantes/plano-nacional-de-fertilizantes/o-plano-nacional-de-fertilizantes" rel="noopener">mais de 80%</a> dos fertilizantes que usa. O preço médio da ureia importada subiu de US$ 407 por tonelada em fevereiro para US$ 586 em junho e voltou a US$ 428 em novembro, segundo o <a href="https://comexstat.mdic.gov.br/pt/geral" rel="noopener">Comex Stat</a>. Se Ormuz fechar de novo, o efeito aparece nessa conta.</li>
+<li><b>Energia e clima:</b> o governo paga <a href="https://www.in.gov.br/web/dou/-/portaria-mf-n-2.946-de-25-de-setembro-de-2026-734809664" rel="noopener">R$ 2,12 por litro</a> a produtores e importadores para conter o preço do diesel. A última prorrogação, <a href="https://www.in.gov.br/web/dou/-/portaria-mf-n-3.832-de-24-de-dezembro-de-2026-752659022" rel="noopener">por 30 dias</a>, começou em 27 de dezembro. O prazo termina em 25 de janeiro.</li>
+<li><b>Serviços financeiros:</b> a Selic está em 13,75%, e o <a href="https://www.bcb.gov.br/publicacoes/focus" rel="noopener">Focus de 28 de dezembro</a> projeta 12,75% no fim de 2027. Os bancos previram <a href="https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Pesquisa%20de%20Tecnologia%20Banc%C3%A1ria%202026%20-%20Vol_%202%20Vers%C3%A3o%20Completa.pdf" rel="noopener">R$ 50,4 bilhões em tecnologia</a> em 2026, cerca de R$ 3 bilhões em inteligência artificial e dados.</li>
+<li><b>Indústria e logística:</b> motores e equipamentos dependem de ímãs feitos na China. Nos remédios, a dependência é parecida: a produção nacional de princípios ativos atende <a href="https://visaemdebate.incqs.fiocruz.br/index.php/visaemdebate/article/view/2590" rel="noopener">cerca de 6% da demanda</a>. A trégua dá 6 meses para rever estoques e fornecedores.</li>
+<li><b>Setor público:</b> 2026 escreveu as leis, e 2027 cobra a execução. Faltam o decreto do Redata e a votação da Lei Geral da Inteligência Artificial, que a Câmara deixou para <a href="https://www.camara.leg.br/noticias/1331837-votacao-do-projeto-da-lei-geral-de-inteligencia-artificial-fica-para-fevereiro" rel="noopener">o início de fevereiro</a>. O texto do Senado <a href="https://www12.senado.leg.br/noticias/materias/2024/12/10/senado-aprova-regulamentacao-da-inteligencia-artificial-texto-vai-a-camara" rel="noopener">prevê pagamento a autores</a> cujas obras treinem sistemas comerciais.</li>
+<li><b>Varejo e consumo:</b> eletrônicos e eletrodomésticos levam chips e ímãs, e o câmbio define parte do preço. O Focus projeta dólar a R$ 5,55 e inflação de 5,38% em 2027, acima do teto da meta, de 4,5%.</li>
+</ul></section>
+<section class="sec" aria-labelledby="d5"><h2 id="d5">As datas de 2027</h2>
+<ul class="chg">
+<li><b>1º de janeiro:</b> data prevista para a lei americana dos chips começar a valer.</li>
+<li><b>25 de janeiro:</b> fim do prazo atual da subvenção ao diesel.</li>
+<li><b>Início de fevereiro:</b> votação da Lei Geral da Inteligência Artificial na Câmara.</li>
+<li><b>10 de julho:</b> fim da trégua comercial entre China e Estados Unidos.</li>
+</ul></section>
+<p class="src2">Cada número traz o link da fonte. Conferido em 31 de dezembro de 2026.</p>
 <p class="note">Veja também o <a href="/calendario-economico/">calendário econômico de 2027</a>.</p>
 <p class="src2"><i>Informação e análise, não recomendação de investimento.</i></p>""",
-}, {
+}
+
+ARTIGOS = [SEGURANCA, INTELIGENCIA, GUERRAS, {
     'slug': 'tomada-de-decisao-na-era-do-excesso-de-informacao',
     'title': 'Tomada de decisão na era do excesso de informação',
     'desc': ('Em 1971, Herbert Simon escreveu que a riqueza de informação cria uma pobreza de atenção. '
@@ -265,6 +268,7 @@ def build_artigo(a, out_dir, icon_tag):
         pecas.crumbs_ld(url, trail)]}
     body = (f'{crumbs(trail)}\n<h1 class="lg">{esc(a["title"])}</h1>\n'
             f'<p class="by">NowHawk · {data_longa(a["published"])}'
+            + (f' · atualizado em {data_longa(a["modified"])}' if a.get('atualizado') else '')
             + (f' · também no <a href="{a["linkedin"]}" rel="noopener">LinkedIn</a>' if a.get('linkedin') else '') + '</p>\n'
             + (a['body'].replace('%FILME%', filme_html(filme)) if filme else a['body']) + contraditorio(a))
     h = page(title, a.get('busca', a['desc']), url, ld, icon_tag, body, kind='article')

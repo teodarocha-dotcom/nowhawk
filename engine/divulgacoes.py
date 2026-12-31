@@ -745,7 +745,11 @@ def build_metodo(out_dir, icon_tag):
 
 
 # every correction made after the site reopened, newest first: (day, page, what was wrong, what it says now)
-CORRECOES = []
+CORRECOES = [
+    ('2026-12-31', ('Guerras, IA e terras raras', '/artigos/guerras-ia-e-terras-raras-2026/'),
+     'O artigo dizia que a lei americana dos chips tinha ficado para 2027 e que a trégua entre China e Estados Unidos ainda não tinha nova data.',
+     'O Congresso aprovou a lei em 21 de dezembro, e a trégua foi estendida até 10 de julho de 2027. O texto foi atualizado, e cada número ganhou o link da fonte.'),
+]
 
 
 def build_correcoes(out_dir, icon_tag):
