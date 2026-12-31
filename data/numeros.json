@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-31T11:41:00Z",
+ "updated": "2026-12-31T12:23:57Z",
  "status": {
   "indicadores": {
    "ok": true,
-   "at": "2026-12-31T11:41:00Z"
+   "at": "2026-12-31T12:23:57Z"
   },
   "expectativas": {
    "ok": true,
-   "at": "2026-12-31T11:41:00Z"
+   "at": "2026-12-31T12:23:57Z"
   }
  },
  "indicadores": {
@@ -18,13 +18,6 @@
    "date": "31/12/2026",
    "source": "Banco Central do Brasil"
   },
-  "ipca12": {
-   "label": "IPCA em 12 meses",
-   "value": 4.82,
-   "unit": "%",
-   "date": "01/11/2026",
-   "source": "IBGE"
-  },
   "dolar": {
    "label": "Dólar comercial",
    "value": 5.6768,
@@ -32,6 +25,13 @@
    "unit": "R$",
    "date": "30/12/2026",
    "source": "Banco Central do Brasil"
+  },
+  "ipca12": {
+   "label": "IPCA em 12 meses",
+   "value": 4.82,
+   "unit": "%",
+   "date": "01/11/2026",
+   "source": "IBGE"
   }
  },
  "expectativas": {
