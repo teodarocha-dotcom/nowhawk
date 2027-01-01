@@ -959,6 +959,14 @@ def build_all(out_dir, home_html, data):
     except Exception as e:  # never stop the site build
         print(f'placar: {e}')
     try:
+        import simulador
+        u = simulador.build(out_dir, icon_tag, today, recs[-1] if recs else None, data)
+        rows.append((u, 'weekly', '0.9', z(datetime(today.year, today.month, today.day, 3, tzinfo=timezone.utc)), None))
+        if today <= date(2027, 1, 8):
+            fresh.append(u)
+    except Exception as e:  # never stop the site build
+        print(f'simulador: {e}')
+    try:
         import reforma
         u = reforma.build(out_dir, icon_tag, today)
         rows.append((u, 'weekly', '0.9', reforma.ATUALIZADO, None))

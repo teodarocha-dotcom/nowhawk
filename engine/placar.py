@@ -132,7 +132,8 @@ def build(out_dir, icon_tag, today, focus_last):
 <p class="src2">Projeções do <a href="/boletim-focus/">Boletim Focus</a> de {dv.dmy(date.fromisoformat(focus_last["publicado"]))}.</p>
 <ul class="chg"><li><b>Faça a conta com a faixa,</b> não só com o número do meio.</li>
 <li><b>Comece pelo lado que pesa.</b> Quem tem dívida pós-fixada testa a Selic de cima. Quem importa testa o dólar de cima, e quem exporta, o de baixo.</li>
-<li><b>Marque a revisão.</b> O Focus muda toda segunda. Refaça a conta quando a projeção sair da sua faixa.</li></ul></section>'''
+<li><b>Marque a revisão.</b> O Focus muda toda segunda. Refaça a conta quando a projeção sair da sua faixa.</li></ul>
+<p class="ex"><a href="/simulador/">Faça a conta com o seu valor no simulador de {yp}</a>.</p></section>'''
 
     a, b, c = teste['ipca'], teste['selic'], teste['dolar']
     assert a[0] < a[1] and b[0] < b[1], 'the text says the survey beats "nothing changes" for inflation and for the Selic'

@@ -31,7 +31,7 @@ REDES = [('https://www.youtube.com/@nowhawk', 'YouTube'), ('https://www.linkedin
          ('https://www.instagram.com/nowhawkintelligence/', 'Instagram')]
 # footer, in three groups
 RODAPE = {
-    'pt': [('Números e datas', [('/indicadores/', 'Selic, dólar e IPCA'), ('/expectativas/', 'Projeções do mercado'), ('/boletim-focus/', 'Boletim Focus'),
+    'pt': [('Números e datas', [('/indicadores/', 'Selic, dólar e IPCA'), ('/expectativas/', 'Projeções do mercado'), ('/boletim-focus/', 'Boletim Focus'), ('/simulador/', 'Simulador de 2027'),
                                 ('/ipca/', 'IPCA mês a mês'), ('/copom/', 'Copom'), ('/calendario-economico/', 'Calendário econômico'),
                                 ('/calendario-ipca-2027/', 'Calendário do IPCA'), ('/calendario-copom-2027/', 'Calendário do Copom'), ('/agenda/', 'Agenda da semana'), ('/reforma-tributaria-2027/', 'Reforma tributária')]),
            ('NowHawk', [('/morning-brief/', 'Morning Brief'), ('/briefing-executivo/', 'Briefing executivo'), ('/setores/', 'Setores'), ('/artigos/', 'Artigos'), ('/videos/', 'Vídeos'),
@@ -108,7 +108,7 @@ def iso_z(t):
 
 # ---------------------------------------------------------------- frame
 # pages that belong to a menu item without living under its address
-FAMILIA = {'/indicadores/': ('expectativas', 'boletim-focus', 'ipca', 'copom'), '/calendario-economico/': ('agenda', 'calendario-ipca-2027', 'calendario-copom-2027')}
+FAMILIA = {'/indicadores/': ('expectativas', 'boletim-focus', 'ipca', 'copom', 'simulador'), '/calendario-economico/': ('agenda', 'calendario-ipca-2027', 'calendario-copom-2027')}
 
 
 def itens(lang, rel):

@@ -433,7 +433,7 @@ def build_expectativas(data, out_dir, home_html):
 <section class="qa" aria-labelledby="qa-t"><h2 id="qa-t">Perguntas sobre estes números</h2>{faq_html}
 <p class="note">Fonte: <a href="{esc(e.get('url'))}" rel="noopener">Boletim Focus, Banco Central do Brasil</a>. Esta página contém dados do Boletim Focus, disponíveis sob a licença <a href="{pecas.ODBL}" rel="license noopener">ODbL</a>. Os valores de hoje estão em <a href="/indicadores/">Selic, dólar e IPCA hoje</a>.</p>
 <div class="share"><span>Mande para um colega</span><a href="{esc(wa)}" target="_blank" rel="noopener">WhatsApp</a><a href="{esc(li)}" target="_blank" rel="noopener">LinkedIn</a></div></section>
-<p class="ex" style="margin:0 0 40px"><a href="/boletim-focus/">Cada Boletim Focus, semana a semana, com o que mudou</a>. Quanto essas projeções costumam errar está no <a href="/placar-do-focus/">Placar do Focus</a>. A data da próxima reunião está na página do <a href="/copom/">Copom</a>.</p>
+<p class="ex" style="margin:0 0 40px"><a href="/boletim-focus/">Cada Boletim Focus, semana a semana, com o que mudou</a>. Quanto essas projeções costumam errar está no <a href="/placar-do-focus/">Placar do Focus</a>, e a conta com o seu valor, no <a href="/simulador/">simulador</a>. A data da próxima reunião está na página do <a href="/copom/">Copom</a>.</p>
 %CAIXA:pt%
 </main>
 '''+pecas.rodape('pt')+'''

@@ -47,6 +47,7 @@ T = {
   'prox': 'Próxima data:', 'fontes': 'Fontes: Banco Central do Brasil e IBGE.',
   'num': 'Os números de hoje.', 'num_p': 'Selic, dólar e inflação, o que o mercado espera e as próximas divulgações oficiais.',
   'c1': ('Agora', 'Banco Central e IBGE', '/indicadores/', 'Os números em detalhe'),
+  'sim': ('Quanto {y} custa ao seu negócio?', 'Digite uma compra em dólar, uma dívida ou um contrato. A conta sai com a projeção do mercado e com o erro que ela costuma ter.', '/simulador/', 'Fazer a conta'),
   'c2': ('O que o mercado espera', 'Boletim Focus de {d}', '/expectativas/', 'Todas as projeções do mercado'),
   'c3': ('Próximas datas', 'IBGE e Banco Central', '/calendario-economico/', 'O calendário de 2027'),
   'f': ('Selic no fim de {y}', 'Inflação (IPCA) em {y}', 'Dólar no fim de {y}', 'Crescimento do PIB em {y}'), 'med': 'mediana de {n} projeções',
@@ -177,6 +178,15 @@ def por_extenso(d, lang):
     if lang == 'en':
         return f'{d.day} {MESES_EN[d.month - 1]}'
     return f'{d.day} de {(MESES if lang == "pt" else MESES_ES)[d.month - 1]}'
+
+
+def convite(t, data):
+    """The way into the simulator, under the numbers of the day."""
+    ys = (data.get('expectativas') or {}).get('years') or []
+    if not t.get('sim') or not ys:
+        return ''
+    a, p, u, b = t['sim']
+    return (f'<aside class="sm" aria-labelledby="sm-t"><h3 id="sm-t">{esc(a.format(y=ys[0]))}</h3><div><p>{esc(p)}</p><a class="btn btn-co" href="{u}">{esc(b)}</a></div></aside>\n')
 
 
 def linha(nome, valor, nota):
@@ -390,7 +400,7 @@ def monta(data, lang, now):
 <div class="hd"><h2 class="big" id="num-t">{t['num']}</h2><p class="lead">{esc(t['num_p'])}</p></div>
 <div class="ng">{cols}</div>
 <p class="nota">{t['nota'].format(t=quando, o=odbl)}</p>
-</div></section>
+{convite(t, data)}</div></section>
 <section class="ref" id="reforma" aria-labelledby="ref-t"><div class="w">
 <div class="hd"><h2 class="big" id="ref-t">{t['ref']}</h2><p class="lead">{esc(t['ref_p'])}</p></div>
 <dl class="rn">{''.join(f'<div><dt>{esc(b)}</dt><dd>{esc(a)}</dd></div>' for a, b in t['ref_n'])}</dl>
