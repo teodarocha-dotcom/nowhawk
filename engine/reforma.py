@@ -6,7 +6,7 @@ import pecas
 from pages import SITE, esc
 
 URL = SITE + 'reforma-tributaria-2027/'
-ATUALIZADO = '2026-12-22'
+ATUALIZADO = '2027-01-02'
 LC = 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm'
 L15588 = 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm'
 AB1 = 'https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/toffoli-homologa-acordo-que-adia-reforma-tributaria-em-dois-meses'
@@ -16,6 +16,9 @@ SENADO = 'https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-e
 CGIBS = 'https://cgibs.gov.br/mni'
 FUEL = 'https://atlaspublico.com.br/regulacao/dou/portaria-mf-n-3-543-de-30-de-novembro-de-2026-955228'
 MIG = 'https://www.migalhas.com.br/quentes/470690/lei-que-taxa-big-techs-e-aumenta-tributacao-de-bancos-e-sancionada'
+CGSN = 'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/simples-nacional-mudancas-na-tributacao-decorrentes-da-reforma-tributaria-ficam-para-marco-de-2027'
+STF = 'https://portal.stf.jus.br/processos/detalhe.asp?incidente=7761308'
+AGU = 'https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1'
 SIMPLES = 'https://agenciagov.ebc.com.br/noticias/202609/empresas-do-simples-nacional-ja-podem-optar-pelo-recolhimento-de-ibs-e-cbs-fora-do-regime-unificado'
 MEI = 'https://www.contabeis.com.br/noticias/81660/simples-nacional-e-mei-em-2027-o-que-muda-com-a-reforma-tributaria/'
 SPLIT = 'https://diariodocomercio.com.br/legislacao/split-payment-reforma-tributaria/'
@@ -75,7 +78,7 @@ FAQ = [
      'O adiamento está valendo, mas o plenário do tribunal ainda vai julgar o caso.'),
     ('O que muda em janeiro de 2027?',
      'A cobrança não muda. Em janeiro e fevereiro continuam PIS, Cofins, IPI, IOF sobre seguros, ICMS e ISS, pelas regras de 2026. '
-     'A CBS e o IBS seguem em teste.'),
+     'A CBS e o IBS seguem em teste. A exceção é o Simples Nacional, em que o regime de caixa acabou em 1º de janeiro.'),
     ('Qual é a alíquota da CBS em 2027?',
      'A alíquota-padrão é de 10,4%. O Senado fixou 10,5% como referência, e a lei desconta 0,1 ponto por causa do IBS. '
      'O Senado estima média de 7,1% no consumo das famílias, já com as reduções.'),
@@ -83,7 +86,8 @@ FAQ = [
      'O MEI continua com valor fixo por mês e não precisa escolher regime. Pela Resolução CGSN 190/2026, passa a emitir nota '
      'também nas vendas a pessoas físicas a partir de 1º de janeiro.'),
     ('E para o Simples Nacional?',
-     'A empresa continua no Simples. Pode pagar CBS e IBS dentro da guia única ou por fora, no regime regular. '
+     'A empresa continua no Simples e usa as tabelas de 2026 até fevereiro. O regime de caixa acabou em 1º de janeiro: a venda entra na conta do imposto '
+     'mesmo antes de o cliente pagar. A partir de março, a empresa pode pagar CBS e IBS dentro da guia única ou por fora, no regime regular. '
      'Quem quiser mudar para o segundo semestre faz a escolha em março de 2027.'),
     ('O Pix vai ser taxado?',
      'Não. O split payment separa, na hora do pagamento, o imposto que já existe na venda. Em 2027 ele será opcional e só entre empresas, '
@@ -94,6 +98,9 @@ FONTES = [
     ('Lei Complementar 214/2025, com as mudanças da LC 227/2026', LC, 'Planalto'),
     ('Lei 15.588, de 15 de dezembro de 2026', L15588, 'Planalto'),
     ('Senado fixa em 10,5% a alíquota de referência da CBS para 2027', SENADO, 'Senado, 09/12/2026'),
+    ('Simples Nacional: o que fica para março e o que já vale em janeiro', CGSN, 'Receita Federal, 30/12/2026'),
+    ('Acordo que adia o início da reforma', AGU, 'Advocacia-Geral da União, 21/12/2026'),
+    ('Andamento da ADI 8053', STF, 'STF'),
     ('Toffoli homologa acordo que adia reforma tributária em dois meses', AB1, 'Agência Brasil, 21/12/2026'),
     ('Dino pede destaque, e STF levará reforma tributária ao plenário físico', AB2, 'Agência Brasil, 21/12/2026'),
     ('Dino pede destaque e interrompe julgamento', CONJUR, 'Conjur, 22/12/2026'),
@@ -129,6 +136,7 @@ def build(out_dir, icon_tag, today):
     li = lambda xs: '<ul class="chg">' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
     cal = [
         ('Até 28 de fevereiro', f'Valem as regras de 2026: PIS, Cofins, IPI, IOF sobre seguros, ICMS e ISS. CBS e IBS seguem em teste ({a("Agência Brasil", AB1)}).'),
+        ('Desde 1º de janeiro', f'No Simples Nacional, acaba o regime de caixa. A venda entra na conta do imposto mesmo antes de o cliente pagar ({a("Receita Federal", CGSN)}).'),
         ('1º de fevereiro', f'O STF volta a ter sessões presenciais. O julgamento do adiamento ainda não tem data ({a("Conjur", CONJUR)}).'),
         ('1º de março', 'Começa a cobrança da CBS, do IBS e do Imposto Seletivo.'),
         ('Março', f'O Simples Nacional abre a escolha de pagar CBS e IBS por fora no segundo semestre ({a("Agência Gov", SIMPLES)}).'),
